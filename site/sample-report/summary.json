@@ -1,0 +1,82 @@
+{
+  "schema_version": 2,
+  "status": "completed_with_unmatched",
+  "counts": {
+    "matched": 5,
+    "baseline_only": 1,
+    "challenger_only": 1,
+    "decision_changed": 2,
+    "any_field_changed": 3,
+    "terms_only": 1,
+    "all_fields_stable": 2,
+    "baseline_rows": 6,
+    "challenger_rows": 6
+  },
+  "sources": {
+    "baseline": {
+      "filename": "baseline.xlsx",
+      "rows": 6,
+      "format": "xlsx",
+      "sheet": "Applications",
+      "sha256": "d563b214d8909596ab8c366aa970c9bcb657b9736c9a5637c3b3e8673305cc1f",
+      "hash_scope": "source_file_bytes",
+      "reader": "openpyxl 3.1.5",
+      "tracked_headers": [
+        "application_id",
+        "decision",
+        "amount",
+        "reason"
+      ],
+      "excluded_headers_present": [
+        "run_id"
+      ],
+      "declared_exclusions_absent": [],
+      "unconfigured_headers": []
+    },
+    "challenger": {
+      "filename": "challenger.sqlite",
+      "rows": 6,
+      "format": "sqlite",
+      "table": "decisions",
+      "sha256": "faf57f02e56df9a20e258e49361a0a1810156b57dde66cbfe977adcd94e1d126",
+      "hash_scope": "consistent_sqlite_backup_bytes",
+      "reader": "sqlite3 3.53.1",
+      "tracked_headers": [
+        "application_id",
+        "new_decision",
+        "amount",
+        "reason"
+      ],
+      "excluded_headers_present": [
+        "run_id"
+      ],
+      "declared_exclusions_absent": [],
+      "unconfigured_headers": []
+    }
+  },
+  "configuration": {
+    "keys": [
+      "application_id"
+    ],
+    "decision": {
+      "name": "decision",
+      "baseline": "decision",
+      "challenger": "new_decision"
+    },
+    "fields": [
+      {
+        "name": "amount",
+        "type": "decimal"
+      },
+      "reason"
+    ],
+    "amount_field": "amount",
+    "reason_field": "reason",
+    "exclude": [
+      "run_id"
+    ]
+  },
+  "config_sha256": "9e06977ebf8cd37498bb5d5ef5697792c39d1156a797279bc3d8bc0ae187a16f",
+  "notes": [],
+  "observed_decision_groups": 5
+}

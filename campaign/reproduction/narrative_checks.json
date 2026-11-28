@@ -1,0 +1,129 @@
+{
+  "narratives_verified": 20,
+  "groups": [
+    {
+      "group": "CG01",
+      "case": "APP-00000039",
+      "portfolio_totals": "matched",
+      "featured_case": "matched original shard"
+    },
+    {
+      "group": "CG02",
+      "case": "APP-00037759",
+      "portfolio_totals": "matched",
+      "featured_case": "matched original shard"
+    },
+    {
+      "group": "CG03",
+      "case": "APP-00000047",
+      "portfolio_totals": "matched",
+      "featured_case": "matched original shard"
+    },
+    {
+      "group": "CG04",
+      "case": "APP-00000001",
+      "portfolio_totals": "matched",
+      "featured_case": "matched original shard"
+    },
+    {
+      "group": "CG05",
+      "case": "APP-00000001",
+      "portfolio_totals": "matched",
+      "featured_case": "matched original shard"
+    },
+    {
+      "group": "CG06",
+      "case": "APP-00000039",
+      "portfolio_totals": "matched",
+      "featured_case": "matched original shard"
+    },
+    {
+      "group": "CG07",
+      "case": "APP-00000102",
+      "portfolio_totals": "matched",
+      "featured_case": "matched original shard"
+    },
+    {
+      "group": "CG08",
+      "case": "APP-00000102",
+      "portfolio_totals": "matched",
+      "featured_case": "matched original shard"
+    },
+    {
+      "group": "CG09",
+      "case": "APP-00000029",
+      "portfolio_totals": "matched",
+      "featured_case": "matched original shard"
+    },
+    {
+      "group": "CG10",
+      "case": "APP-00000039",
+      "portfolio_totals": "matched",
+      "featured_case": "matched original shard"
+    },
+    {
+      "group": "CG11",
+      "case": "APP-00000001",
+      "portfolio_totals": "matched",
+      "featured_case": "matched original shard"
+    },
+    {
+      "group": "CG12",
+      "case": "APP-00000020",
+      "portfolio_totals": "matched",
+      "featured_case": "matched original shard"
+    },
+    {
+      "group": "CG13",
+      "case": "APP-00000037",
+      "portfolio_totals": "matched",
+      "featured_case": "matched original shard"
+    },
+    {
+      "group": "CG14",
+      "case": "APP-00000001",
+      "portfolio_totals": "matched",
+      "featured_case": "matched original shard"
+    },
+    {
+      "group": "CG15",
+      "case": "APP-00000026",
+      "portfolio_totals": "matched",
+      "featured_case": "matched original shard"
+    },
+    {
+      "group": "CG16",
+      "case": "APP-00000001",
+      "portfolio_totals": "matched",
+      "featured_case": "matched original shard"
+    },
+    {
+      "group": "CG17",
+      "case": "APP-00000001",
+      "portfolio_totals": "matched",
+      "featured_case": "matched original shard"
+    },
+    {
+      "group": "CG18",
+      "case": "APP-00040465",
+      "portfolio_totals": "matched",
+      "featured_case": "matched original shard"
+    },
+    {
+      "group": "CG19",
+      "case": "APP-00000029",
+      "portfolio_totals": "matched",
+      "featured_case": "matched original shard"
+    },
+    {
+      "group": "CG20",
+      "case": "APP-00000001",
+      "portfolio_totals": "matched",
+      "featured_case": "matched original shard"
+    }
+  ],
+  "source_sha256": {
+    "narratives.json": "88daaf92219ac7621d16852d40ecd0ad33e781dc98d2caf139ca391c68db48ad",
+    "campaign.json": "bc5fe997340c35326b3d375785793db5386778e0d7c8f70baa7c32511d4cf282"
+  }
+}

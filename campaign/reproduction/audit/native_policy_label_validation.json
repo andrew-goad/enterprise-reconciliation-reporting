@@ -1,0 +1,44 @@
+{
+  "complete_cg02_counteroffer_to_approve_cohort": 1410,
+  "cg20_three_setting_control_verified": true,
+  "reader_facing_rule_text_and_structured_sets_checked": true,
+  "stable_witnesses_checked_against_native_predicates": 980,
+  "stratified_applications": 2246,
+  "strata_by_observed_change": {
+    "amount": 50,
+    "stable": 490,
+    "decision": 1680,
+    "route": 26
+  },
+  "group_rule_patterns_checked": 268,
+  "joint_sufficient_sample_cases": 389,
+  "alternative_sufficient_sample_cases": 73,
+  "native_endpoint_or_attribution_disagreements": 0,
+  "same_cell_negative_control": {
+    "group": "CG02",
+    "applications": [
+      "APP-00000001",
+      "APP-00000007"
+    ],
+    "decision_pair": [
+      "COUNTEROFFER",
+      "COUNTEROFFER"
+    ],
+    "preserved_cell_and_portfolio_counts": true,
+    "rejected_both_false_assignments": true
+  },
+  "postgresql": "postgres (PostgreSQL) 16.2",
+  "original_module2_sql_sha256": "5620d2e6b309c06000364b95a8c20cb2b141853b9cfc61faf29c9d741a83cf07",
+  "source_stages": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "registered_pairs": 20,
+  "distinct_group_changed_route_pairs_sampled": 148,
+  "application_policy_substitutions_executed": 35728,
+  "source_gates": "Pinned native Module 1 PostgreSQL draw and gate expressions on original archived score band and population/application seed",
+  "scope": "Native SQL expressions tested on one sample of every published explanation class and every observed changed routing-path pair within each group. Same-cell permutation checks account assignment independently from aggregate counts."
+}

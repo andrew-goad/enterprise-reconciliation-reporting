@@ -1,0 +1,14 @@
+{
+  "portfolios": 20,
+  "policy_families": 7,
+  "exact_portfolio_principal_bridges": 20,
+  "reader_widths": [
+    320,
+    390,
+    1440
+  ],
+  "download_hash_at_every_width": "verified",
+  "high_balance_setting_combinations": 32,
+  "high_balance_path_changes_checked": 3,
+  "residual_case": "CG02 / APP-00000636"
+}

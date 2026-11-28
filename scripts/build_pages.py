@@ -1,0 +1,69 @@
+"""Assemble the zero-build Pages artifact from the campaign and its sealed downloads.
+
+python release/build_release.py --repo . --output ../review-release-assets
+python scripts/build_pages.py --campaign campaign --assets ../review-release-assets --output ../site-rebuilt
+Use a new or empty output directory. The archive bytes come from the release build.
+"""
+import argparse
+from pathlib import Path
+import shutil
+import tempfile
+
+SURFACE = """
+AUDIT_METHOD.md BUSINESS_REQUIREMENTS.md CAMPAIGN_FINDINGS.md CAMPAIGN_STORIES.md
+CHANGELOG.md Campaign_Insights.csv Campaign_Scorecard.csv Decision_Group_Scorecard.csv
+INPUT_SCOPE.md RUN_PROCEDURES.md START_HERE.md VALIDATION.md
+campaign-insights.html campaign.html comparison-preview.html documentation.html drill.js index.html
+policy_mechanisms.js policy_mechanisms.json run-your-own.html
+reproduction/all_policy_drivers.json reproduction/audit/GATE_RECOVERY.md
+reproduction/audit/application_policy_validation.json reproduction/audit/gate_recovery_full_native.json
+reproduction/audit/gate_recovery_native.json reproduction/audit/gate_recovery_original_controls.json
+reproduction/audit/guardrail_id_comparison.json reproduction/audit/native_policy_label_validation.json
+reproduction/audit/policy_mechanisms_validation.json reproduction/campaign_insights.json
+reproduction/campaign_insights_validation.json reproduction/cg02_drivers.json
+reproduction/driver_coverage_validation.json reproduction/offer_economics.json reproduction/residual_policy.json
+RELEASE_SCOPE.md
+""".split()
+DOWNLOADS = ('CDS_Campaign_Reconciliation.zip','CDS_Campaign_Scorecard.pdf','reconciliation-starter.zip','native-sas-review.zip','SHA256SUMS.txt')
+
+
+def assemble(campaign,assets,output):
+    campaign,assets,output=(path.resolve() for path in (campaign,assets,output))
+    if any(output==source or output in source.parents or source in output.parents for source in (campaign,assets)):
+        raise ValueError('Output directory must be separate from both inputs')
+    if output.exists() and (not output.is_dir() or any(output.iterdir())):
+        raise ValueError(f'Output directory must be empty or new: {output}')
+    items={name:campaign/name for name in SURFACE}
+    for folder in ('drill-data','sample-report'):
+        base=campaign/folder
+        if not base.is_dir(): raise FileNotFoundError(base)
+        items.update({path.relative_to(campaign).as_posix():path for path in base.rglob('*') if path.is_file()})
+    items.update({name:assets/name for name in DOWNLOADS})
+    output.parent.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
+        staging=Path(tmp)/'site'; staging.mkdir()
+        for name,source in sorted(items.items()):
+            if source.is_symlink() or not source.is_file(): raise FileNotFoundError(source)
+            destination=staging/name; destination.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(source,destination)
+        # The outer distribution's own hash belongs beside the ZIP. Only the
+        # hosted guide can offer this independent download as a sibling.
+        guide=staging/'run-your-own.html'
+        text=guide.read_text(encoding='utf-8')
+        anchor='id="complete-kit-download"'
+        whole_kit='CDS_Campaign_Reconciliation.zip'
+        full_url='https://andrew-goad.github.io/enterprise-reconciliation-reporting/'+whole_kit
+        portable_link=f'{anchor} href="{full_url}"'
+        if text.count(portable_link)!=1: raise ValueError('Expected the detached guide to link to the full distribution')
+        text=text.replace(portable_link,f'{anchor} href="{whole_kit}"')
+        pos=text.index('</a>',text.index(anchor))+len('</a>')
+        guide.write_text(text[:pos]+' · <a href="SHA256SUMS.txt">Verify downloads (SHA-256)</a>'+text[pos:],encoding='utf-8')
+        (staging/'.nojekyll').touch()
+        if output.exists(): output.rmdir()
+        staging.rename(output)
+    return len(items)+1
+
+if __name__=='__main__':
+    cli=argparse.ArgumentParser(description=__doc__)
+    for name in ('campaign','assets','output'): cli.add_argument('--'+name,required=True,type=Path)
+    args=cli.parse_args();print(f'{assemble(args.campaign,args.assets,args.output)} files assembled at {args.output}')

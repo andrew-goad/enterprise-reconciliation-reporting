@@ -1,0 +1,137 @@
+{
+  "checks_by_type": {
+    "campaign counts": 7,
+    "example ID equals matrix first case": 18,
+    "example source digest": 20,
+    "field counts": 200,
+    "group coverage": 3,
+    "headline-transition count": 20,
+    "headline-transition rank": 20,
+    "highest product decision-change rate": 20,
+    "named case selection": 2,
+    "narrative account input": 40,
+    "narrative account offers": 20,
+    "narrative account outcome": 20,
+    "narrative account reasons": 20,
+    "narrative account transition": 18,
+    "narrative counts": 140,
+    "narrative monetary deltas": 40,
+    "narrative product counts": 400,
+    "narrative product coverage": 20,
+    "narrative product rates": 100,
+    "outcome scope": 1,
+    "portfolio counts": 180,
+    "portfolio monetary deltas": 40,
+    "source coverage": 1,
+    "transition cells incl zeros": 320
+  },
+  "hashes": {
+    "campaign.json": "bc5fe997340c35326b3d375785793db5386778e0d7c8f70baa7c32511d4cf282",
+    "narratives.json": "88daaf92219ac7621d16852d40ecd0ad33e781dc98d2caf139ca391c68db48ad",
+    "receipt.json": "90cc6e29b0ddf6cc7ab5b321a0009e6dd6259b69a181a57c20727c38948608db"
+  },
+  "narrative_case_ids_and_observed_outcomes": {
+    "CG01": [
+      "APP-00000039",
+      "MANUAL_REVIEW",
+      "DECLINE"
+    ],
+    "CG02": [
+      "APP-00037759",
+      "MANUAL_REVIEW",
+      "COUNTEROFFER"
+    ],
+    "CG03": [
+      "APP-00000047",
+      "APPROVE",
+      "MANUAL_REVIEW"
+    ],
+    "CG04": [
+      "APP-00000001",
+      "COUNTEROFFER",
+      "MANUAL_REVIEW"
+    ],
+    "CG05": [
+      "APP-00000001",
+      "COUNTEROFFER",
+      "MANUAL_REVIEW"
+    ],
+    "CG06": [
+      "APP-00000039",
+      "MANUAL_REVIEW",
+      "DECLINE"
+    ],
+    "CG07": [
+      "APP-00000102",
+      "APPROVE",
+      "MANUAL_REVIEW"
+    ],
+    "CG08": [
+      "APP-00000102",
+      "APPROVE",
+      "MANUAL_REVIEW"
+    ],
+    "CG09": [
+      "APP-00000029",
+      "MANUAL_REVIEW",
+      "APPROVE"
+    ],
+    "CG10": [
+      "APP-00000039",
+      "MANUAL_REVIEW",
+      "DECLINE"
+    ],
+    "CG11": [
+      "APP-00000001",
+      "COUNTEROFFER",
+      "MANUAL_REVIEW"
+    ],
+    "CG12": [
+      "APP-00000020",
+      "MANUAL_REVIEW",
+      "DECLINE"
+    ],
+    "CG13": [
+      "APP-00000037",
+      "COUNTEROFFER",
+      "MANUAL_REVIEW"
+    ],
+    "CG14": [
+      "APP-00000001",
+      "COUNTEROFFER",
+      "MANUAL_REVIEW"
+    ],
+    "CG15": [
+      "APP-00000026",
+      "COUNTEROFFER",
+      "MANUAL_REVIEW"
+    ],
+    "CG16": [
+      "APP-00000001",
+      "COUNTEROFFER",
+      "MANUAL_REVIEW"
+    ],
+    "CG17": [
+      "APP-00000001",
+      "COUNTEROFFER",
+      "MANUAL_REVIEW"
+    ],
+    "CG18": [
+      "APP-00040465",
+      "MANUAL_REVIEW",
+      "COUNTEROFFER"
+    ],
+    "CG19": [
+      "APP-00000029",
+      "MANUAL_REVIEW",
+      "COUNTEROFFER"
+    ],
+    "CG20": [
+      "APP-00000001",
+      "MANUAL_REVIEW",
+      "COUNTEROFFER"
+    ]
+  },
+  "status": "pass",
+  "total_checks": 1670
+}

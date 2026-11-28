@@ -1,0 +1,18 @@
+{
+  "APPROVED_AS_REQUESTED": "approved the amount requested",
+  "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT": "recorded affordability as the reason for a counteroffer",
+  "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK": "offered a different amount, citing elevated modeled risk",
+  "COUNTEROFFER_EXPECTED_LOSS_LIMIT": "made a counteroffer, citing a limit on modeled expected loss",
+  "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT": "made a counteroffer, citing the product’s lending limit",
+  "MANUAL_REVIEW_BORDERLINE_PROFILE": "sent a borderline application for review",
+  "MANUAL_REVIEW_DTI_REVIEW": "referred the application for review of debt relative to income",
+  "MANUAL_REVIEW_FAILED_COUNTEROFFER": "sent the application for review after a counteroffer failed its feasibility check",
+  "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE": "sent the requested loan terms for review after flagging them as severely strained",
+  "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW": "sent the application for review of its modeled risk",
+  "POLICY_STOP_BANKRUPTCY": "declined the application under the bankruptcy rule",
+  "POLICY_STOP_FAILED_COUNTEROFFER": "declined the application after a counteroffer failed its feasibility check",
+  "POLICY_STOP_MAJOR_DEROGATORY": "declined the application under the rule for a major adverse credit event",
+  "POLICY_STOP_SEVERE_DELINQUENCY": "declined the application under the severe-delinquency rule",
+  "POLICY_STOP_SEVERE_DTI": "declined the application under the rule for high debt relative to income",
+  "POLICY_STOP_SEVERE_SYNTHETIC_RISK": "declined the application under the severe modeled-risk rule"
+}

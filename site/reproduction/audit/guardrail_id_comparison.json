@@ -1,0 +1,30 @@
+{
+  "source_sha256": "21052a6deff0027672cc140a30ceb39fd3b2a22c9ac5ce45b38fca80be477f60",
+  "source_runs": {
+    "CG16": "M1-18",
+    "CG17": "M1-19"
+  },
+  "paired_application_ids": 50000,
+  "per_id_checks": {
+    "different_starting_decisions": 1290,
+    "different_starting_offer_membership": 1281,
+    "different_ending_decisions": 1290,
+    "different_ending_offer_membership": 1281,
+    "different_direction_of_offer_change": 0,
+    "different_offered_principal_delta": 0,
+    "different_changed_decision_transition": 0,
+    "different_changed_business_fields": 0
+  },
+  "effect_vector_sha256": {
+    "CG16": "0ba74fafc3b40025fc5db37be20ae9403dd52e55b4ab9c620d9848260befb57a",
+    "CG17": "0ba74fafc3b40025fc5db37be20ae9403dd52e55b4ab9c620d9848260befb57a"
+  },
+  "fingerprint_columns": [
+    "application_id",
+    "change_in_offer_membership",
+    "change_in_offered_principal_cents",
+    "ordered_decision_pair_for_a_changed_decision_or_empty",
+    "changed_fields_in_source_order"
+  ],
+  "scope": "These effects were compared across the two guardrail scenarios. Equality of the changed-field set does not assert equality of every field's old and new values across source scenarios."
+}

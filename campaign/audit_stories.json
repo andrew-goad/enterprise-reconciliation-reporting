@@ -1,0 +1,4023 @@
+{
+  "CG01": {
+    "principal_bridge": {
+      "gained_cents": 4038550000,
+      "lost_cents": 18931791045,
+      "retained_count": 27979,
+      "retained_before_cents": 363796021365,
+      "retained_after_cents": 363761364876,
+      "retained_delta_cents": -34656489,
+      "net_cents": -14927897534,
+      "explanation": "New offers added $40.39 million. Lost offers removed $189.32 million. For the 27,979 applicants with offers under both policies, total principal fell by $0.35 million. Together those movements reduced total principal by $149.28 million."
+    },
+    "matched": 50000,
+    "recorded_explanation": "The most frequent pair of recorded reasons accounted for 986 of 4,510 changed decisions (21.9%). In those cases the baseline sent the application for review after a counteroffer failed its feasibility check. The challenger declined the application under the severe modeled-risk rule.",
+    "unchanged_explanation": "45,490 applications kept the same decision. Among them, 2,654 changed on another recorded field. Every one of those applications kept the same offered amount. All ten outputs stayed the same for 42,836 applications.",
+    "driver": {
+      "baseline_decision": "MANUAL_REVIEW",
+      "challenger_decision": "DECLINE",
+      "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+      "challenger_reason": "POLICY_STOP_SEVERE_SYNTHETIC_RISK",
+      "count": 986,
+      "denominator": 4510,
+      "app_id": "APP-00000039"
+    },
+    "unchanged": {
+      "matched": 50000,
+      "same_decision": 45490,
+      "decision_only": 2654,
+      "all_fields": 42836,
+      "app_id": "APP-00000001",
+      "same_decision_changed_amount": 0,
+      "amount_app_id": null,
+      "same_decision_unchanged_amount_other_change": 2654,
+      "other_app_id": "APP-00000024"
+    },
+    "gained": {
+      "total": 559,
+      "driver": {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "count": 349,
+        "denominator": 559,
+        "app_id": "APP-00000139"
+      }
+    },
+    "lost": {
+      "total": 1783,
+      "driver": {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "challenger_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "count": 886,
+        "denominator": 1783,
+        "app_id": "APP-00000055"
+      }
+    },
+    "reason_distribution": [
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "POLICY_STOP_SEVERE_SYNTHETIC_RISK",
+        "count": 986,
+        "denominator": 4510,
+        "app_id": "APP-00000039"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "challenger_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "count": 886,
+        "denominator": 4510,
+        "app_id": "APP-00000055"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "POLICY_STOP_SEVERE_SYNTHETIC_RISK",
+        "count": 613,
+        "denominator": 4510,
+        "app_id": "APP-00000044"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "count": 564,
+        "denominator": 4510,
+        "app_id": "APP-00000284"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "challenger_reason": "POLICY_STOP_SEVERE_SYNTHETIC_RISK",
+        "count": 448,
+        "denominator": 4510,
+        "app_id": "APP-00000053"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "count": 349,
+        "denominator": 4510,
+        "app_id": "APP-00000139"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "challenger_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "count": 207,
+        "denominator": 4510,
+        "app_id": "APP-00000334"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "count": 184,
+        "denominator": 4510,
+        "app_id": "APP-00000027"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "challenger_reason": "POLICY_STOP_SEVERE_SYNTHETIC_RISK",
+        "count": 132,
+        "denominator": 4510,
+        "app_id": "APP-00000010"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "count": 70,
+        "denominator": 4510,
+        "app_id": "APP-00000275"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 40,
+        "denominator": 4510,
+        "app_id": "APP-00002333"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 13,
+        "denominator": 4510,
+        "app_id": "APP-00010989"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 13,
+        "denominator": 4510,
+        "app_id": "APP-00003413"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 5,
+        "denominator": 4510,
+        "app_id": "APP-00005124"
+      }
+    ]
+  },
+  "CG02": {
+    "principal_bridge": {
+      "gained_cents": 25294906929,
+      "lost_cents": 8162500000,
+      "retained_count": 28286,
+      "retained_before_cents": 374565312410,
+      "retained_after_cents": 381274919279,
+      "retained_delta_cents": 6709606869,
+      "net_cents": 23842013798,
+      "explanation": "New offers added $252.95 million. Lost offers removed $81.62 million. For the 28,286 applicants with offers under both policies, total principal rose by $67.10 million. Together those movements raised total principal by $238.42 million."
+    },
+    "matched": 50000,
+    "recorded_explanation": "The most frequent pair of recorded reasons accounted for 1,362 of 6,884 changed decisions (19.8%). In those cases the baseline sent a borderline application for review. The challenger approved the amount requested.",
+    "unchanged_explanation": "43,116 applications kept the same decision. Among them, 12,214 changed on another recorded field. The offer amount changed for 8,808 of them. All ten outputs stayed the same for 30,902 applications.",
+    "driver": {
+      "baseline_decision": "MANUAL_REVIEW",
+      "challenger_decision": "APPROVE",
+      "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+      "challenger_reason": "APPROVED_AS_REQUESTED",
+      "count": 1362,
+      "denominator": 6884,
+      "app_id": "APP-00000029"
+    },
+    "unchanged": {
+      "matched": 50000,
+      "same_decision": 43116,
+      "decision_only": 12214,
+      "all_fields": 30902,
+      "app_id": "APP-00000002",
+      "same_decision_changed_amount": 8808,
+      "amount_app_id": "APP-00000001",
+      "same_decision_unchanged_amount_other_change": 3406,
+      "other_app_id": "APP-00000005"
+    },
+    "gained": {
+      "total": 2839,
+      "driver": {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "APPROVE",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "APPROVED_AS_REQUESTED",
+        "count": 1362,
+        "denominator": 2839,
+        "app_id": "APP-00000029"
+      }
+    },
+    "lost": {
+      "total": 1476,
+      "driver": {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 561,
+        "denominator": 1476,
+        "app_id": "APP-00000034"
+      }
+    },
+    "reason_distribution": [
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "APPROVE",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "APPROVED_AS_REQUESTED",
+        "count": 1362,
+        "denominator": 6884,
+        "app_id": "APP-00000029"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "APPROVE",
+        "baseline_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "challenger_reason": "APPROVED_AS_REQUESTED",
+        "count": 989,
+        "denominator": 6884,
+        "app_id": "APP-00000011"
+      },
+      {
+        "baseline_decision": "DECLINE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "POLICY_STOP_SEVERE_SYNTHETIC_RISK",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 780,
+        "denominator": 6884,
+        "app_id": "APP-00000167"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 561,
+        "denominator": 6884,
+        "app_id": "APP-00000034"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 432,
+        "denominator": 6884,
+        "app_id": "APP-00000030"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "challenger_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "count": 409,
+        "denominator": 6884,
+        "app_id": "APP-00000265"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "APPROVE",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "APPROVED_AS_REQUESTED",
+        "count": 398,
+        "denominator": 6884,
+        "app_id": "APP-00000153"
+      },
+      {
+        "baseline_decision": "DECLINE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "POLICY_STOP_SEVERE_SYNTHETIC_RISK",
+        "challenger_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "count": 342,
+        "denominator": 6884,
+        "app_id": "APP-00000346"
+      },
+      {
+        "baseline_decision": "DECLINE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "POLICY_STOP_SEVERE_SYNTHETIC_RISK",
+        "challenger_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "count": 296,
+        "denominator": 6884,
+        "app_id": "APP-00000017"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "count": 287,
+        "denominator": 6884,
+        "app_id": "APP-00000574"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "APPROVE",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "APPROVED_AS_REQUESTED",
+        "count": 225,
+        "denominator": 6884,
+        "app_id": "APP-00000061"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "count": 128,
+        "denominator": 6884,
+        "app_id": "APP-00000749"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 121,
+        "denominator": 6884,
+        "app_id": "APP-00000976"
+      },
+      {
+        "baseline_decision": "DECLINE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "POLICY_STOP_SEVERE_SYNTHETIC_RISK",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 111,
+        "denominator": 6884,
+        "app_id": "APP-00000328"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 88,
+        "denominator": 6884,
+        "app_id": "APP-00000385"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 50,
+        "denominator": 6884,
+        "app_id": "APP-00000254"
+      },
+      {
+        "baseline_decision": "DECLINE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "POLICY_STOP_SEVERE_DTI",
+        "challenger_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "count": 49,
+        "denominator": 6884,
+        "app_id": "APP-00001068"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "count": 46,
+        "denominator": 6884,
+        "app_id": "APP-00000410"
+      },
+      {
+        "baseline_decision": "DECLINE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "POLICY_STOP_SEVERE_DTI",
+        "challenger_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "count": 38,
+        "denominator": 6884,
+        "app_id": "APP-00001192"
+      },
+      {
+        "baseline_decision": "DECLINE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "POLICY_STOP_SEVERE_DTI",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 31,
+        "denominator": 6884,
+        "app_id": "APP-00000071"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 28,
+        "denominator": 6884,
+        "app_id": "APP-00000204"
+      },
+      {
+        "baseline_decision": "DECLINE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "POLICY_STOP_SEVERE_DTI",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 28,
+        "denominator": 6884,
+        "app_id": "APP-00000781"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "APPROVE",
+        "baseline_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "challenger_reason": "APPROVED_AS_REQUESTED",
+        "count": 23,
+        "denominator": 6884,
+        "app_id": "APP-00003204"
+      },
+      {
+        "baseline_decision": "DECLINE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "POLICY_STOP_SEVERE_DTI",
+        "challenger_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "count": 22,
+        "denominator": 6884,
+        "app_id": "APP-00001150"
+      },
+      {
+        "baseline_decision": "DECLINE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "POLICY_STOP_SEVERE_DTI",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 21,
+        "denominator": 6884,
+        "app_id": "APP-00001080"
+      },
+      {
+        "baseline_decision": "DECLINE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "POLICY_STOP_SEVERE_DTI",
+        "challenger_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "count": 13,
+        "denominator": 6884,
+        "app_id": "APP-00000765"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "count": 6,
+        "denominator": 6884,
+        "app_id": "APP-00003802"
+      }
+    ]
+  },
+  "CG03": {
+    "principal_bridge": {
+      "gained_cents": 16144400000,
+      "lost_cents": 24945376263,
+      "retained_count": 27740,
+      "retained_before_cents": 357782436147,
+      "retained_after_cents": 340798939372,
+      "retained_delta_cents": -16983496775,
+      "net_cents": -25784473038,
+      "explanation": "New offers added $161.44 million. Lost offers removed $249.45 million. For the 27,740 applicants with offers under both policies, total principal fell by $169.83 million. Together those movements reduced total principal by $257.84 million."
+    },
+    "matched": 50000,
+    "recorded_explanation": "The most frequent pair of recorded reasons accounted for 1,228 of 3,240 changed decisions (37.9%). In those cases the baseline approved the amount requested. The challenger sent a borderline application for review.",
+    "unchanged_explanation": "46,760 applications kept the same decision. Among them, 11,095 changed on another recorded field. The offer amount changed for 6,273 of them. All ten outputs stayed the same for 35,665 applications.",
+    "driver": {
+      "baseline_decision": "APPROVE",
+      "challenger_decision": "MANUAL_REVIEW",
+      "baseline_reason": "APPROVED_AS_REQUESTED",
+      "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+      "count": 1228,
+      "denominator": 3240,
+      "app_id": "APP-00000047"
+    },
+    "unchanged": {
+      "matched": 50000,
+      "same_decision": 46760,
+      "decision_only": 11095,
+      "all_fields": 35665,
+      "app_id": "APP-00000001",
+      "same_decision_changed_amount": 6273,
+      "amount_app_id": "APP-00000003",
+      "same_decision_unchanged_amount_other_change": 4822,
+      "other_app_id": "APP-00000020"
+    },
+    "gained": {
+      "total": 536,
+      "driver": {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 357,
+        "denominator": 536,
+        "app_id": "APP-00000485"
+      }
+    },
+    "lost": {
+      "total": 2022,
+      "driver": {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 1228,
+        "denominator": 2022,
+        "app_id": "APP-00000047"
+      }
+    },
+    "reason_distribution": [
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 1228,
+        "denominator": 3240,
+        "app_id": "APP-00000047"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 357,
+        "denominator": 3240,
+        "app_id": "APP-00000485"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 259,
+        "denominator": 3240,
+        "app_id": "APP-00000062"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "count": 248,
+        "denominator": 3240,
+        "app_id": "APP-00000191"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 164,
+        "denominator": 3240,
+        "app_id": "APP-00000133"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "POLICY_STOP_SEVERE_DTI",
+        "count": 152,
+        "denominator": 3240,
+        "app_id": "APP-00000225"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "POLICY_STOP_SEVERE_DTI",
+        "count": 145,
+        "denominator": 3240,
+        "app_id": "APP-00000838"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "POLICY_STOP_SEVERE_DTI",
+        "count": 126,
+        "denominator": 3240,
+        "app_id": "APP-00000460"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 99,
+        "denominator": 3240,
+        "app_id": "APP-00000010"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 98,
+        "denominator": 3240,
+        "app_id": "APP-00000229"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "POLICY_STOP_SEVERE_DTI",
+        "count": 94,
+        "denominator": 3240,
+        "app_id": "APP-00000500"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "challenger_reason": "POLICY_STOP_SEVERE_DTI",
+        "count": 83,
+        "denominator": 3240,
+        "app_id": "APP-00000483"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 81,
+        "denominator": 3240,
+        "app_id": "APP-00001961"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "challenger_reason": "POLICY_STOP_SEVERE_DTI",
+        "count": 53,
+        "denominator": 3240,
+        "app_id": "APP-00000763"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "challenger_reason": "POLICY_STOP_SEVERE_DTI",
+        "count": 53,
+        "denominator": 3240,
+        "app_id": "APP-00001093"
+      }
+    ]
+  },
+  "CG04": {
+    "principal_bridge": {
+      "gained_cents": 20697450000,
+      "lost_cents": 34698930465,
+      "retained_count": 24974,
+      "retained_before_cents": 348028881945,
+      "retained_after_cents": 325687951482,
+      "retained_delta_cents": -22340930463,
+      "net_cents": -36342410928,
+      "explanation": "New offers added $206.97 million. Lost offers removed $346.99 million. For the 24,974 applicants with offers under both policies, total principal fell by $223.41 million. Together those movements reduced total principal by $363.42 million."
+    },
+    "matched": 50000,
+    "recorded_explanation": "The most frequent pair of recorded reasons accounted for 4,054 of 6,810 changed decisions (59.5%). In those cases the baseline made a counteroffer, citing the product’s lending limit. The challenger sent the requested loan terms for review after flagging them as severely strained.",
+    "unchanged_explanation": "43,190 applications kept the same decision. Among them, 12,891 changed on another recorded field. The offer amount changed for 11,678 of them. All ten outputs stayed the same for 30,299 applications.",
+    "driver": {
+      "baseline_decision": "COUNTEROFFER",
+      "challenger_decision": "MANUAL_REVIEW",
+      "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+      "challenger_reason": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+      "count": 4054,
+      "denominator": 6810,
+      "app_id": "APP-00000001"
+    },
+    "unchanged": {
+      "matched": 50000,
+      "same_decision": 43190,
+      "decision_only": 12891,
+      "all_fields": 30299,
+      "app_id": "APP-00000002",
+      "same_decision_changed_amount": 11678,
+      "amount_app_id": "APP-00000003",
+      "same_decision_unchanged_amount_other_change": 1213,
+      "other_app_id": "APP-00000065"
+    },
+    "gained": {
+      "total": 1317,
+      "driver": {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 481,
+        "denominator": 1317,
+        "app_id": "APP-00000029"
+      }
+    },
+    "lost": {
+      "total": 4788,
+      "driver": {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+        "count": 4054,
+        "denominator": 4788,
+        "app_id": "APP-00000001"
+      }
+    },
+    "reason_distribution": [
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+        "count": 4054,
+        "denominator": 6810,
+        "app_id": "APP-00000001"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 663,
+        "denominator": 6810,
+        "app_id": "APP-00000014"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 616,
+        "denominator": 6810,
+        "app_id": "APP-00000047"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 481,
+        "denominator": 6810,
+        "app_id": "APP-00000029"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 279,
+        "denominator": 6810,
+        "app_id": "APP-00000517"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "count": 249,
+        "denominator": 6810,
+        "app_id": "APP-00000225"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 132,
+        "denominator": 6810,
+        "app_id": "APP-00000061"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 66,
+        "denominator": 6810,
+        "app_id": "APP-00000860"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 55,
+        "denominator": 6810,
+        "app_id": "APP-00000229"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 48,
+        "denominator": 6810,
+        "app_id": "APP-00001961"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 48,
+        "denominator": 6810,
+        "app_id": "APP-00002796"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 42,
+        "denominator": 6810,
+        "app_id": "APP-00004570"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 28,
+        "denominator": 6810,
+        "app_id": "APP-00000678"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 24,
+        "denominator": 6810,
+        "app_id": "APP-00004925"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 15,
+        "denominator": 6810,
+        "app_id": "APP-00000976"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 8,
+        "denominator": 6810,
+        "app_id": "APP-00002959"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "count": 2,
+        "denominator": 6810,
+        "app_id": "APP-00024277"
+      }
+    ]
+  },
+  "CG05": {
+    "principal_bridge": {
+      "gained_cents": 886150000,
+      "lost_cents": 10929938145,
+      "retained_count": 25093,
+      "retained_before_cents": 371797874265,
+      "retained_after_cents": 370757073048,
+      "retained_delta_cents": -1040801217,
+      "net_cents": -11084589362,
+      "explanation": "New offers added $8.86 million. Lost offers removed $109.30 million. For the 25,093 applicants with offers under both policies, total principal fell by $10.41 million. Together those movements reduced total principal by $110.85 million."
+    },
+    "matched": 50000,
+    "recorded_explanation": "The most frequent pair of recorded reasons accounted for 4,178 of 5,862 changed decisions (71.3%). In those cases the baseline made a counteroffer, citing the product’s lending limit. The challenger sent the requested loan terms for review after flagging them as severely strained.",
+    "unchanged_explanation": "44,138 applications kept the same decision. Among them, 4,078 changed on another recorded field. The offer amount changed for 2,241 of them. All ten outputs stayed the same for 40,060 applications.",
+    "driver": {
+      "baseline_decision": "COUNTEROFFER",
+      "challenger_decision": "MANUAL_REVIEW",
+      "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+      "challenger_reason": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+      "count": 4178,
+      "denominator": 5862,
+      "app_id": "APP-00000001"
+    },
+    "unchanged": {
+      "matched": 50000,
+      "same_decision": 44138,
+      "decision_only": 4078,
+      "all_fields": 40060,
+      "app_id": "APP-00000002",
+      "same_decision_changed_amount": 2241,
+      "amount_app_id": "APP-00000026",
+      "same_decision_unchanged_amount_other_change": 1837,
+      "other_app_id": "APP-00000065"
+    },
+    "gained": {
+      "total": 537,
+      "driver": {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 266,
+        "denominator": 537,
+        "app_id": "APP-00000029"
+      }
+    },
+    "lost": {
+      "total": 4669,
+      "driver": {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+        "count": 4178,
+        "denominator": 4669,
+        "app_id": "APP-00000001"
+      }
+    },
+    "reason_distribution": [
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+        "count": 4178,
+        "denominator": 5862,
+        "app_id": "APP-00000001"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 644,
+        "denominator": 5862,
+        "app_id": "APP-00000047"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 266,
+        "denominator": 5862,
+        "app_id": "APP-00000029"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 191,
+        "denominator": 5862,
+        "app_id": "APP-00000570"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 150,
+        "denominator": 5862,
+        "app_id": "APP-00000397"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "count": 144,
+        "denominator": 5862,
+        "app_id": "APP-00000225"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 107,
+        "denominator": 5862,
+        "app_id": "APP-00000061"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 82,
+        "denominator": 5862,
+        "app_id": "APP-00000133"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 68,
+        "denominator": 5862,
+        "app_id": "APP-00001008"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 12,
+        "denominator": 5862,
+        "app_id": "APP-00017415"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 9,
+        "denominator": 5862,
+        "app_id": "APP-00004214"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 7,
+        "denominator": 5862,
+        "app_id": "APP-00008528"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 4,
+        "denominator": 5862,
+        "app_id": "APP-00022878"
+      }
+    ]
+  },
+  "CG06": {
+    "principal_bridge": {
+      "gained_cents": 0,
+      "lost_cents": 0,
+      "retained_count": 29762,
+      "retained_before_cents": 382727812410,
+      "retained_after_cents": 382727812410,
+      "retained_delta_cents": 0,
+      "net_cents": 0,
+      "explanation": "Both strategies made offers to the same 29,762 applicants. There was no change in total principal offered."
+    },
+    "matched": 50000,
+    "recorded_explanation": "All 2,219 changed decisions carried the same recorded explanation. A counteroffer failed its feasibility check under both policies. The baseline sent the case to a reviewer. The challenger issued a decline.",
+    "unchanged_explanation": "The other 47,781 applications kept the same decision, terms and recorded reasons. All ten recorded outputs agree for those applications.",
+    "driver": {
+      "baseline_decision": "MANUAL_REVIEW",
+      "challenger_decision": "DECLINE",
+      "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+      "challenger_reason": "POLICY_STOP_FAILED_COUNTEROFFER",
+      "count": 2219,
+      "denominator": 2219,
+      "app_id": "APP-00000039"
+    },
+    "unchanged": {
+      "matched": 50000,
+      "same_decision": 47781,
+      "decision_only": 0,
+      "all_fields": 47781,
+      "app_id": "APP-00000001",
+      "same_decision_changed_amount": 0,
+      "amount_app_id": null,
+      "same_decision_unchanged_amount_other_change": 0,
+      "other_app_id": null
+    },
+    "gained": {
+      "total": 0,
+      "driver": null
+    },
+    "lost": {
+      "total": 0,
+      "driver": null
+    },
+    "reason_distribution": [
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "POLICY_STOP_FAILED_COUNTEROFFER",
+        "count": 2219,
+        "denominator": 2219,
+        "app_id": "APP-00000039"
+      }
+    ]
+  },
+  "CG07": {
+    "principal_bridge": {
+      "gained_cents": 10007150000,
+      "lost_cents": 19206549095,
+      "retained_count": 28021,
+      "retained_before_cents": 354439216700,
+      "retained_after_cents": 335375478968,
+      "retained_delta_cents": -19063737732,
+      "net_cents": -28263136827,
+      "explanation": "New offers added $100.07 million. Lost offers removed $192.07 million. For the 28,021 applicants with offers under both policies, total principal fell by $190.64 million. Together those movements reduced total principal by $282.63 million."
+    },
+    "matched": 50000,
+    "recorded_explanation": "The most frequent pair of recorded reasons accounted for 1,112 of 2,912 changed decisions (38.2%). In those cases the baseline approved the amount requested. The challenger sent a borderline application for review.",
+    "unchanged_explanation": "47,088 applications kept the same decision. Among them, 12,216 changed on another recorded field. The offer amount changed for 7,395 of them. All ten outputs stayed the same for 34,872 applications.",
+    "driver": {
+      "baseline_decision": "APPROVE",
+      "challenger_decision": "MANUAL_REVIEW",
+      "baseline_reason": "APPROVED_AS_REQUESTED",
+      "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+      "count": 1112,
+      "denominator": 2912,
+      "app_id": "APP-00000102"
+    },
+    "unchanged": {
+      "matched": 50000,
+      "same_decision": 47088,
+      "decision_only": 12216,
+      "all_fields": 34872,
+      "app_id": "APP-00000001",
+      "same_decision_changed_amount": 7395,
+      "amount_app_id": "APP-00000003",
+      "same_decision_unchanged_amount_other_change": 4821,
+      "other_app_id": "APP-00000027"
+    },
+    "gained": {
+      "total": 395,
+      "driver": {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 238,
+        "denominator": 395,
+        "app_id": "APP-00000062"
+      }
+    },
+    "lost": {
+      "total": 1934,
+      "driver": {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 1112,
+        "denominator": 1934,
+        "app_id": "APP-00000102"
+      }
+    },
+    "reason_distribution": [
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 1112,
+        "denominator": 2912,
+        "app_id": "APP-00000102"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "count": 239,
+        "denominator": 2912,
+        "app_id": "APP-00000191"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 238,
+        "denominator": 2912,
+        "app_id": "APP-00000062"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 191,
+        "denominator": 2912,
+        "app_id": "APP-00000314"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 169,
+        "denominator": 2912,
+        "app_id": "APP-00000012"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "POLICY_STOP_SEVERE_DTI",
+        "count": 152,
+        "denominator": 2912,
+        "app_id": "APP-00000225"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "POLICY_STOP_SEVERE_DTI",
+        "count": 136,
+        "denominator": 2912,
+        "app_id": "APP-00000838"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "POLICY_STOP_SEVERE_DTI",
+        "count": 126,
+        "denominator": 2912,
+        "app_id": "APP-00000460"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 104,
+        "denominator": 2912,
+        "app_id": "APP-00002904"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 102,
+        "denominator": 2912,
+        "app_id": "APP-00000229"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "POLICY_STOP_SEVERE_DTI",
+        "count": 93,
+        "denominator": 2912,
+        "app_id": "APP-00000500"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "challenger_reason": "POLICY_STOP_SEVERE_DTI",
+        "count": 81,
+        "denominator": 2912,
+        "app_id": "APP-00000483"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "challenger_reason": "POLICY_STOP_SEVERE_DTI",
+        "count": 61,
+        "denominator": 2912,
+        "app_id": "APP-00000763"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 55,
+        "denominator": 2912,
+        "app_id": "APP-00002221"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "challenger_reason": "POLICY_STOP_SEVERE_DTI",
+        "count": 53,
+        "denominator": 2912,
+        "app_id": "APP-00001093"
+      }
+    ]
+  },
+  "CG08": {
+    "principal_bridge": {
+      "gained_cents": 9793200000,
+      "lost_cents": 18793932369,
+      "retained_count": 27989,
+      "retained_before_cents": 350889349524,
+      "retained_after_cents": 331525107391,
+      "retained_delta_cents": -19364242133,
+      "net_cents": -28364974502,
+      "explanation": "New offers added $97.93 million. Lost offers removed $187.94 million. For the 27,989 applicants with offers under both policies, total principal fell by $193.64 million. Together those movements reduced total principal by $283.65 million."
+    },
+    "matched": 50000,
+    "recorded_explanation": "The most frequent pair of recorded reasons accounted for 1,120 of 2,952 changed decisions (37.9%). In those cases the baseline approved the amount requested. The challenger sent a borderline application for review.",
+    "unchanged_explanation": "47,048 applications kept the same decision. Among them, 12,470 changed on another recorded field. The offer amount changed for 7,654 of them. All ten outputs stayed the same for 34,578 applications.",
+    "driver": {
+      "baseline_decision": "APPROVE",
+      "challenger_decision": "MANUAL_REVIEW",
+      "baseline_reason": "APPROVED_AS_REQUESTED",
+      "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+      "count": 1120,
+      "denominator": 2952,
+      "app_id": "APP-00000102"
+    },
+    "unchanged": {
+      "matched": 50000,
+      "same_decision": 47048,
+      "decision_only": 12470,
+      "all_fields": 34578,
+      "app_id": "APP-00000001",
+      "same_decision_changed_amount": 7654,
+      "amount_app_id": "APP-00000003",
+      "same_decision_unchanged_amount_other_change": 4816,
+      "other_app_id": "APP-00000027"
+    },
+    "gained": {
+      "total": 399,
+      "driver": {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 241,
+        "denominator": 399,
+        "app_id": "APP-00000062"
+      }
+    },
+    "lost": {
+      "total": 1968,
+      "driver": {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 1120,
+        "denominator": 1968,
+        "app_id": "APP-00000102"
+      }
+    },
+    "reason_distribution": [
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 1120,
+        "denominator": 2952,
+        "app_id": "APP-00000102"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 241,
+        "denominator": 2952,
+        "app_id": "APP-00000062"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "count": 237,
+        "denominator": 2952,
+        "app_id": "APP-00000191"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 212,
+        "denominator": 2952,
+        "app_id": "APP-00000314"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 172,
+        "denominator": 2952,
+        "app_id": "APP-00000012"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "POLICY_STOP_SEVERE_DTI",
+        "count": 152,
+        "denominator": 2952,
+        "app_id": "APP-00000225"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "POLICY_STOP_SEVERE_DTI",
+        "count": 136,
+        "denominator": 2952,
+        "app_id": "APP-00000838"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "POLICY_STOP_SEVERE_DTI",
+        "count": 125,
+        "denominator": 2952,
+        "app_id": "APP-00000460"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 111,
+        "denominator": 2952,
+        "app_id": "APP-00001337"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 105,
+        "denominator": 2952,
+        "app_id": "APP-00000229"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "POLICY_STOP_SEVERE_DTI",
+        "count": 93,
+        "denominator": 2952,
+        "app_id": "APP-00000500"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "challenger_reason": "POLICY_STOP_SEVERE_DTI",
+        "count": 81,
+        "denominator": 2952,
+        "app_id": "APP-00000483"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "challenger_reason": "POLICY_STOP_SEVERE_DTI",
+        "count": 61,
+        "denominator": 2952,
+        "app_id": "APP-00000763"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "challenger_reason": "POLICY_STOP_SEVERE_DTI",
+        "count": 53,
+        "denominator": 2952,
+        "app_id": "APP-00001093"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 53,
+        "denominator": 2952,
+        "app_id": "APP-00000882"
+      }
+    ]
+  },
+  "CG09": {
+    "principal_bridge": {
+      "gained_cents": 33201976136,
+      "lost_cents": 12701600000,
+      "retained_count": 27985,
+      "retained_before_cents": 377874572837,
+      "retained_after_cents": 385834903072,
+      "retained_delta_cents": 7960330235,
+      "net_cents": 28460706371,
+      "explanation": "New offers added $332.02 million. Lost offers removed $127.02 million. For the 27,985 applicants with offers under both policies, total principal rose by $79.60 million. Together those movements raised total principal by $284.61 million."
+    },
+    "matched": 50000,
+    "recorded_explanation": "The most frequent pair of recorded reasons accounted for 1,489 of 7,229 changed decisions (20.6%). In those cases the baseline sent a borderline application for review. The challenger approved the amount requested.",
+    "unchanged_explanation": "42,771 applications kept the same decision. Among them, 12,425 changed on another recorded field. The offer amount changed for 9,123 of them. All ten outputs stayed the same for 30,346 applications.",
+    "driver": {
+      "baseline_decision": "MANUAL_REVIEW",
+      "challenger_decision": "APPROVE",
+      "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+      "challenger_reason": "APPROVED_AS_REQUESTED",
+      "count": 1489,
+      "denominator": 7229,
+      "app_id": "APP-00000029"
+    },
+    "unchanged": {
+      "matched": 50000,
+      "same_decision": 42771,
+      "decision_only": 12425,
+      "all_fields": 30346,
+      "app_id": "APP-00000002",
+      "same_decision_changed_amount": 9123,
+      "amount_app_id": "APP-00000001",
+      "same_decision_unchanged_amount_other_change": 3302,
+      "other_app_id": "APP-00000016"
+    },
+    "gained": {
+      "total": 3019,
+      "driver": {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "APPROVE",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "APPROVED_AS_REQUESTED",
+        "count": 1489,
+        "denominator": 3019,
+        "app_id": "APP-00000029"
+      }
+    },
+    "lost": {
+      "total": 1569,
+      "driver": {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 625,
+        "denominator": 1569,
+        "app_id": "APP-00000005"
+      }
+    },
+    "reason_distribution": [
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "APPROVE",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "APPROVED_AS_REQUESTED",
+        "count": 1489,
+        "denominator": 7229,
+        "app_id": "APP-00000029"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "APPROVE",
+        "baseline_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "challenger_reason": "APPROVED_AS_REQUESTED",
+        "count": 1024,
+        "denominator": 7229,
+        "app_id": "APP-00000011"
+      },
+      {
+        "baseline_decision": "DECLINE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "POLICY_STOP_SEVERE_SYNTHETIC_RISK",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 769,
+        "denominator": 7229,
+        "app_id": "APP-00000167"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 625,
+        "denominator": 7229,
+        "app_id": "APP-00000005"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 447,
+        "denominator": 7229,
+        "app_id": "APP-00000030"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "APPROVE",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "APPROVED_AS_REQUESTED",
+        "count": 442,
+        "denominator": 7229,
+        "app_id": "APP-00000153"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "challenger_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "count": 422,
+        "denominator": 7229,
+        "app_id": "APP-00000265"
+      },
+      {
+        "baseline_decision": "DECLINE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "POLICY_STOP_SEVERE_SYNTHETIC_RISK",
+        "challenger_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "count": 351,
+        "denominator": 7229,
+        "app_id": "APP-00000346"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "count": 321,
+        "denominator": 7229,
+        "app_id": "APP-00000254"
+      },
+      {
+        "baseline_decision": "DECLINE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "POLICY_STOP_SEVERE_SYNTHETIC_RISK",
+        "challenger_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "count": 298,
+        "denominator": 7229,
+        "app_id": "APP-00000017"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "APPROVE",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "APPROVED_AS_REQUESTED",
+        "count": 252,
+        "denominator": 7229,
+        "app_id": "APP-00000061"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "count": 138,
+        "denominator": 7229,
+        "app_id": "APP-00000220"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 113,
+        "denominator": 7229,
+        "app_id": "APP-00000976"
+      },
+      {
+        "baseline_decision": "DECLINE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "POLICY_STOP_SEVERE_SYNTHETIC_RISK",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 104,
+        "denominator": 7229,
+        "app_id": "APP-00000328"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 95,
+        "denominator": 7229,
+        "app_id": "APP-00000385"
+      },
+      {
+        "baseline_decision": "DECLINE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "POLICY_STOP_SEVERE_DTI",
+        "challenger_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "count": 54,
+        "denominator": 7229,
+        "app_id": "APP-00001068"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "count": 50,
+        "denominator": 7229,
+        "app_id": "APP-00000410"
+      },
+      {
+        "baseline_decision": "DECLINE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "POLICY_STOP_SEVERE_DTI",
+        "challenger_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "count": 38,
+        "denominator": 7229,
+        "app_id": "APP-00001192"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 36,
+        "denominator": 7229,
+        "app_id": "APP-00000863"
+      },
+      {
+        "baseline_decision": "DECLINE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "POLICY_STOP_SEVERE_DTI",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 28,
+        "denominator": 7229,
+        "app_id": "APP-00000781"
+      },
+      {
+        "baseline_decision": "DECLINE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "POLICY_STOP_SEVERE_DTI",
+        "challenger_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "count": 27,
+        "denominator": 7229,
+        "app_id": "APP-00001150"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 25,
+        "denominator": 7229,
+        "app_id": "APP-00000204"
+      },
+      {
+        "baseline_decision": "DECLINE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "POLICY_STOP_SEVERE_DTI",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 21,
+        "denominator": 7229,
+        "app_id": "APP-00000071"
+      },
+      {
+        "baseline_decision": "DECLINE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "POLICY_STOP_SEVERE_DTI",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 21,
+        "denominator": 7229,
+        "app_id": "APP-00001080"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "APPROVE",
+        "baseline_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "challenger_reason": "APPROVED_AS_REQUESTED",
+        "count": 20,
+        "denominator": 7229,
+        "app_id": "APP-00001388"
+      },
+      {
+        "baseline_decision": "DECLINE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "POLICY_STOP_SEVERE_DTI",
+        "challenger_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "count": 13,
+        "denominator": 7229,
+        "app_id": "APP-00000765"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "count": 6,
+        "denominator": 7229,
+        "app_id": "APP-00003802"
+      }
+    ]
+  },
+  "CG10": {
+    "principal_bridge": {
+      "gained_cents": 3866850000,
+      "lost_cents": 25638685890,
+      "retained_count": 27000,
+      "retained_before_cents": 330006121834,
+      "retained_after_cents": 329962459294,
+      "retained_delta_cents": -43662540,
+      "net_cents": -21815498430,
+      "explanation": "New offers added $38.67 million. Lost offers removed $256.39 million. For the 27,000 applicants with offers under both policies, total principal fell by $0.44 million. Together those movements reduced total principal by $218.15 million."
+    },
+    "matched": 50000,
+    "recorded_explanation": "The most frequent pair of recorded reasons accounted for 1,288 of 5,706 changed decisions (22.6%). In those cases the baseline offered a different amount, citing elevated modeled risk. The challenger sent the application for review of its modeled risk.",
+    "unchanged_explanation": "44,294 applications kept the same decision. Among them, 3,708 changed on another recorded field. Every one of those applications kept the same offered amount. All ten outputs stayed the same for 40,586 applications.",
+    "driver": {
+      "baseline_decision": "COUNTEROFFER",
+      "challenger_decision": "MANUAL_REVIEW",
+      "baseline_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+      "challenger_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+      "count": 1288,
+      "denominator": 5706,
+      "app_id": "APP-00000023"
+    },
+    "unchanged": {
+      "matched": 50000,
+      "same_decision": 44294,
+      "decision_only": 3708,
+      "all_fields": 40586,
+      "app_id": "APP-00000001",
+      "same_decision_changed_amount": 0,
+      "amount_app_id": null,
+      "same_decision_unchanged_amount_other_change": 3708,
+      "other_app_id": "APP-00000024"
+    },
+    "gained": {
+      "total": 764,
+      "driver": {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "count": 519,
+        "denominator": 764,
+        "app_id": "APP-00000139"
+      }
+    },
+    "lost": {
+      "total": 2371,
+      "driver": {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "challenger_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "count": 1288,
+        "denominator": 2371,
+        "app_id": "APP-00000023"
+      }
+    },
+    "reason_distribution": [
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "challenger_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "count": 1288,
+        "denominator": 5706,
+        "app_id": "APP-00000023"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "POLICY_STOP_SEVERE_SYNTHETIC_RISK",
+        "count": 1094,
+        "denominator": 5706,
+        "app_id": "APP-00000039"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "count": 804,
+        "denominator": 5706,
+        "app_id": "APP-00000188"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "POLICY_STOP_SEVERE_SYNTHETIC_RISK",
+        "count": 669,
+        "denominator": 5706,
+        "app_id": "APP-00000044"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "count": 519,
+        "denominator": 5706,
+        "app_id": "APP-00000139"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "challenger_reason": "POLICY_STOP_SEVERE_SYNTHETIC_RISK",
+        "count": 498,
+        "denominator": 5706,
+        "app_id": "APP-00000053"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "challenger_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "count": 291,
+        "denominator": 5706,
+        "app_id": "APP-00000334"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "count": 224,
+        "denominator": 5706,
+        "app_id": "APP-00000027"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "challenger_reason": "POLICY_STOP_SEVERE_SYNTHETIC_RISK",
+        "count": 147,
+        "denominator": 5706,
+        "app_id": "APP-00000010"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "count": 115,
+        "denominator": 5706,
+        "app_id": "APP-00000061"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 32,
+        "denominator": 5706,
+        "app_id": "APP-00004560"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 12,
+        "denominator": 5706,
+        "app_id": "APP-00010989"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 9,
+        "denominator": 5706,
+        "app_id": "APP-00012984"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 4,
+        "denominator": 5706,
+        "app_id": "APP-00005124"
+      }
+    ]
+  },
+  "CG11": {
+    "principal_bridge": {
+      "gained_cents": 16367050000,
+      "lost_cents": 29494891947,
+      "retained_count": 25065,
+      "retained_before_cents": 326149915777,
+      "retained_after_cents": 301518936038,
+      "retained_delta_cents": -24630979739,
+      "net_cents": -37758821686,
+      "explanation": "New offers added $163.67 million. Lost offers removed $294.95 million. For the 25,065 applicants with offers under both policies, total principal fell by $246.31 million. Together those movements reduced total principal by $377.59 million."
+    },
+    "matched": 50000,
+    "recorded_explanation": "The most frequent pair of recorded reasons accounted for 3,688 of 6,001 changed decisions (61.5%). In those cases the baseline made a counteroffer, citing the product’s lending limit. The challenger sent the requested loan terms for review after flagging them as severely strained.",
+    "unchanged_explanation": "43,999 applications kept the same decision. Among them, 13,930 changed on another recorded field. The offer amount changed for 12,525 of them. All ten outputs stayed the same for 30,069 applications.",
+    "driver": {
+      "baseline_decision": "COUNTEROFFER",
+      "challenger_decision": "MANUAL_REVIEW",
+      "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+      "challenger_reason": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+      "count": 3688,
+      "denominator": 6001,
+      "app_id": "APP-00000001"
+    },
+    "unchanged": {
+      "matched": 50000,
+      "same_decision": 43999,
+      "decision_only": 13930,
+      "all_fields": 30069,
+      "app_id": "APP-00000002",
+      "same_decision_changed_amount": 12525,
+      "amount_app_id": "APP-00000003",
+      "same_decision_unchanged_amount_other_change": 1405,
+      "other_app_id": "APP-00000065"
+    },
+    "gained": {
+      "total": 1181,
+      "driver": {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 384,
+        "denominator": 1181,
+        "app_id": "APP-00000029"
+      }
+    },
+    "lost": {
+      "total": 4306,
+      "driver": {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+        "count": 3688,
+        "denominator": 4306,
+        "app_id": "APP-00000001"
+      }
+    },
+    "reason_distribution": [
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+        "count": 3688,
+        "denominator": 6001,
+        "app_id": "APP-00000001"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 483,
+        "denominator": 6001,
+        "app_id": "APP-00000014"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 471,
+        "denominator": 6001,
+        "app_id": "APP-00000047"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 384,
+        "denominator": 6001,
+        "app_id": "APP-00000029"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "count": 291,
+        "denominator": 6001,
+        "app_id": "APP-00000225"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 210,
+        "denominator": 6001,
+        "app_id": "APP-00000517"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 107,
+        "denominator": 6001,
+        "app_id": "APP-00000209"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 74,
+        "denominator": 6001,
+        "app_id": "APP-00000276"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 70,
+        "denominator": 6001,
+        "app_id": "APP-00000217"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 55,
+        "denominator": 6001,
+        "app_id": "APP-00000952"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 45,
+        "denominator": 6001,
+        "app_id": "APP-00000678"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 31,
+        "denominator": 6001,
+        "app_id": "APP-00005846"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 29,
+        "denominator": 6001,
+        "app_id": "APP-00002834"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 28,
+        "denominator": 6001,
+        "app_id": "APP-00004925"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 20,
+        "denominator": 6001,
+        "app_id": "APP-00000976"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 13,
+        "denominator": 6001,
+        "app_id": "APP-00002959"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "count": 2,
+        "denominator": 6001,
+        "app_id": "APP-00024277"
+      }
+    ]
+  },
+  "CG12": {
+    "principal_bridge": {
+      "gained_cents": 2814950000,
+      "lost_cents": 20753781688,
+      "retained_count": 18221,
+      "retained_before_cents": 223872324331,
+      "retained_after_cents": 223842906342,
+      "retained_delta_cents": -29417989,
+      "net_cents": -17968249677,
+      "explanation": "New offers added $28.15 million. Lost offers removed $207.54 million. For the 18,221 applicants with offers under both policies, total principal fell by $0.29 million. Together those movements reduced total principal by $179.68 million."
+    },
+    "matched": 50000,
+    "recorded_explanation": "The most frequent pair of recorded reasons accounted for 1,696 of 5,657 changed decisions (30.0%). In those cases the baseline sent the application for review after a counteroffer failed its feasibility check. The challenger declined the application under the severe modeled-risk rule.",
+    "unchanged_explanation": "44,343 applications kept the same decision. Among them, 2,554 changed on another recorded field. Every one of those applications kept the same offered amount. All ten outputs stayed the same for 41,789 applications.",
+    "driver": {
+      "baseline_decision": "MANUAL_REVIEW",
+      "challenger_decision": "DECLINE",
+      "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+      "challenger_reason": "POLICY_STOP_SEVERE_SYNTHETIC_RISK",
+      "count": 1696,
+      "denominator": 5657,
+      "app_id": "APP-00000020"
+    },
+    "unchanged": {
+      "matched": 50000,
+      "same_decision": 44343,
+      "decision_only": 2554,
+      "all_fields": 41789,
+      "app_id": "APP-00000001",
+      "same_decision_changed_amount": 0,
+      "amount_app_id": null,
+      "same_decision_unchanged_amount_other_change": 2554,
+      "other_app_id": "APP-00000003"
+    },
+    "gained": {
+      "total": 495,
+      "driver": {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "count": 343,
+        "denominator": 495,
+        "app_id": "APP-00000147"
+      }
+    },
+    "lost": {
+      "total": 2001,
+      "driver": {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "challenger_reason": "POLICY_STOP_SEVERE_SYNTHETIC_RISK",
+        "count": 770,
+        "denominator": 2001,
+        "app_id": "APP-00000030"
+      }
+    },
+    "reason_distribution": [
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "POLICY_STOP_SEVERE_SYNTHETIC_RISK",
+        "count": 1696,
+        "denominator": 5657,
+        "app_id": "APP-00000020"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "POLICY_STOP_SEVERE_SYNTHETIC_RISK",
+        "count": 961,
+        "denominator": 5657,
+        "app_id": "APP-00000040"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "challenger_reason": "POLICY_STOP_SEVERE_SYNTHETIC_RISK",
+        "count": 770,
+        "denominator": 5657,
+        "app_id": "APP-00000030"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "challenger_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "count": 754,
+        "denominator": 5657,
+        "app_id": "APP-00000023"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "count": 500,
+        "denominator": 5657,
+        "app_id": "APP-00000188"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "count": 343,
+        "denominator": 5657,
+        "app_id": "APP-00000147"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "DECLINE",
+        "baseline_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "challenger_reason": "POLICY_STOP_SEVERE_SYNTHETIC_RISK",
+        "count": 202,
+        "denominator": 5657,
+        "app_id": "APP-00000018"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "challenger_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "count": 175,
+        "denominator": 5657,
+        "app_id": "APP-00000517"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "count": 133,
+        "denominator": 5657,
+        "app_id": "APP-00000301"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "count": 75,
+        "denominator": 5657,
+        "app_id": "APP-00000061"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 25,
+        "denominator": 5657,
+        "app_id": "APP-00004645"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 11,
+        "denominator": 5657,
+        "app_id": "APP-00001777"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 8,
+        "denominator": 5657,
+        "app_id": "APP-00015594"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 4,
+        "denominator": 5657,
+        "app_id": "APP-00007721"
+      }
+    ]
+  },
+  "CG13": {
+    "principal_bridge": {
+      "gained_cents": 1400350000,
+      "lost_cents": 16331348036,
+      "retained_count": 23576,
+      "retained_before_cents": 270881443968,
+      "retained_after_cents": 269244750458,
+      "retained_delta_cents": -1636693510,
+      "net_cents": -16567691546,
+      "explanation": "New offers added $14.00 million. Lost offers removed $163.31 million. For the 23,576 applicants with offers under both policies, total principal fell by $16.37 million. Together those movements reduced total principal by $165.68 million."
+    },
+    "matched": 50000,
+    "recorded_explanation": "The most frequent pair of recorded reasons accounted for 5,446 of 7,802 changed decisions (69.8%). In those cases the baseline made a counteroffer, citing the product’s lending limit. The challenger sent the requested loan terms for review after flagging them as severely strained.",
+    "unchanged_explanation": "42,198 applications kept the same decision. Among them, 5,515 changed on another recorded field. The offer amount changed for 3,116 of them. All ten outputs stayed the same for 36,683 applications.",
+    "driver": {
+      "baseline_decision": "COUNTEROFFER",
+      "challenger_decision": "MANUAL_REVIEW",
+      "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+      "challenger_reason": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+      "count": 5446,
+      "denominator": 7802,
+      "app_id": "APP-00000037"
+    },
+    "unchanged": {
+      "matched": 50000,
+      "same_decision": 42198,
+      "decision_only": 5515,
+      "all_fields": 36683,
+      "app_id": "APP-00000001",
+      "same_decision_changed_amount": 3116,
+      "amount_app_id": "APP-00000003",
+      "same_decision_unchanged_amount_other_change": 2399,
+      "other_app_id": "APP-00000039"
+    },
+    "gained": {
+      "total": 727,
+      "driver": {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 373,
+        "denominator": 727,
+        "app_id": "APP-00000424"
+      }
+    },
+    "lost": {
+      "total": 6139,
+      "driver": {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+        "count": 5446,
+        "denominator": 6139,
+        "app_id": "APP-00000037"
+      }
+    },
+    "reason_distribution": [
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+        "count": 5446,
+        "denominator": 7802,
+        "app_id": "APP-00000037"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 909,
+        "denominator": 7802,
+        "app_id": "APP-00000012"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 373,
+        "denominator": 7802,
+        "app_id": "APP-00000424"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 235,
+        "denominator": 7802,
+        "app_id": "APP-00000318"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 223,
+        "denominator": 7802,
+        "app_id": "APP-00000069"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "count": 170,
+        "denominator": 7802,
+        "app_id": "APP-00000068"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 141,
+        "denominator": 7802,
+        "app_id": "APP-00000496"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 118,
+        "denominator": 7802,
+        "app_id": "APP-00000133"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 117,
+        "denominator": 7802,
+        "app_id": "APP-00000329"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 27,
+        "denominator": 7802,
+        "app_id": "APP-00001815"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 24,
+        "denominator": 7802,
+        "app_id": "APP-00004214"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 10,
+        "denominator": 7802,
+        "app_id": "APP-00001249"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 9,
+        "denominator": 7802,
+        "app_id": "APP-00010021"
+      }
+    ]
+  },
+  "CG14": {
+    "principal_bridge": {
+      "gained_cents": 1190250000,
+      "lost_cents": 14445620531,
+      "retained_count": 23449,
+      "retained_before_cents": 267975043968,
+      "retained_after_cents": 266614383736,
+      "retained_delta_cents": -1360660232,
+      "net_cents": -14616030763,
+      "explanation": "New offers added $11.90 million. Lost offers removed $144.46 million. For the 23,449 applicants with offers under both policies, total principal fell by $13.61 million. Together those movements reduced total principal by $146.16 million."
+    },
+    "matched": 50000,
+    "recorded_explanation": "The most frequent pair of recorded reasons accounted for 5,854 of 8,221 changed decisions (71.2%). In those cases the baseline made a counteroffer, citing the product’s lending limit. The challenger sent the requested loan terms for review after flagging them as severely strained.",
+    "unchanged_explanation": "41,779 applications kept the same decision. Among them, 5,575 changed on another recorded field. The offer amount changed for 3,072 of them. All ten outputs stayed the same for 36,204 applications.",
+    "driver": {
+      "baseline_decision": "COUNTEROFFER",
+      "challenger_decision": "MANUAL_REVIEW",
+      "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+      "challenger_reason": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+      "count": 5854,
+      "denominator": 8221,
+      "app_id": "APP-00000001"
+    },
+    "unchanged": {
+      "matched": 50000,
+      "same_decision": 41779,
+      "decision_only": 5575,
+      "all_fields": 36204,
+      "app_id": "APP-00000002",
+      "same_decision_changed_amount": 3072,
+      "amount_app_id": "APP-00000003",
+      "same_decision_unchanged_amount_other_change": 2503,
+      "other_app_id": "APP-00000065"
+    },
+    "gained": {
+      "total": 773,
+      "driver": {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 388,
+        "denominator": 773,
+        "app_id": "APP-00000029"
+      }
+    },
+    "lost": {
+      "total": 6536,
+      "driver": {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+        "count": 5854,
+        "denominator": 6536,
+        "app_id": "APP-00000001"
+      }
+    },
+    "reason_distribution": [
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+        "count": 5854,
+        "denominator": 8221,
+        "app_id": "APP-00000001"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 899,
+        "denominator": 8221,
+        "app_id": "APP-00000012"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 388,
+        "denominator": 8221,
+        "app_id": "APP-00000029"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 276,
+        "denominator": 8221,
+        "app_id": "APP-00000318"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 224,
+        "denominator": 8221,
+        "app_id": "APP-00000397"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "count": 216,
+        "denominator": 8221,
+        "app_id": "APP-00000068"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 148,
+        "denominator": 8221,
+        "app_id": "APP-00000061"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 107,
+        "denominator": 8221,
+        "app_id": "APP-00000133"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 75,
+        "denominator": 8221,
+        "app_id": "APP-00000592"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 13,
+        "denominator": 8221,
+        "app_id": "APP-00010739"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 10,
+        "denominator": 8221,
+        "app_id": "APP-00004214"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 7,
+        "denominator": 8221,
+        "app_id": "APP-00008528"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 4,
+        "denominator": 8221,
+        "app_id": "APP-00022878"
+      }
+    ]
+  },
+  "CG15": {
+    "principal_bridge": {
+      "gained_cents": 21834200000,
+      "lost_cents": 30357079417,
+      "retained_count": 21547,
+      "retained_before_cents": 351329786122,
+      "retained_after_cents": 327513254826,
+      "retained_delta_cents": -23816531296,
+      "net_cents": -32339410713,
+      "explanation": "New offers added $218.34 million. Lost offers removed $303.57 million. For the 21,547 applicants with offers under both policies, total principal fell by $238.17 million. Together those movements reduced total principal by $323.39 million."
+    },
+    "matched": 50000,
+    "recorded_explanation": "The most frequent pair of recorded reasons accounted for 1,943 of 4,318 changed decisions (45.0%). In those cases the baseline made a counteroffer, citing the product’s lending limit. The challenger sent the requested loan terms for review after flagging them as severely strained.",
+    "unchanged_explanation": "45,682 applications kept the same decision. Among them, 12,746 changed on another recorded field. The offer amount changed for 10,910 of them. All ten outputs stayed the same for 32,936 applications.",
+    "driver": {
+      "baseline_decision": "COUNTEROFFER",
+      "challenger_decision": "MANUAL_REVIEW",
+      "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+      "challenger_reason": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+      "count": 1943,
+      "denominator": 4318,
+      "app_id": "APP-00000026"
+    },
+    "unchanged": {
+      "matched": 50000,
+      "same_decision": 45682,
+      "decision_only": 12746,
+      "all_fields": 32936,
+      "app_id": "APP-00000001",
+      "same_decision_changed_amount": 10910,
+      "amount_app_id": "APP-00000003",
+      "same_decision_unchanged_amount_other_change": 1836,
+      "other_app_id": "APP-00000016"
+    },
+    "gained": {
+      "total": 1182,
+      "driver": {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 441,
+        "denominator": 1182,
+        "app_id": "APP-00000397"
+      }
+    },
+    "lost": {
+      "total": 2606,
+      "driver": {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+        "count": 1943,
+        "denominator": 2606,
+        "app_id": "APP-00000026"
+      }
+    },
+    "reason_distribution": [
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+        "count": 1943,
+        "denominator": 4318,
+        "app_id": "APP-00000026"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 535,
+        "denominator": 4318,
+        "app_id": "APP-00000051"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 485,
+        "denominator": 4318,
+        "app_id": "APP-00000032"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 441,
+        "denominator": 4318,
+        "app_id": "APP-00000397"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 277,
+        "denominator": 4318,
+        "app_id": "APP-00000412"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "count": 202,
+        "denominator": 4318,
+        "app_id": "APP-00000383"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 112,
+        "denominator": 4318,
+        "app_id": "APP-00000251"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 62,
+        "denominator": 4318,
+        "app_id": "APP-00000585"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 56,
+        "denominator": 4318,
+        "app_id": "APP-00000229"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 44,
+        "denominator": 4318,
+        "app_id": "APP-00000191"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 38,
+        "denominator": 4318,
+        "app_id": "APP-00002933"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 35,
+        "denominator": 4318,
+        "app_id": "APP-00000483"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 32,
+        "denominator": 4318,
+        "app_id": "APP-00001881"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 31,
+        "denominator": 4318,
+        "app_id": "APP-00000867"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 12,
+        "denominator": 4318,
+        "app_id": "APP-00000976"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 9,
+        "denominator": 4318,
+        "app_id": "APP-00002349"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "count": 2,
+        "denominator": 4318,
+        "app_id": "APP-00032345"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "count": 1,
+        "denominator": 4318,
+        "app_id": "APP-00040911"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "count": 1,
+        "denominator": 4318,
+        "app_id": "APP-00022478"
+      }
+    ]
+  },
+  "CG16": {
+    "principal_bridge": {
+      "gained_cents": 866600000,
+      "lost_cents": 10497988145,
+      "retained_count": 25010,
+      "retained_before_cents": 371508674265,
+      "retained_after_cents": 370472873048,
+      "retained_delta_cents": -1035801217,
+      "net_cents": -10667189362,
+      "explanation": "New offers added $8.67 million. Lost offers removed $104.98 million. For the 25,010 applicants with offers under both policies, total principal fell by $10.36 million. Together those movements reduced total principal by $106.67 million."
+    },
+    "matched": 50000,
+    "recorded_explanation": "The most frequent pair of recorded reasons accounted for 4,032 of 5,728 changed decisions (70.4%). In those cases the baseline made a counteroffer, citing the product’s lending limit. The challenger sent the requested loan terms for review after flagging them as severely strained.",
+    "unchanged_explanation": "44,272 applications kept the same decision. Among them, 4,232 changed on another recorded field. The offer amount changed for 2,259 of them. All ten outputs stayed the same for 40,040 applications.",
+    "driver": {
+      "baseline_decision": "COUNTEROFFER",
+      "challenger_decision": "MANUAL_REVIEW",
+      "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+      "challenger_reason": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+      "count": 4032,
+      "denominator": 5728,
+      "app_id": "APP-00000001"
+    },
+    "unchanged": {
+      "matched": 50000,
+      "same_decision": 44272,
+      "decision_only": 4232,
+      "all_fields": 40040,
+      "app_id": "APP-00000002",
+      "same_decision_changed_amount": 2259,
+      "amount_app_id": "APP-00000034",
+      "same_decision_unchanged_amount_other_change": 1973,
+      "other_app_id": "APP-00000065"
+    },
+    "gained": {
+      "total": 524,
+      "driver": {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 266,
+        "denominator": 524,
+        "app_id": "APP-00000029"
+      }
+    },
+    "lost": {
+      "total": 4548,
+      "driver": {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+        "count": 4032,
+        "denominator": 4548,
+        "app_id": "APP-00000001"
+      }
+    },
+    "reason_distribution": [
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+        "count": 4032,
+        "denominator": 5728,
+        "app_id": "APP-00000001"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 644,
+        "denominator": 5728,
+        "app_id": "APP-00000047"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 266,
+        "denominator": 5728,
+        "app_id": "APP-00000029"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 194,
+        "denominator": 5728,
+        "app_id": "APP-00000483"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 150,
+        "denominator": 5728,
+        "app_id": "APP-00000397"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "count": 135,
+        "denominator": 5728,
+        "app_id": "APP-00000225"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 114,
+        "denominator": 5728,
+        "app_id": "APP-00000026"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 107,
+        "denominator": 5728,
+        "app_id": "APP-00000061"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 58,
+        "denominator": 5728,
+        "app_id": "APP-00004685"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 12,
+        "denominator": 5728,
+        "app_id": "APP-00017415"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 9,
+        "denominator": 5728,
+        "app_id": "APP-00004214"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 4,
+        "denominator": 5728,
+        "app_id": "APP-00022878"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 3,
+        "denominator": 5728,
+        "app_id": "APP-00008528"
+      }
+    ]
+  },
+  "CG17": {
+    "principal_bridge": {
+      "gained_cents": 866600000,
+      "lost_cents": 10497988145,
+      "retained_count": 24445,
+      "retained_before_cents": 346996351221,
+      "retained_after_cents": 345960550004,
+      "retained_delta_cents": -1035801217,
+      "net_cents": -10667189362,
+      "explanation": "New offers added $8.67 million. Lost offers removed $104.98 million. For the 24,445 applicants with offers under both policies, total principal fell by $10.36 million. Together those movements reduced total principal by $106.67 million."
+    },
+    "matched": 50000,
+    "recorded_explanation": "The most frequent pair of recorded reasons accounted for 4,032 of 5,728 changed decisions (70.4%). In those cases the baseline made a counteroffer, citing the product’s lending limit. The challenger sent the requested loan terms for review after flagging them as severely strained.",
+    "unchanged_explanation": "44,272 applications kept the same decision. Among them, 4,232 changed on another recorded field. The offer amount changed for 2,259 of them. All ten outputs stayed the same for 40,040 applications.",
+    "driver": {
+      "baseline_decision": "COUNTEROFFER",
+      "challenger_decision": "MANUAL_REVIEW",
+      "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+      "challenger_reason": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+      "count": 4032,
+      "denominator": 5728,
+      "app_id": "APP-00000001"
+    },
+    "unchanged": {
+      "matched": 50000,
+      "same_decision": 44272,
+      "decision_only": 4232,
+      "all_fields": 40040,
+      "app_id": "APP-00000002",
+      "same_decision_changed_amount": 2259,
+      "amount_app_id": "APP-00000034",
+      "same_decision_unchanged_amount_other_change": 1973,
+      "other_app_id": "APP-00000065"
+    },
+    "gained": {
+      "total": 524,
+      "driver": {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 266,
+        "denominator": 524,
+        "app_id": "APP-00000029"
+      }
+    },
+    "lost": {
+      "total": 4548,
+      "driver": {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+        "count": 4032,
+        "denominator": 4548,
+        "app_id": "APP-00000001"
+      }
+    },
+    "reason_distribution": [
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+        "count": 4032,
+        "denominator": 5728,
+        "app_id": "APP-00000001"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 644,
+        "denominator": 5728,
+        "app_id": "APP-00000047"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 266,
+        "denominator": 5728,
+        "app_id": "APP-00000029"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 194,
+        "denominator": 5728,
+        "app_id": "APP-00000483"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 150,
+        "denominator": 5728,
+        "app_id": "APP-00000397"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "count": 135,
+        "denominator": 5728,
+        "app_id": "APP-00000225"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 114,
+        "denominator": 5728,
+        "app_id": "APP-00000026"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 107,
+        "denominator": 5728,
+        "app_id": "APP-00000061"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 58,
+        "denominator": 5728,
+        "app_id": "APP-00004685"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 12,
+        "denominator": 5728,
+        "app_id": "APP-00017415"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 9,
+        "denominator": 5728,
+        "app_id": "APP-00004214"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 4,
+        "denominator": 5728,
+        "app_id": "APP-00022878"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 3,
+        "denominator": 5728,
+        "app_id": "APP-00008528"
+      }
+    ]
+  },
+  "CG18": {
+    "principal_bridge": {
+      "gained_cents": 20766900000,
+      "lost_cents": 14240930465,
+      "retained_count": 29014,
+      "retained_before_cents": 368486881945,
+      "retained_after_cents": 343207351482,
+      "retained_delta_cents": -25279530463,
+      "net_cents": -18753560928,
+      "explanation": "New offers added $207.67 million. Lost offers removed $142.41 million. For the 29,014 applicants with offers under both policies, total principal fell by $252.80 million. Together those movements reduced total principal by $187.54 million."
+    },
+    "matched": 50000,
+    "recorded_explanation": "The most frequent pair of recorded reasons accounted for 663 of 2,790 changed decisions (23.8%). In those cases the baseline approved the amount requested. The challenger made a counteroffer, citing the product’s lending limit.",
+    "unchanged_explanation": "47,210 applications kept the same decision. Among them, 17,029 changed on another recorded field. The offer amount changed for 15,718 of them. All ten outputs stayed the same for 30,181 applications.",
+    "driver": {
+      "baseline_decision": "APPROVE",
+      "challenger_decision": "COUNTEROFFER",
+      "baseline_reason": "APPROVED_AS_REQUESTED",
+      "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+      "count": 663,
+      "denominator": 2790,
+      "app_id": "APP-00000014"
+    },
+    "unchanged": {
+      "matched": 50000,
+      "same_decision": 47210,
+      "decision_only": 17029,
+      "all_fields": 30181,
+      "app_id": "APP-00000002",
+      "same_decision_changed_amount": 15718,
+      "amount_app_id": "APP-00000001",
+      "same_decision_unchanged_amount_other_change": 1311,
+      "other_app_id": "APP-00000065"
+    },
+    "gained": {
+      "total": 1337,
+      "driver": {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 481,
+        "denominator": 1337,
+        "app_id": "APP-00000029"
+      }
+    },
+    "lost": {
+      "total": 748,
+      "driver": {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 616,
+        "denominator": 748,
+        "app_id": "APP-00000047"
+      }
+    },
+    "reason_distribution": [
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 663,
+        "denominator": 2790,
+        "app_id": "APP-00000014"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 616,
+        "denominator": 2790,
+        "app_id": "APP-00000047"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 481,
+        "denominator": 2790,
+        "app_id": "APP-00000029"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 279,
+        "denominator": 2790,
+        "app_id": "APP-00000517"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "count": 249,
+        "denominator": 2790,
+        "app_id": "APP-00000225"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 132,
+        "denominator": 2790,
+        "app_id": "APP-00000061"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 66,
+        "denominator": 2790,
+        "app_id": "APP-00000860"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 55,
+        "denominator": 2790,
+        "app_id": "APP-00000229"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 48,
+        "denominator": 2790,
+        "app_id": "APP-00001961"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 48,
+        "denominator": 2790,
+        "app_id": "APP-00002796"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 42,
+        "denominator": 2790,
+        "app_id": "APP-00004570"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 42,
+        "denominator": 2790,
+        "app_id": "APP-00000678"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 35,
+        "denominator": 2790,
+        "app_id": "APP-00000976"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 24,
+        "denominator": 2790,
+        "app_id": "APP-00004925"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 8,
+        "denominator": 2790,
+        "app_id": "APP-00002959"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "count": 2,
+        "denominator": 2790,
+        "app_id": "APP-00024277"
+      }
+    ]
+  },
+  "CG19": {
+    "principal_bridge": {
+      "gained_cents": 16443750000,
+      "lost_cents": 11125041947,
+      "retained_count": 28736,
+      "retained_before_cents": 344519765777,
+      "retained_after_cents": 317194986038,
+      "retained_delta_cents": -27324779739,
+      "net_cents": -22006071686,
+      "explanation": "New offers added $164.44 million. Lost offers removed $111.25 million. For the 28,736 applicants with offers under both policies, total principal fell by $273.25 million. Together those movements reduced total principal by $220.06 million."
+    },
+    "matched": 50000,
+    "recorded_explanation": "The most frequent pair of recorded reasons accounted for 483 of 2,350 changed decisions (20.6%). In those cases the baseline approved the amount requested. The challenger made a counteroffer, citing the product’s lending limit.",
+    "unchanged_explanation": "47,650 applications kept the same decision. Among them, 17,725 changed on another recorded field. The offer amount changed for 16,196 of them. All ten outputs stayed the same for 29,925 applications.",
+    "driver": {
+      "baseline_decision": "APPROVE",
+      "challenger_decision": "COUNTEROFFER",
+      "baseline_reason": "APPROVED_AS_REQUESTED",
+      "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+      "count": 483,
+      "denominator": 2350,
+      "app_id": "APP-00000014"
+    },
+    "unchanged": {
+      "matched": 50000,
+      "same_decision": 47650,
+      "decision_only": 17725,
+      "all_fields": 29925,
+      "app_id": "APP-00000002",
+      "same_decision_changed_amount": 16196,
+      "amount_app_id": "APP-00000001",
+      "same_decision_unchanged_amount_other_change": 1529,
+      "other_app_id": "APP-00000065"
+    },
+    "gained": {
+      "total": 1201,
+      "driver": {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 384,
+        "denominator": 1201,
+        "app_id": "APP-00000029"
+      }
+    },
+    "lost": {
+      "total": 635,
+      "driver": {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 471,
+        "denominator": 635,
+        "app_id": "APP-00000047"
+      }
+    },
+    "reason_distribution": [
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 483,
+        "denominator": 2350,
+        "app_id": "APP-00000014"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 471,
+        "denominator": 2350,
+        "app_id": "APP-00000047"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 384,
+        "denominator": 2350,
+        "app_id": "APP-00000029"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "count": 291,
+        "denominator": 2350,
+        "app_id": "APP-00000225"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 210,
+        "denominator": 2350,
+        "app_id": "APP-00000517"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 107,
+        "denominator": 2350,
+        "app_id": "APP-00000209"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 74,
+        "denominator": 2350,
+        "app_id": "APP-00000276"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 70,
+        "denominator": 2350,
+        "app_id": "APP-00000217"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 62,
+        "denominator": 2350,
+        "app_id": "APP-00000678"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 55,
+        "denominator": 2350,
+        "app_id": "APP-00000952"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 40,
+        "denominator": 2350,
+        "app_id": "APP-00000526"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 31,
+        "denominator": 2350,
+        "app_id": "APP-00005846"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 29,
+        "denominator": 2350,
+        "app_id": "APP-00002834"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 28,
+        "denominator": 2350,
+        "app_id": "APP-00004925"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 13,
+        "denominator": 2350,
+        "app_id": "APP-00002959"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "count": 2,
+        "denominator": 2350,
+        "app_id": "APP-00024277"
+      }
+    ]
+  },
+  "CG20": {
+    "principal_bridge": {
+      "gained_cents": 45567100000,
+      "lost_cents": 13386829417,
+      "retained_count": 23457,
+      "retained_before_cents": 368300036122,
+      "retained_after_cents": 342342404826,
+      "retained_delta_cents": -25957631296,
+      "net_cents": 6222639287,
+      "explanation": "New offers added $455.67 million. Lost offers removed $133.87 million. For the 23,457 applicants with offers under both policies, total principal fell by $259.58 million. Together those movements raised total principal by $62.23 million."
+    },
+    "matched": 50000,
+    "recorded_explanation": "The most frequent pair of recorded reasons accounted for 4,506 of 7,573 changed decisions (59.5%). In those cases the baseline sent the requested loan terms for review after flagging them as severely strained. The challenger made a counteroffer, citing the product’s lending limit.",
+    "unchanged_explanation": "42,427 applications kept the same decision. Among them, 15,288 changed on another recorded field. The offer amount changed for 12,820 of them. All ten outputs stayed the same for 27,139 applications.",
+    "driver": {
+      "baseline_decision": "MANUAL_REVIEW",
+      "challenger_decision": "COUNTEROFFER",
+      "baseline_reason": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+      "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+      "count": 4506,
+      "denominator": 7573,
+      "app_id": "APP-00000001"
+    },
+    "unchanged": {
+      "matched": 50000,
+      "same_decision": 42427,
+      "decision_only": 15288,
+      "all_fields": 27139,
+      "app_id": "APP-00000002",
+      "same_decision_changed_amount": 12820,
+      "amount_app_id": "APP-00000003",
+      "same_decision_unchanged_amount_other_change": 2468,
+      "other_app_id": "APP-00000010"
+    },
+    "gained": {
+      "total": 6347,
+      "driver": {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 4506,
+        "denominator": 6347,
+        "app_id": "APP-00000001"
+      }
+    },
+    "lost": {
+      "total": 696,
+      "driver": {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 535,
+        "denominator": 696,
+        "app_id": "APP-00000051"
+      }
+    },
+    "reason_distribution": [
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 4506,
+        "denominator": 7573,
+        "app_id": "APP-00000001"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "count": 535,
+        "denominator": 7573,
+        "app_id": "APP-00000051"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 485,
+        "denominator": 7573,
+        "app_id": "APP-00000032"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 441,
+        "denominator": 7573,
+        "app_id": "APP-00000397"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 372,
+        "denominator": 7573,
+        "app_id": "APP-00000122"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 277,
+        "denominator": 7573,
+        "app_id": "APP-00000412"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+        "challenger_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "count": 264,
+        "denominator": 7573,
+        "app_id": "APP-00000142"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "count": 202,
+        "denominator": 7573,
+        "app_id": "APP-00000383"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 112,
+        "denominator": 7573,
+        "app_id": "APP-00000251"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 68,
+        "denominator": 7573,
+        "app_id": "APP-00000483"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 62,
+        "denominator": 7573,
+        "app_id": "APP-00000585"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 56,
+        "denominator": 7573,
+        "app_id": "APP-00000229"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 44,
+        "denominator": 7573,
+        "app_id": "APP-00000191"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_DTI_REVIEW",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 38,
+        "denominator": 7573,
+        "app_id": "APP-00002933"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "count": 35,
+        "denominator": 7573,
+        "app_id": "APP-00000622"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 32,
+        "denominator": 7573,
+        "app_id": "APP-00001881"
+      },
+      {
+        "baseline_decision": "COUNTEROFFER",
+        "challenger_decision": "MANUAL_REVIEW",
+        "baseline_reason": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "challenger_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "count": 31,
+        "denominator": 7573,
+        "app_id": "APP-00000867"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_SYNTHETIC_RISK_REVIEW",
+        "challenger_reason": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "count": 9,
+        "denominator": 7573,
+        "app_id": "APP-00002349"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "count": 2,
+        "denominator": 7573,
+        "app_id": "APP-00032345"
+      },
+      {
+        "baseline_decision": "APPROVE",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "APPROVED_AS_REQUESTED",
+        "challenger_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "count": 1,
+        "denominator": 7573,
+        "app_id": "APP-00040911"
+      },
+      {
+        "baseline_decision": "MANUAL_REVIEW",
+        "challenger_decision": "COUNTEROFFER",
+        "baseline_reason": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "challenger_reason": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "count": 1,
+        "denominator": 7573,
+        "app_id": "APP-00022478"
+      }
+    ]
+  }
+}

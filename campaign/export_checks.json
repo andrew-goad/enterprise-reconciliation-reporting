@@ -1,0 +1,29 @@
+{
+  "featured_case": {
+    "application": "APP-00037759",
+    "movement": "GAINED"
+  },
+  "single_application_all_pairs": 20,
+  "full_CG02": {
+    "matched": 50000,
+    "decision_changed": 6884,
+    "any_output_changed": 19098,
+    "gained": 2839,
+    "lost": 1476,
+    "zero_declines": 12703,
+    "null_reviews": 7535
+  },
+  "unchanged_row": {
+    "application": "APP-00049999",
+    "all_rows": 1,
+    "changed_only": 0
+  },
+  "changed_only_CG02": 19098,
+  "invalid_controls": {
+    "empty_id": "rejected; prior CSV preserved",
+    "missing_id": "rejected; prior CSV preserved",
+    "invalid_group": "rejected; prior CSV preserved",
+    "empty_group": "rejected; prior CSV preserved",
+    "bad_final_shard": "rejected after 49,900 pairs; prior CSV preserved"
+  }
+}

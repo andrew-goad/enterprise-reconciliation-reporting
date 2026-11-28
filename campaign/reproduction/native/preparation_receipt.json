@@ -1,0 +1,130 @@
+{
+  "verified_method": "Standard-library input preparation; cell masks decoded independently against the portable campaign replay. Native SAS execution pending.",
+  "scope": "20 pairs, 31 distinct selected runs, 39 in archive",
+  "prepared_run_csv_bytes": 277983214,
+  "projected_input_rows": 1550000,
+  "matched_pair_observations": 1000000,
+  "groups": {
+    "CG01": {
+      "matched": 50000,
+      "decision_changes": 4510,
+      "any_of_ten": 7164,
+      "changed_cells": 47815
+    },
+    "CG02": {
+      "matched": 50000,
+      "decision_changes": 6884,
+      "any_of_ten": 19098,
+      "changed_cells": 109222
+    },
+    "CG03": {
+      "matched": 50000,
+      "decision_changes": 3240,
+      "any_of_ten": 14335,
+      "changed_cells": 66366
+    },
+    "CG04": {
+      "matched": 50000,
+      "decision_changes": 6810,
+      "any_of_ten": 19701,
+      "changed_cells": 122022
+    },
+    "CG05": {
+      "matched": 50000,
+      "decision_changes": 5862,
+      "any_of_ten": 9940,
+      "changed_cells": 72700
+    },
+    "CG06": {
+      "matched": 50000,
+      "decision_changes": 2219,
+      "any_of_ten": 2219,
+      "changed_cells": 22190
+    },
+    "CG07": {
+      "matched": 50000,
+      "decision_changes": 2912,
+      "any_of_ten": 15128,
+      "changed_cells": 67849
+    },
+    "CG08": {
+      "matched": 50000,
+      "decision_changes": 2952,
+      "any_of_ten": 15422,
+      "changed_cells": 69295
+    },
+    "CG09": {
+      "matched": 50000,
+      "decision_changes": 7229,
+      "any_of_ten": 19654,
+      "changed_cells": 113577
+    },
+    "CG10": {
+      "matched": 50000,
+      "decision_changes": 5706,
+      "any_of_ten": 9414,
+      "changed_cells": 60854
+    },
+    "CG11": {
+      "matched": 50000,
+      "decision_changes": 6001,
+      "any_of_ten": 19931,
+      "changed_cells": 119902
+    },
+    "CG12": {
+      "matched": 50000,
+      "decision_changes": 5657,
+      "any_of_ten": 8211,
+      "changed_cells": 59026
+    },
+    "CG13": {
+      "matched": 50000,
+      "decision_changes": 7802,
+      "any_of_ten": 13317,
+      "changed_cells": 97409
+    },
+    "CG14": {
+      "matched": 50000,
+      "decision_changes": 8221,
+      "any_of_ten": 13796,
+      "changed_cells": 101413
+    },
+    "CG15": {
+      "matched": 50000,
+      "decision_changes": 4318,
+      "any_of_ten": 17064,
+      "changed_cells": 95090
+    },
+    "CG16": {
+      "matched": 50000,
+      "decision_changes": 5728,
+      "any_of_ten": 9960,
+      "changed_cells": 72145
+    },
+    "CG17": {
+      "matched": 50000,
+      "decision_changes": 5728,
+      "any_of_ten": 9960,
+      "changed_cells": 72145
+    },
+    "CG18": {
+      "matched": 50000,
+      "decision_changes": 2790,
+      "any_of_ten": 19819,
+      "changed_cells": 105475
+    },
+    "CG19": {
+      "matched": 50000,
+      "decision_changes": 2350,
+      "any_of_ten": 20075,
+      "changed_cells": 104807
+    },
+    "CG20": {
+      "matched": 50000,
+      "decision_changes": 7573,
+      "any_of_ten": 22861,
+      "changed_cells": 143078
+    }
+  },
+  "macro_compiled_or_ran": false
+}

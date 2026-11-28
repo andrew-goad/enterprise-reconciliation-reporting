@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "tests": 15,
+  "scenarios": [
+    "test_bad_amounts",
+    "test_bad_decisions_and_input_schema",
+    "test_cli_rejects_bad_config_without_touching_output",
+    "test_composite_keys_mapped_headers_and_exclusions",
+    "test_configured_null_and_original_numeric_formats",
+    "test_decimal_precision_without_rounding",
+    "test_duplicate_and_blank_keys",
+    "test_empty_files_with_headers",
+    "test_multiline_quotes_unicode_and_html_escaping",
+    "test_overlapping_fields_and_bad_roles",
+    "test_preserves_existing_outputs_and_input_on_retry",
+    "test_reserved_output_fails_without_altering_other_job",
+    "test_sample_counts_details_and_linked_members",
+    "test_source_key_and_label_fidelity",
+    "test_ties_and_filtered_member_capacity"
+  ]
+}

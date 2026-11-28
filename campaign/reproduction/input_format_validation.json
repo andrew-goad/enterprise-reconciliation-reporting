@@ -1,0 +1,55 @@
+{
+  "format_pairs": [
+    "csv to csv",
+    "csv to tsv",
+    "csv to xlsx",
+    "csv to sqlite",
+    "tsv to csv",
+    "tsv to tsv",
+    "tsv to xlsx",
+    "tsv to sqlite",
+    "xlsx to csv",
+    "xlsx to tsv",
+    "xlsx to xlsx",
+    "xlsx to sqlite",
+    "sqlite to csv",
+    "sqlite to tsv",
+    "sqlite to xlsx",
+    "sqlite to sqlite"
+  ],
+  "paired_runs_checked": 16,
+  "counts_per_run": {
+    "matched": 5,
+    "baseline_only": 1,
+    "challenger_only": 1,
+    "decision_changed": 2,
+    "any_field_changed": 3,
+    "terms_only": 1,
+    "all_fields_stable": 2,
+    "baseline_rows": 6,
+    "challenger_rows": 6
+  },
+  "field_differences_per_run": 7,
+  "five_group_downloads_and_all_seven_field_values_agree_with_csv": true,
+  "source_bytes_unchanged_after_each_run": true,
+  "source_hashes_and_sheet_table_provenance_checked": true,
+  "invalid_cases_rejected_without_output": [
+    "ambiguous-sheet",
+    "ambiguous-table",
+    "unknown-sheet",
+    "unknown-table",
+    "sheet-for-delimited",
+    "invalid-workbook-bytes",
+    "invalid-database-bytes",
+    "duplicate-worksheet-key",
+    "formula-in-compared-amount",
+    "formatted-numeric-key"
+  ],
+  "calendar_and_zero_padded_text_key_agree_with_tsv": true,
+  "committed_wal_update_observed_and_main_wal_bytes_unchanged": true,
+  "dependencies": {
+    "openpyxl": "3.1.5",
+    "sqlite": "3.53.1",
+    "python": "3.12.14"
+  }
+}

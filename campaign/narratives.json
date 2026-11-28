@@ -1,0 +1,1802 @@
+{
+  "CG01": {
+    "headline": "Tighter risk screening moved 1,599 applications from review to decline.",
+    "movement": "4,510 final decisions changed. 559 applications gained an offer and 1,783 lost one, leaving 1,224 fewer offers overall.",
+    "concentration": "Auto loans had the highest decision-change rate at 9.7% (962 of 9,946 applications).",
+    "exposure": "Total offered dollars fell by $149.28 million. Modeled expected loss on those offers fell by $7.22 million.",
+    "example": {
+      "id": "APP-00000039",
+      "baseline": "MANUAL_REVIEW",
+      "challenger": "DECLINE",
+      "product": "AUTO_LOAN",
+      "request": 80000.0,
+      "principal": [
+        null,
+        0.0
+      ],
+      "reason": [
+        "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "POLICY_STOP_SEVERE_SYNTHETIC_RISK"
+      ],
+      "description": "The applicant requested $80,000.00. The baseline sent the application to manual review. The challenger declined the application.",
+      "selection": "Lowest application ID in the most frequent changed-decision transition"
+    },
+    "primary_transition": {
+      "from": "MANUAL_REVIEW",
+      "to": "DECLINE",
+      "count": 1599
+    },
+    "product": {
+      "name": "AUTO_LOAN",
+      "eligible": 9946,
+      "decisions_changed": 962,
+      "gained": 168,
+      "lost": 287,
+      "change_rate": 0.09672230042228032
+    },
+    "products": [
+      {
+        "name": "AUTO_LOAN",
+        "eligible": 9946,
+        "decisions_changed": 962,
+        "gained": 168,
+        "lost": 287,
+        "change_rate": 0.09672230042228032
+      },
+      {
+        "name": "HELOC",
+        "eligible": 4962,
+        "decisions_changed": 476,
+        "gained": 51,
+        "lost": 217,
+        "change_rate": 0.09592906086255543
+      },
+      {
+        "name": "MORTGAGE",
+        "eligible": 15065,
+        "decisions_changed": 1393,
+        "gained": 112,
+        "lost": 797,
+        "change_rate": 0.09246598075008297
+      },
+      {
+        "name": "REVOLVING_LINE",
+        "eligible": 12455,
+        "decisions_changed": 1049,
+        "gained": 145,
+        "lost": 291,
+        "change_rate": 0.08422320353271778
+      },
+      {
+        "name": "UNSECURED_PERSONAL_LOAN",
+        "eligible": 7572,
+        "decisions_changed": 630,
+        "gained": 83,
+        "lost": 191,
+        "change_rate": 0.0832012678288431
+      }
+    ],
+    "numbers": {
+      "matched": 50000,
+      "decisions_changed": 4510,
+      "baseline_offers": 29762,
+      "challenger_offers": 28538,
+      "gained": 559,
+      "lost": 1783,
+      "net": -1224,
+      "amount_delta": "-149278975.34",
+      "modeled_loss_delta": "-7224140.44185000000000"
+    },
+    "comparison": "Baseline vs Tighter Synthetic Risk"
+  },
+  "CG02": {
+    "headline": "Growth moved 1,587 applications directly from review to approval.",
+    "movement": "6,884 final decisions changed. 2,839 applications gained an offer and 1,476 lost one, leaving 1,363 more offers overall.",
+    "concentration": "Auto loans had the highest decision-change rate at 16.9% (1,678 of 9,946 applications).",
+    "exposure": "Total offered dollars rose by $238.42 million. Modeled expected loss on those offers rose by $8.68 million.",
+    "example": {
+      "id": "APP-00037759",
+      "baseline": "MANUAL_REVIEW",
+      "challenger": "COUNTEROFFER",
+      "product": "MORTGAGE",
+      "request": 672639.12,
+      "principal": [
+        null,
+        370000.0
+      ],
+      "reason": [
+        "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT"
+      ],
+      "description": "The applicant requested $672,639.12. The baseline sent the application to manual review. The challenger proposed a $370,000.00 counteroffer.",
+      "selection": "Featured application"
+    },
+    "primary_transition": {
+      "from": "MANUAL_REVIEW",
+      "to": "APPROVE",
+      "count": 1587
+    },
+    "product": {
+      "name": "AUTO_LOAN",
+      "eligible": 9946,
+      "decisions_changed": 1678,
+      "gained": 643,
+      "lost": 435,
+      "change_rate": 0.16871103961391515
+    },
+    "products": [
+      {
+        "name": "AUTO_LOAN",
+        "eligible": 9946,
+        "decisions_changed": 1678,
+        "gained": 643,
+        "lost": 435,
+        "change_rate": 0.16871103961391515
+      },
+      {
+        "name": "HELOC",
+        "eligible": 4962,
+        "decisions_changed": 701,
+        "gained": 284,
+        "lost": 151,
+        "change_rate": 0.14127367996775494
+      },
+      {
+        "name": "MORTGAGE",
+        "eligible": 15065,
+        "decisions_changed": 1256,
+        "gained": 781,
+        "lost": 93,
+        "change_rate": 0.08337205443079987
+      },
+      {
+        "name": "REVOLVING_LINE",
+        "eligible": 12455,
+        "decisions_changed": 2037,
+        "gained": 671,
+        "lost": 520,
+        "change_rate": 0.16354877559213168
+      },
+      {
+        "name": "UNSECURED_PERSONAL_LOAN",
+        "eligible": 7572,
+        "decisions_changed": 1212,
+        "gained": 460,
+        "lost": 277,
+        "change_rate": 0.1600633914421553
+      }
+    ],
+    "numbers": {
+      "matched": 50000,
+      "decisions_changed": 6884,
+      "baseline_offers": 29762,
+      "challenger_offers": 31125,
+      "gained": 2839,
+      "lost": 1476,
+      "net": 1363,
+      "amount_delta": "238420137.98",
+      "modeled_loss_delta": "8675249.92330000000000"
+    },
+    "comparison": "Baseline vs Growth Oriented"
+  },
+  "CG03": {
+    "headline": "Tighter affordability limits sent 1,476 baseline approvals to review.",
+    "movement": "3,240 final decisions changed. 536 applications gained an offer and 2,022 lost one, leaving 1,486 fewer offers overall.",
+    "concentration": "Mortgages had the highest decision-change rate at 8.4% (1,271 of 15,065 applications).",
+    "exposure": "Total offered dollars fell by $257.84 million. Modeled expected loss on those offers fell by $3.53 million.",
+    "example": {
+      "id": "APP-00000047",
+      "baseline": "APPROVE",
+      "challenger": "MANUAL_REVIEW",
+      "product": "UNSECURED_PERSONAL_LOAN",
+      "request": 29341.98,
+      "principal": [
+        29341.98,
+        null
+      ],
+      "reason": [
+        "APPROVED_AS_REQUESTED",
+        "MANUAL_REVIEW_BORDERLINE_PROFILE"
+      ],
+      "description": "The applicant requested $29,341.98. The baseline approved $29,341.98. The challenger sent the application to manual review.",
+      "selection": "Lowest application ID in the most frequent changed-decision transition"
+    },
+    "primary_transition": {
+      "from": "APPROVE",
+      "to": "MANUAL_REVIEW",
+      "count": 1476
+    },
+    "product": {
+      "name": "MORTGAGE",
+      "eligible": 15065,
+      "decisions_changed": 1271,
+      "gained": 436,
+      "lost": 571,
+      "change_rate": 0.08436773979422503
+    },
+    "products": [
+      {
+        "name": "AUTO_LOAN",
+        "eligible": 9946,
+        "decisions_changed": 622,
+        "gained": 44,
+        "lost": 451,
+        "change_rate": 0.06253770359943696
+      },
+      {
+        "name": "HELOC",
+        "eligible": 4962,
+        "decisions_changed": 260,
+        "gained": 14,
+        "lost": 200,
+        "change_rate": 0.05239822652156389
+      },
+      {
+        "name": "MORTGAGE",
+        "eligible": 15065,
+        "decisions_changed": 1271,
+        "gained": 436,
+        "lost": 571,
+        "change_rate": 0.08436773979422503
+      },
+      {
+        "name": "REVOLVING_LINE",
+        "eligible": 12455,
+        "decisions_changed": 630,
+        "gained": 10,
+        "lost": 471,
+        "change_rate": 0.05058209554395825
+      },
+      {
+        "name": "UNSECURED_PERSONAL_LOAN",
+        "eligible": 7572,
+        "decisions_changed": 457,
+        "gained": 32,
+        "lost": 329,
+        "change_rate": 0.06035393555203381
+      }
+    ],
+    "numbers": {
+      "matched": 50000,
+      "decisions_changed": 3240,
+      "baseline_offers": 29762,
+      "challenger_offers": 28276,
+      "gained": 536,
+      "lost": 2022,
+      "net": -1486,
+      "amount_delta": "-257844730.38",
+      "modeled_loss_delta": "-3532080.92685000000000"
+    },
+    "comparison": "Baseline vs Tighter Affordability"
+  },
+  "CG04": {
+    "headline": "4,172 baseline counteroffers moved to review.",
+    "movement": "6,810 final decisions changed. 1,317 applications gained an offer and 4,788 lost one, leaving 3,471 fewer offers overall.",
+    "concentration": "Revolving lines had the highest decision-change rate at 22.6% (2,821 of 12,455 applications).",
+    "exposure": "Total offered dollars fell by $363.42 million. Modeled expected loss on those offers fell by $8.02 million.",
+    "example": {
+      "id": "APP-00000001",
+      "baseline": "COUNTEROFFER",
+      "challenger": "MANUAL_REVIEW",
+      "product": "REVOLVING_LINE",
+      "request": 29862.39,
+      "principal": [
+        20000.0,
+        null
+      ],
+      "reason": [
+        "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE"
+      ],
+      "description": "The applicant requested $29,862.39. The baseline proposed a $20,000.00 counteroffer. The challenger sent the application to manual review.",
+      "selection": "Lowest application ID in the most frequent changed-decision transition"
+    },
+    "primary_transition": {
+      "from": "COUNTEROFFER",
+      "to": "MANUAL_REVIEW",
+      "count": 4172
+    },
+    "product": {
+      "name": "REVOLVING_LINE",
+      "eligible": 12455,
+      "decisions_changed": 2821,
+      "gained": 254,
+      "lost": 2358,
+      "change_rate": 0.2264953833801686
+    },
+    "products": [
+      {
+        "name": "AUTO_LOAN",
+        "eligible": 9946,
+        "decisions_changed": 632,
+        "gained": 254,
+        "lost": 202,
+        "change_rate": 0.06354313291775589
+      },
+      {
+        "name": "HELOC",
+        "eligible": 4962,
+        "decisions_changed": 980,
+        "gained": 118,
+        "lost": 765,
+        "change_rate": 0.19750100765820233
+      },
+      {
+        "name": "MORTGAGE",
+        "eligible": 15065,
+        "decisions_changed": 829,
+        "gained": 479,
+        "lost": 255,
+        "change_rate": 0.05502821108529705
+      },
+      {
+        "name": "REVOLVING_LINE",
+        "eligible": 12455,
+        "decisions_changed": 2821,
+        "gained": 254,
+        "lost": 2358,
+        "change_rate": 0.2264953833801686
+      },
+      {
+        "name": "UNSECURED_PERSONAL_LOAN",
+        "eligible": 7572,
+        "decisions_changed": 1548,
+        "gained": 212,
+        "lost": 1208,
+        "change_rate": 0.20443740095087162
+      }
+    ],
+    "numbers": {
+      "matched": 50000,
+      "decisions_changed": 6810,
+      "baseline_offers": 29762,
+      "challenger_offers": 26291,
+      "gained": 1317,
+      "lost": 4788,
+      "net": -3471,
+      "amount_delta": "-363424109.28",
+      "modeled_loss_delta": "-8023765.75957500000000"
+    },
+    "comparison": "Baseline vs Selective Counteroffer Feasibility"
+  },
+  "CG05": {
+    "headline": "4,519 baseline counteroffers moved to review.",
+    "movement": "5,862 final decisions changed. 537 applications gained an offer and 4,669 lost one, leaving 4,132 fewer offers overall.",
+    "concentration": "Revolving lines had the highest decision-change rate at 30.5% (3,796 of 12,455 applications).",
+    "exposure": "Total offered dollars fell by $110.85 million. Modeled expected loss on those offers fell by $4.33 million.",
+    "example": {
+      "id": "APP-00000001",
+      "baseline": "COUNTEROFFER",
+      "challenger": "MANUAL_REVIEW",
+      "product": "REVOLVING_LINE",
+      "request": 29862.39,
+      "principal": [
+        20000.0,
+        null
+      ],
+      "reason": [
+        "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE"
+      ],
+      "description": "The applicant requested $29,862.39. The baseline proposed a $20,000.00 counteroffer. The challenger sent the application to manual review.",
+      "selection": "Lowest application ID in the most frequent changed-decision transition"
+    },
+    "primary_transition": {
+      "from": "COUNTEROFFER",
+      "to": "MANUAL_REVIEW",
+      "count": 4519
+    },
+    "product": {
+      "name": "REVOLVING_LINE",
+      "eligible": 12455,
+      "decisions_changed": 3796,
+      "gained": 343,
+      "lost": 3035,
+      "change_rate": 0.3047771979124849
+    },
+    "products": [
+      {
+        "name": "AUTO_LOAN",
+        "eligible": 9946,
+        "decisions_changed": 0,
+        "gained": 0,
+        "lost": 0,
+        "change_rate": 0.0
+      },
+      {
+        "name": "HELOC",
+        "eligible": 4962,
+        "decisions_changed": 0,
+        "gained": 0,
+        "lost": 0,
+        "change_rate": 0.0
+      },
+      {
+        "name": "MORTGAGE",
+        "eligible": 15065,
+        "decisions_changed": 0,
+        "gained": 0,
+        "lost": 0,
+        "change_rate": 0.0
+      },
+      {
+        "name": "REVOLVING_LINE",
+        "eligible": 12455,
+        "decisions_changed": 3796,
+        "gained": 343,
+        "lost": 3035,
+        "change_rate": 0.3047771979124849
+      },
+      {
+        "name": "UNSECURED_PERSONAL_LOAN",
+        "eligible": 7572,
+        "decisions_changed": 2066,
+        "gained": 194,
+        "lost": 1634,
+        "change_rate": 0.2728473322768093
+      }
+    ],
+    "numbers": {
+      "matched": 50000,
+      "decisions_changed": 5862,
+      "baseline_offers": 29762,
+      "challenger_offers": 25630,
+      "gained": 537,
+      "lost": 4669,
+      "net": -4132,
+      "amount_delta": "-110845893.62",
+      "modeled_loss_delta": "-4334418.79495000000000"
+    },
+    "comparison": "Baseline vs Product Guardrails"
+  },
+  "CG06": {
+    "headline": "All 2,219 changed decisions moved from manual review to decline.",
+    "movement": "Both policies offered credit on the same 29,762 applications. The challenger resolved those changed review cases as declines.",
+    "concentration": "Unsecured personal loans had the highest decision-change rate at 6.6% (499 of 7,572 applications).",
+    "exposure": "Total offered dollars and modeled expected loss on the offers were unchanged.",
+    "example": {
+      "id": "APP-00000039",
+      "baseline": "MANUAL_REVIEW",
+      "challenger": "DECLINE",
+      "product": "AUTO_LOAN",
+      "request": 80000.0,
+      "principal": [
+        null,
+        0.0
+      ],
+      "reason": [
+        "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "POLICY_STOP_FAILED_COUNTEROFFER"
+      ],
+      "description": "The applicant requested $80,000.00. The baseline sent the application to manual review. The challenger declined the application.",
+      "selection": "Lowest application ID in the most frequent changed-decision transition"
+    },
+    "primary_transition": {
+      "from": "MANUAL_REVIEW",
+      "to": "DECLINE",
+      "count": 2219
+    },
+    "product": {
+      "name": "UNSECURED_PERSONAL_LOAN",
+      "eligible": 7572,
+      "decisions_changed": 499,
+      "gained": 0,
+      "lost": 0,
+      "change_rate": 0.06590068674062335
+    },
+    "products": [
+      {
+        "name": "AUTO_LOAN",
+        "eligible": 9946,
+        "decisions_changed": 385,
+        "gained": 0,
+        "lost": 0,
+        "change_rate": 0.038709028755278506
+      },
+      {
+        "name": "HELOC",
+        "eligible": 4962,
+        "decisions_changed": 109,
+        "gained": 0,
+        "lost": 0,
+        "change_rate": 0.02196694881096332
+      },
+      {
+        "name": "MORTGAGE",
+        "eligible": 15065,
+        "decisions_changed": 509,
+        "gained": 0,
+        "lost": 0,
+        "change_rate": 0.03378692333222701
+      },
+      {
+        "name": "REVOLVING_LINE",
+        "eligible": 12455,
+        "decisions_changed": 717,
+        "gained": 0,
+        "lost": 0,
+        "change_rate": 0.05756724207145725
+      },
+      {
+        "name": "UNSECURED_PERSONAL_LOAN",
+        "eligible": 7572,
+        "decisions_changed": 499,
+        "gained": 0,
+        "lost": 0,
+        "change_rate": 0.06590068674062335
+      }
+    ],
+    "numbers": {
+      "matched": 50000,
+      "decisions_changed": 2219,
+      "baseline_offers": 29762,
+      "challenger_offers": 29762,
+      "gained": 0,
+      "lost": 0,
+      "net": 0,
+      "amount_delta": "0.00",
+      "modeled_loss_delta": "0E-14"
+    },
+    "comparison": "Baseline vs Manual Review Reduction"
+  },
+  "CG07": {
+    "headline": "Tighter affordability limits sent 1,351 baseline approvals to review.",
+    "movement": "2,912 final decisions changed. 395 applications gained an offer and 1,934 lost one, leaving 1,539 fewer offers overall.",
+    "concentration": "Auto loans had the highest decision-change rate at 6.5% (647 of 9,946 applications).",
+    "exposure": "Total offered dollars fell by $282.63 million. Modeled expected loss on those offers fell by $3.83 million.",
+    "example": {
+      "id": "APP-00000102",
+      "baseline": "APPROVE",
+      "challenger": "MANUAL_REVIEW",
+      "product": "REVOLVING_LINE",
+      "request": 14558.49,
+      "principal": [
+        14558.49,
+        null
+      ],
+      "reason": [
+        "APPROVED_AS_REQUESTED",
+        "MANUAL_REVIEW_BORDERLINE_PROFILE"
+      ],
+      "description": "The applicant requested $14,558.49. The baseline approved $14,558.49. The challenger sent the application to manual review.",
+      "selection": "Lowest application ID in the most frequent changed-decision transition"
+    },
+    "primary_transition": {
+      "from": "APPROVE",
+      "to": "MANUAL_REVIEW",
+      "count": 1351
+    },
+    "product": {
+      "name": "AUTO_LOAN",
+      "eligible": 9946,
+      "decisions_changed": 647,
+      "gained": 47,
+      "lost": 475,
+      "change_rate": 0.06505127689523427
+    },
+    "products": [
+      {
+        "name": "AUTO_LOAN",
+        "eligible": 9946,
+        "decisions_changed": 647,
+        "gained": 47,
+        "lost": 475,
+        "change_rate": 0.06505127689523427
+      },
+      {
+        "name": "HELOC",
+        "eligible": 4962,
+        "decisions_changed": 268,
+        "gained": 21,
+        "lost": 196,
+        "change_rate": 0.05401047964530431
+      },
+      {
+        "name": "MORTGAGE",
+        "eligible": 15065,
+        "decisions_changed": 890,
+        "gained": 281,
+        "lost": 450,
+        "change_rate": 0.05907733156322602
+      },
+      {
+        "name": "REVOLVING_LINE",
+        "eligible": 12455,
+        "decisions_changed": 644,
+        "gained": 10,
+        "lost": 484,
+        "change_rate": 0.051706142111601766
+      },
+      {
+        "name": "UNSECURED_PERSONAL_LOAN",
+        "eligible": 7572,
+        "decisions_changed": 463,
+        "gained": 36,
+        "lost": 329,
+        "change_rate": 0.06114632857897517
+      }
+    ],
+    "numbers": {
+      "matched": 50000,
+      "decisions_changed": 2912,
+      "baseline_offers": 29955,
+      "challenger_offers": 28416,
+      "gained": 395,
+      "lost": 1934,
+      "net": -1539,
+      "amount_delta": "-282631368.27",
+      "modeled_loss_delta": "-3832457.31350000000000"
+    },
+    "comparison": "Rate-Up 200bp Baseline vs Affordability Tight"
+  },
+  "CG08": {
+    "headline": "Tighter affordability limits sent 1,357 baseline approvals to review.",
+    "movement": "2,952 final decisions changed. 399 applications gained an offer and 1,968 lost one, leaving 1,569 fewer offers overall.",
+    "concentration": "Auto loans had the highest decision-change rate at 6.6% (652 of 9,946 applications).",
+    "exposure": "Total offered dollars fell by $283.65 million. Modeled expected loss on those offers fell by $3.86 million.",
+    "example": {
+      "id": "APP-00000102",
+      "baseline": "APPROVE",
+      "challenger": "MANUAL_REVIEW",
+      "product": "REVOLVING_LINE",
+      "request": 14558.49,
+      "principal": [
+        14558.49,
+        null
+      ],
+      "reason": [
+        "APPROVED_AS_REQUESTED",
+        "MANUAL_REVIEW_BORDERLINE_PROFILE"
+      ],
+      "description": "The applicant requested $14,558.49. The baseline approved $14,558.49. The challenger sent the application to manual review.",
+      "selection": "Lowest application ID in the most frequent changed-decision transition"
+    },
+    "primary_transition": {
+      "from": "APPROVE",
+      "to": "MANUAL_REVIEW",
+      "count": 1357
+    },
+    "product": {
+      "name": "AUTO_LOAN",
+      "eligible": 9946,
+      "decisions_changed": 652,
+      "gained": 44,
+      "lost": 483,
+      "change_rate": 0.06555399155439373
+    },
+    "products": [
+      {
+        "name": "AUTO_LOAN",
+        "eligible": 9946,
+        "decisions_changed": 652,
+        "gained": 44,
+        "lost": 483,
+        "change_rate": 0.06555399155439373
+      },
+      {
+        "name": "HELOC",
+        "eligible": 4962,
+        "decisions_changed": 297,
+        "gained": 33,
+        "lost": 216,
+        "change_rate": 0.05985489721886336
+      },
+      {
+        "name": "MORTGAGE",
+        "eligible": 15065,
+        "decisions_changed": 881,
+        "gained": 274,
+        "lost": 442,
+        "change_rate": 0.058479920345170924
+      },
+      {
+        "name": "REVOLVING_LINE",
+        "eligible": 12455,
+        "decisions_changed": 652,
+        "gained": 13,
+        "lost": 489,
+        "change_rate": 0.05234845443596949
+      },
+      {
+        "name": "UNSECURED_PERSONAL_LOAN",
+        "eligible": 7572,
+        "decisions_changed": 470,
+        "gained": 35,
+        "lost": 338,
+        "change_rate": 0.06207078711040676
+      }
+    ],
+    "numbers": {
+      "matched": 50000,
+      "decisions_changed": 2952,
+      "baseline_offers": 29957,
+      "challenger_offers": 28388,
+      "gained": 399,
+      "lost": 1968,
+      "net": -1569,
+      "amount_delta": "-283649745.02",
+      "modeled_loss_delta": "-3858278.20167500000000"
+    },
+    "comparison": "Rate-Up 300bp Baseline vs Affordability Tight"
+  },
+  "CG09": {
+    "headline": "Growth moved 1,741 applications directly from review to approval.",
+    "movement": "7,229 final decisions changed. 3,019 applications gained an offer and 1,569 lost one, leaving 1,450 more offers overall.",
+    "concentration": "Auto loans had the highest decision-change rate at 17.1% (1,705 of 9,946 applications).",
+    "exposure": "Total offered dollars rose by $284.61 million. Modeled expected loss on those offers rose by $9.28 million.",
+    "example": {
+      "id": "APP-00000029",
+      "baseline": "MANUAL_REVIEW",
+      "challenger": "APPROVE",
+      "product": "REVOLVING_LINE",
+      "request": 19066.82,
+      "principal": [
+        null,
+        19066.82
+      ],
+      "reason": [
+        "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "APPROVED_AS_REQUESTED"
+      ],
+      "description": "The applicant requested $19,066.82. The baseline sent the application to manual review. The challenger approved $19,066.82.",
+      "selection": "Lowest application ID in the most frequent changed-decision transition"
+    },
+    "primary_transition": {
+      "from": "MANUAL_REVIEW",
+      "to": "APPROVE",
+      "count": 1741
+    },
+    "product": {
+      "name": "AUTO_LOAN",
+      "eligible": 9946,
+      "decisions_changed": 1705,
+      "gained": 661,
+      "lost": 444,
+      "change_rate": 0.17142569877337624
+    },
+    "products": [
+      {
+        "name": "AUTO_LOAN",
+        "eligible": 9946,
+        "decisions_changed": 1705,
+        "gained": 661,
+        "lost": 444,
+        "change_rate": 0.17142569877337624
+      },
+      {
+        "name": "HELOC",
+        "eligible": 4962,
+        "decisions_changed": 725,
+        "gained": 291,
+        "lost": 161,
+        "change_rate": 0.14611043933897622
+      },
+      {
+        "name": "MORTGAGE",
+        "eligible": 15065,
+        "decisions_changed": 1535,
+        "gained": 928,
+        "lost": 167,
+        "change_rate": 0.1018918021905078
+      },
+      {
+        "name": "REVOLVING_LINE",
+        "eligible": 12455,
+        "decisions_changed": 2040,
+        "gained": 671,
+        "lost": 521,
+        "change_rate": 0.16378964271376958
+      },
+      {
+        "name": "UNSECURED_PERSONAL_LOAN",
+        "eligible": 7572,
+        "decisions_changed": 1224,
+        "gained": 468,
+        "lost": 276,
+        "change_rate": 0.16164817749603805
+      }
+    ],
+    "numbers": {
+      "matched": 50000,
+      "decisions_changed": 7229,
+      "baseline_offers": 29554,
+      "challenger_offers": 31004,
+      "gained": 3019,
+      "lost": 1569,
+      "net": 1450,
+      "amount_delta": "284607063.71",
+      "modeled_loss_delta": "9277014.77762500000000"
+    },
+    "comparison": "Rate-Down 200bp Baseline vs Growth"
+  },
+  "CG10": {
+    "headline": "Tighter risk screening moved 1,763 applications from review to decline.",
+    "movement": "5,706 final decisions changed. 764 applications gained an offer and 2,371 lost one, leaving 1,607 fewer offers overall.",
+    "concentration": "Auto loans had the highest decision-change rate at 12.7% (1,262 of 9,946 applications).",
+    "exposure": "Total offered dollars fell by $218.15 million. Modeled expected loss on those offers fell by $9.53 million.",
+    "example": {
+      "id": "APP-00000039",
+      "baseline": "MANUAL_REVIEW",
+      "challenger": "DECLINE",
+      "product": "AUTO_LOAN",
+      "request": 80000.0,
+      "principal": [
+        null,
+        0.0
+      ],
+      "reason": [
+        "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "POLICY_STOP_SEVERE_SYNTHETIC_RISK"
+      ],
+      "description": "The applicant requested $80,000.00. The baseline sent the application to manual review. The challenger declined the application.",
+      "selection": "Lowest application ID in the most frequent changed-decision transition"
+    },
+    "primary_transition": {
+      "from": "MANUAL_REVIEW",
+      "to": "DECLINE",
+      "count": 1763
+    },
+    "product": {
+      "name": "AUTO_LOAN",
+      "eligible": 9946,
+      "decisions_changed": 1262,
+      "gained": 248,
+      "lost": 388,
+      "change_rate": 0.12688517997184798
+    },
+    "products": [
+      {
+        "name": "AUTO_LOAN",
+        "eligible": 9946,
+        "decisions_changed": 1262,
+        "gained": 248,
+        "lost": 388,
+        "change_rate": 0.12688517997184798
+      },
+      {
+        "name": "HELOC",
+        "eligible": 4962,
+        "decisions_changed": 614,
+        "gained": 75,
+        "lost": 279,
+        "change_rate": 0.12374042724707779
+      },
+      {
+        "name": "MORTGAGE",
+        "eligible": 15065,
+        "decisions_changed": 1699,
+        "gained": 100,
+        "lost": 1060,
+        "change_rate": 0.11277796216395619
+      },
+      {
+        "name": "REVOLVING_LINE",
+        "eligible": 12455,
+        "decisions_changed": 1327,
+        "gained": 215,
+        "lost": 388,
+        "change_rate": 0.10654355680449619
+      },
+      {
+        "name": "UNSECURED_PERSONAL_LOAN",
+        "eligible": 7572,
+        "decisions_changed": 804,
+        "gained": 126,
+        "lost": 256,
+        "change_rate": 0.10618066561014262
+      }
+    ],
+    "numbers": {
+      "matched": 50000,
+      "decisions_changed": 5706,
+      "baseline_offers": 29371,
+      "challenger_offers": 27764,
+      "gained": 764,
+      "lost": 2371,
+      "net": -1607,
+      "amount_delta": "-218154984.30",
+      "modeled_loss_delta": "-9531384.73155000000000"
+    },
+    "comparison": "Near-Prime Baseline vs Tighter Risk"
+  },
+  "CG11": {
+    "headline": "3,835 baseline counteroffers moved to review.",
+    "movement": "6,001 final decisions changed. 1,181 applications gained an offer and 4,306 lost one, leaving 3,125 fewer offers overall.",
+    "concentration": "Revolving lines had the highest decision-change rate at 20.4% (2,542 of 12,455 applications).",
+    "exposure": "Total offered dollars fell by $377.59 million. Modeled expected loss on those offers fell by $10.19 million.",
+    "example": {
+      "id": "APP-00000001",
+      "baseline": "COUNTEROFFER",
+      "challenger": "MANUAL_REVIEW",
+      "product": "REVOLVING_LINE",
+      "request": 29862.39,
+      "principal": [
+        20000.0,
+        null
+      ],
+      "reason": [
+        "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE"
+      ],
+      "description": "The applicant requested $29,862.39. The baseline proposed a $20,000.00 counteroffer. The challenger sent the application to manual review.",
+      "selection": "Lowest application ID in the most frequent changed-decision transition"
+    },
+    "primary_transition": {
+      "from": "COUNTEROFFER",
+      "to": "MANUAL_REVIEW",
+      "count": 3835
+    },
+    "product": {
+      "name": "REVOLVING_LINE",
+      "eligible": 12455,
+      "decisions_changed": 2542,
+      "gained": 235,
+      "lost": 2159,
+      "change_rate": 0.20409474106784423
+    },
+    "products": [
+      {
+        "name": "AUTO_LOAN",
+        "eligible": 9946,
+        "decisions_changed": 543,
+        "gained": 220,
+        "lost": 195,
+        "change_rate": 0.054594811984717474
+      },
+      {
+        "name": "HELOC",
+        "eligible": 4962,
+        "decisions_changed": 863,
+        "gained": 107,
+        "lost": 676,
+        "change_rate": 0.17392180572349858
+      },
+      {
+        "name": "MORTGAGE",
+        "eligible": 15065,
+        "decisions_changed": 676,
+        "gained": 412,
+        "lost": 200,
+        "change_rate": 0.04487222037836044
+      },
+      {
+        "name": "REVOLVING_LINE",
+        "eligible": 12455,
+        "decisions_changed": 2542,
+        "gained": 235,
+        "lost": 2159,
+        "change_rate": 0.20409474106784423
+      },
+      {
+        "name": "UNSECURED_PERSONAL_LOAN",
+        "eligible": 7572,
+        "decisions_changed": 1377,
+        "gained": 207,
+        "lost": 1076,
+        "change_rate": 0.18185419968304278
+      }
+    ],
+    "numbers": {
+      "matched": 50000,
+      "decisions_changed": 6001,
+      "baseline_offers": 29371,
+      "challenger_offers": 26246,
+      "gained": 1181,
+      "lost": 4306,
+      "net": -3125,
+      "amount_delta": "-377588216.86",
+      "modeled_loss_delta": "-10187589.11382500000000"
+    },
+    "comparison": "Near-Prime Baseline vs Selective Counteroffer Feasibility"
+  },
+  "CG12": {
+    "headline": "Tighter risk screening moved 2,657 applications from review to decline.",
+    "movement": "5,657 final decisions changed. 495 applications gained an offer and 2,001 lost one, leaving 1,506 fewer offers overall.",
+    "concentration": "Auto loans had the highest decision-change rate at 11.9% (1,181 of 9,946 applications).",
+    "exposure": "Total offered dollars fell by $179.68 million. Modeled expected loss on those offers fell by $9.37 million.",
+    "example": {
+      "id": "APP-00000020",
+      "baseline": "MANUAL_REVIEW",
+      "challenger": "DECLINE",
+      "product": "REVOLVING_LINE",
+      "request": 29372.73,
+      "principal": [
+        null,
+        0.0
+      ],
+      "reason": [
+        "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "POLICY_STOP_SEVERE_SYNTHETIC_RISK"
+      ],
+      "description": "The applicant requested $29,372.73. The baseline sent the application to manual review. The challenger declined the application.",
+      "selection": "Lowest application ID in the most frequent changed-decision transition"
+    },
+    "primary_transition": {
+      "from": "MANUAL_REVIEW",
+      "to": "DECLINE",
+      "count": 2657
+    },
+    "product": {
+      "name": "AUTO_LOAN",
+      "eligible": 9946,
+      "decisions_changed": 1181,
+      "gained": 158,
+      "lost": 325,
+      "change_rate": 0.1187412024934647
+    },
+    "products": [
+      {
+        "name": "AUTO_LOAN",
+        "eligible": 9946,
+        "decisions_changed": 1181,
+        "gained": 158,
+        "lost": 325,
+        "change_rate": 0.1187412024934647
+      },
+      {
+        "name": "HELOC",
+        "eligible": 4962,
+        "decisions_changed": 547,
+        "gained": 47,
+        "lost": 199,
+        "change_rate": 0.11023780733575171
+      },
+      {
+        "name": "MORTGAGE",
+        "eligible": 15065,
+        "decisions_changed": 1736,
+        "gained": 66,
+        "lost": 934,
+        "change_rate": 0.11523398606040491
+      },
+      {
+        "name": "REVOLVING_LINE",
+        "eligible": 12455,
+        "decisions_changed": 1363,
+        "gained": 140,
+        "lost": 329,
+        "change_rate": 0.10943396226415095
+      },
+      {
+        "name": "UNSECURED_PERSONAL_LOAN",
+        "eligible": 7572,
+        "decisions_changed": 830,
+        "gained": 84,
+        "lost": 214,
+        "change_rate": 0.10961436872688854
+      }
+    ],
+    "numbers": {
+      "matched": 50000,
+      "decisions_changed": 5657,
+      "baseline_offers": 20222,
+      "challenger_offers": 18716,
+      "gained": 495,
+      "lost": 2001,
+      "net": -1506,
+      "amount_delta": "-179682496.77",
+      "modeled_loss_delta": "-9370744.29200000000000"
+    },
+    "comparison": "Credit Stress Baseline vs Tighter Risk"
+  },
+  "CG13": {
+    "headline": "5,916 baseline counteroffers moved to review.",
+    "movement": "7,802 final decisions changed. 727 applications gained an offer and 6,139 lost one, leaving 5,412 fewer offers overall.",
+    "concentration": "Revolving lines had the highest decision-change rate at 30.9% (3,120 of 10,112 applications).",
+    "exposure": "Total offered dollars fell by $165.68 million. Modeled expected loss on those offers fell by $6.26 million.",
+    "example": {
+      "id": "APP-00000037",
+      "baseline": "COUNTEROFFER",
+      "challenger": "MANUAL_REVIEW",
+      "product": "UNSECURED_PERSONAL_LOAN",
+      "request": 50000.0,
+      "principal": [
+        35000.0,
+        null
+      ],
+      "reason": [
+        "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE"
+      ],
+      "description": "The applicant requested $50,000.00. The baseline proposed a $35,000.00 counteroffer. The challenger sent the application to manual review.",
+      "selection": "Lowest application ID in the most frequent changed-decision transition"
+    },
+    "primary_transition": {
+      "from": "COUNTEROFFER",
+      "to": "MANUAL_REVIEW",
+      "count": 5916
+    },
+    "product": {
+      "name": "REVOLVING_LINE",
+      "eligible": 10112,
+      "decisions_changed": 3120,
+      "gained": 272,
+      "lost": 2492,
+      "change_rate": 0.30854430379746833
+    },
+    "products": [
+      {
+        "name": "AUTO_LOAN",
+        "eligible": 7424,
+        "decisions_changed": 0,
+        "gained": 0,
+        "lost": 0,
+        "change_rate": 0.0
+      },
+      {
+        "name": "HELOC",
+        "eligible": 4962,
+        "decisions_changed": 0,
+        "gained": 0,
+        "lost": 0,
+        "change_rate": 0.0
+      },
+      {
+        "name": "MORTGAGE",
+        "eligible": 9984,
+        "decisions_changed": 0,
+        "gained": 0,
+        "lost": 0,
+        "change_rate": 0.0
+      },
+      {
+        "name": "REVOLVING_LINE",
+        "eligible": 10112,
+        "decisions_changed": 3120,
+        "gained": 272,
+        "lost": 2492,
+        "change_rate": 0.30854430379746833
+      },
+      {
+        "name": "UNSECURED_PERSONAL_LOAN",
+        "eligible": 17518,
+        "decisions_changed": 4682,
+        "gained": 455,
+        "lost": 3647,
+        "change_rate": 0.267267952962667
+      }
+    ],
+    "numbers": {
+      "matched": 50000,
+      "decisions_changed": 7802,
+      "baseline_offers": 29715,
+      "challenger_offers": 24303,
+      "gained": 727,
+      "lost": 6139,
+      "net": -5412,
+      "amount_delta": "-165676915.46",
+      "modeled_loss_delta": "-6257029.18207500000000"
+    },
+    "comparison": "Unsecured Growth Baseline vs Product Guardrails"
+  },
+  "CG14": {
+    "headline": "6,312 baseline counteroffers moved to review.",
+    "movement": "8,221 final decisions changed. 773 applications gained an offer and 6,536 lost one, leaving 5,763 fewer offers overall.",
+    "concentration": "Revolving lines had the highest decision-change rate at 30.7% (6,155 of 20,052 applications).",
+    "exposure": "Total offered dollars fell by $146.16 million. Modeled expected loss on those offers fell by $5.81 million.",
+    "example": {
+      "id": "APP-00000001",
+      "baseline": "COUNTEROFFER",
+      "challenger": "MANUAL_REVIEW",
+      "product": "REVOLVING_LINE",
+      "request": 29862.39,
+      "principal": [
+        20000.0,
+        null
+      ],
+      "reason": [
+        "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE"
+      ],
+      "description": "The applicant requested $29,862.39. The baseline proposed a $20,000.00 counteroffer. The challenger sent the application to manual review.",
+      "selection": "Lowest application ID in the most frequent changed-decision transition"
+    },
+    "primary_transition": {
+      "from": "COUNTEROFFER",
+      "to": "MANUAL_REVIEW",
+      "count": 6312
+    },
+    "product": {
+      "name": "REVOLVING_LINE",
+      "eligible": 20052,
+      "decisions_changed": 6155,
+      "gained": 579,
+      "lost": 4902,
+      "change_rate": 0.30695192499501295
+    },
+    "products": [
+      {
+        "name": "AUTO_LOAN",
+        "eligible": 7430,
+        "decisions_changed": 0,
+        "gained": 0,
+        "lost": 0,
+        "change_rate": 0.0
+      },
+      {
+        "name": "HELOC",
+        "eligible": 4962,
+        "decisions_changed": 0,
+        "gained": 0,
+        "lost": 0,
+        "change_rate": 0.0
+      },
+      {
+        "name": "MORTGAGE",
+        "eligible": 9984,
+        "decisions_changed": 0,
+        "gained": 0,
+        "lost": 0,
+        "change_rate": 0.0
+      },
+      {
+        "name": "REVOLVING_LINE",
+        "eligible": 20052,
+        "decisions_changed": 6155,
+        "gained": 579,
+        "lost": 4902,
+        "change_rate": 0.30695192499501295
+      },
+      {
+        "name": "UNSECURED_PERSONAL_LOAN",
+        "eligible": 7572,
+        "decisions_changed": 2066,
+        "gained": 194,
+        "lost": 1634,
+        "change_rate": 0.2728473322768093
+      }
+    ],
+    "numbers": {
+      "matched": 50000,
+      "decisions_changed": 8221,
+      "baseline_offers": 29985,
+      "challenger_offers": 24222,
+      "gained": 773,
+      "lost": 6536,
+      "net": -5763,
+      "amount_delta": "-146160307.63",
+      "modeled_loss_delta": "-5810877.25620000000000"
+    },
+    "comparison": "Revolving Expansion Baseline vs Product Guardrails"
+  },
+  "CG15": {
+    "headline": "2,071 baseline counteroffers moved to review.",
+    "movement": "4,318 final decisions changed. 1,182 applications gained an offer and 2,606 lost one, leaving 1,424 fewer offers overall.",
+    "concentration": "Home equity lines had the highest decision-change rate at 11.1% (550 of 4,962 applications).",
+    "exposure": "Total offered dollars fell by $323.39 million. Modeled expected loss on those offers fell by $6.35 million.",
+    "example": {
+      "id": "APP-00000026",
+      "baseline": "COUNTEROFFER",
+      "challenger": "MANUAL_REVIEW",
+      "product": "UNSECURED_PERSONAL_LOAN",
+      "request": 45422.12,
+      "principal": [
+        24000.0,
+        null
+      ],
+      "reason": [
+        "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE"
+      ],
+      "description": "The applicant requested $45,422.12. The baseline proposed a $24,000.00 counteroffer. The challenger sent the application to manual review.",
+      "selection": "Lowest application ID in the most frequent changed-decision transition"
+    },
+    "primary_transition": {
+      "from": "COUNTEROFFER",
+      "to": "MANUAL_REVIEW",
+      "count": 2071
+    },
+    "product": {
+      "name": "HELOC",
+      "eligible": 4962,
+      "decisions_changed": 550,
+      "gained": 116,
+      "lost": 350,
+      "change_rate": 0.11084240225715437
+    },
+    "products": [
+      {
+        "name": "AUTO_LOAN",
+        "eligible": 9946,
+        "decisions_changed": 1063,
+        "gained": 197,
+        "lost": 732,
+        "change_rate": 0.10687713653730142
+      },
+      {
+        "name": "HELOC",
+        "eligible": 4962,
+        "decisions_changed": 550,
+        "gained": 116,
+        "lost": 350,
+        "change_rate": 0.11084240225715437
+      },
+      {
+        "name": "MORTGAGE",
+        "eligible": 15065,
+        "decisions_changed": 907,
+        "gained": 498,
+        "lost": 326,
+        "change_rate": 0.060205774975107866
+      },
+      {
+        "name": "REVOLVING_LINE",
+        "eligible": 12455,
+        "decisions_changed": 1130,
+        "gained": 222,
+        "lost": 759,
+        "change_rate": 0.09072661581694098
+      },
+      {
+        "name": "UNSECURED_PERSONAL_LOAN",
+        "eligible": 7572,
+        "decisions_changed": 668,
+        "gained": 149,
+        "lost": 439,
+        "change_rate": 0.08821975699947174
+      }
+    ],
+    "numbers": {
+      "matched": 50000,
+      "decisions_changed": 4318,
+      "baseline_offers": 24153,
+      "challenger_offers": 22729,
+      "gained": 1182,
+      "lost": 2606,
+      "net": -1424,
+      "amount_delta": "-323394107.13",
+      "modeled_loss_delta": "-6354589.33150000000000"
+    },
+    "comparison": "High-Balance Baseline vs Selective Counteroffer Feasibility"
+  },
+  "CG16": {
+    "headline": "4,398 baseline counteroffers moved to review.",
+    "movement": "5,728 final decisions changed. 524 applications gained an offer and 4,548 lost one, leaving 4,024 fewer offers overall.",
+    "concentration": "Revolving lines had the highest decision-change rate at 29.9% (3,725 of 12,455 applications).",
+    "exposure": "Total offered dollars fell by $106.67 million. Modeled expected loss on those offers fell by $4.50 million.",
+    "example": {
+      "id": "APP-00000001",
+      "baseline": "COUNTEROFFER",
+      "challenger": "MANUAL_REVIEW",
+      "product": "REVOLVING_LINE",
+      "request": 29862.39,
+      "principal": [
+        20000.0,
+        null
+      ],
+      "reason": [
+        "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE"
+      ],
+      "description": "The applicant requested $29,862.39. The baseline proposed a $20,000.00 counteroffer. The challenger sent the application to manual review.",
+      "selection": "Lowest application ID in the most frequent changed-decision transition"
+    },
+    "primary_transition": {
+      "from": "COUNTEROFFER",
+      "to": "MANUAL_REVIEW",
+      "count": 4398
+    },
+    "product": {
+      "name": "REVOLVING_LINE",
+      "eligible": 12455,
+      "decisions_changed": 3725,
+      "gained": 327,
+      "lost": 2980,
+      "change_rate": 0.2990766760337214
+    },
+    "products": [
+      {
+        "name": "AUTO_LOAN",
+        "eligible": 9946,
+        "decisions_changed": 0,
+        "gained": 0,
+        "lost": 0,
+        "change_rate": 0.0
+      },
+      {
+        "name": "HELOC",
+        "eligible": 4962,
+        "decisions_changed": 0,
+        "gained": 0,
+        "lost": 0,
+        "change_rate": 0.0
+      },
+      {
+        "name": "MORTGAGE",
+        "eligible": 15065,
+        "decisions_changed": 0,
+        "gained": 0,
+        "lost": 0,
+        "change_rate": 0.0
+      },
+      {
+        "name": "REVOLVING_LINE",
+        "eligible": 12455,
+        "decisions_changed": 3725,
+        "gained": 327,
+        "lost": 2980,
+        "change_rate": 0.2990766760337214
+      },
+      {
+        "name": "UNSECURED_PERSONAL_LOAN",
+        "eligible": 7572,
+        "decisions_changed": 2003,
+        "gained": 197,
+        "lost": 1568,
+        "change_rate": 0.264527205493925
+      }
+    ],
+    "numbers": {
+      "matched": 50000,
+      "decisions_changed": 5728,
+      "baseline_offers": 29558,
+      "challenger_offers": 25534,
+      "gained": 524,
+      "lost": 4548,
+      "net": -4024,
+      "amount_delta": "-106671893.62",
+      "modeled_loss_delta": "-4498065.88965000000000"
+    },
+    "comparison": "Unsecured Severity Baseline vs Product Guardrails"
+  },
+  "CG17": {
+    "headline": "4,398 baseline counteroffers moved to review.",
+    "movement": "5,728 final decisions changed. 524 applications gained an offer and 4,548 lost one, leaving 4,024 fewer offers overall.",
+    "concentration": "Revolving lines had the highest decision-change rate at 29.9% (3,725 of 12,455 applications).",
+    "exposure": "Total offered dollars fell by $106.67 million. Modeled expected loss on those offers fell by $4.50 million.",
+    "example": {
+      "id": "APP-00000001",
+      "baseline": "COUNTEROFFER",
+      "challenger": "MANUAL_REVIEW",
+      "product": "REVOLVING_LINE",
+      "request": 29862.39,
+      "principal": [
+        20000.0,
+        null
+      ],
+      "reason": [
+        "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE"
+      ],
+      "description": "The applicant requested $29,862.39. The baseline proposed a $20,000.00 counteroffer. The challenger sent the application to manual review.",
+      "selection": "Lowest application ID in the most frequent changed-decision transition"
+    },
+    "primary_transition": {
+      "from": "COUNTEROFFER",
+      "to": "MANUAL_REVIEW",
+      "count": 4398
+    },
+    "product": {
+      "name": "REVOLVING_LINE",
+      "eligible": 12455,
+      "decisions_changed": 3725,
+      "gained": 327,
+      "lost": 2980,
+      "change_rate": 0.2990766760337214
+    },
+    "products": [
+      {
+        "name": "AUTO_LOAN",
+        "eligible": 9946,
+        "decisions_changed": 0,
+        "gained": 0,
+        "lost": 0,
+        "change_rate": 0.0
+      },
+      {
+        "name": "HELOC",
+        "eligible": 4962,
+        "decisions_changed": 0,
+        "gained": 0,
+        "lost": 0,
+        "change_rate": 0.0
+      },
+      {
+        "name": "MORTGAGE",
+        "eligible": 15065,
+        "decisions_changed": 0,
+        "gained": 0,
+        "lost": 0,
+        "change_rate": 0.0
+      },
+      {
+        "name": "REVOLVING_LINE",
+        "eligible": 12455,
+        "decisions_changed": 3725,
+        "gained": 327,
+        "lost": 2980,
+        "change_rate": 0.2990766760337214
+      },
+      {
+        "name": "UNSECURED_PERSONAL_LOAN",
+        "eligible": 7572,
+        "decisions_changed": 2003,
+        "gained": 197,
+        "lost": 1568,
+        "change_rate": 0.264527205493925
+      }
+    ],
+    "numbers": {
+      "matched": 50000,
+      "decisions_changed": 5728,
+      "baseline_offers": 28993,
+      "challenger_offers": 24969,
+      "gained": 524,
+      "lost": 4548,
+      "net": -4024,
+      "amount_delta": "-106671893.62",
+      "modeled_loss_delta": "-4498065.88965000000000"
+    },
+    "comparison": "Broad LGD Baseline vs Product Guardrails"
+  },
+  "CG18": {
+    "headline": "589 more applicants received offers as total offered dollars fell.",
+    "movement": "2,790 final decisions changed. 1,337 applications gained an offer and 748 lost one, leaving 589 more offers overall.",
+    "concentration": "Auto loans had the highest decision-change rate at 6.4% (632 of 9,946 applications).",
+    "exposure": "Total offered dollars fell by $187.54 million. Modeled expected loss on those offers fell by $4.19 million.",
+    "example": {
+      "id": "APP-00040465",
+      "baseline": "MANUAL_REVIEW",
+      "challenger": "COUNTEROFFER",
+      "product": "UNSECURED_PERSONAL_LOAN",
+      "request": 47475.39,
+      "principal": [
+        null,
+        19000.0
+      ],
+      "reason": [
+        "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT"
+      ],
+      "description": "The applicant requested $47,475.39. The baseline sent the application to manual review. The challenger proposed a $19,000.00 counteroffer.",
+      "selection": "Featured application"
+    },
+    "primary_transition": {
+      "from": "MANUAL_REVIEW",
+      "to": "COUNTEROFFER",
+      "count": 1337
+    },
+    "product": {
+      "name": "AUTO_LOAN",
+      "eligible": 9946,
+      "decisions_changed": 632,
+      "gained": 254,
+      "lost": 202,
+      "change_rate": 0.06354313291775589
+    },
+    "products": [
+      {
+        "name": "AUTO_LOAN",
+        "eligible": 9946,
+        "decisions_changed": 632,
+        "gained": 254,
+        "lost": 202,
+        "change_rate": 0.06354313291775589
+      },
+      {
+        "name": "HELOC",
+        "eligible": 4962,
+        "decisions_changed": 275,
+        "gained": 122,
+        "lost": 56,
+        "change_rate": 0.05542120112857719
+      },
+      {
+        "name": "MORTGAGE",
+        "eligible": 15065,
+        "decisions_changed": 828,
+        "gained": 479,
+        "lost": 254,
+        "change_rate": 0.0549618320610687
+      },
+      {
+        "name": "REVOLVING_LINE",
+        "eligible": 12455,
+        "decisions_changed": 629,
+        "gained": 257,
+        "lost": 163,
+        "change_rate": 0.05050180650341229
+      },
+      {
+        "name": "UNSECURED_PERSONAL_LOAN",
+        "eligible": 7572,
+        "decisions_changed": 426,
+        "gained": 225,
+        "lost": 73,
+        "change_rate": 0.056259904912836764
+      }
+    ],
+    "numbers": {
+      "matched": 50000,
+      "decisions_changed": 2790,
+      "baseline_offers": 29762,
+      "challenger_offers": 30351,
+      "gained": 1337,
+      "lost": 748,
+      "net": 589,
+      "amount_delta": "-187535609.28",
+      "modeled_loss_delta": "-4186634.29502500000000"
+    },
+    "comparison": "Baseline vs Aggressive Counteroffer Expansion"
+  },
+  "CG19": {
+    "headline": "566 more applicants received offers as total offered dollars fell.",
+    "movement": "2,350 final decisions changed. 1,201 applications gained an offer and 635 lost one, leaving 566 more offers overall.",
+    "concentration": "Auto loans had the highest decision-change rate at 5.5% (543 of 9,946 applications).",
+    "exposure": "Total offered dollars fell by $220.06 million. Modeled expected loss on those offers fell by $5.87 million.",
+    "example": {
+      "id": "APP-00000029",
+      "baseline": "MANUAL_REVIEW",
+      "challenger": "COUNTEROFFER",
+      "product": "REVOLVING_LINE",
+      "request": 19066.82,
+      "principal": [
+        null,
+        17500.0
+      ],
+      "reason": [
+        "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT"
+      ],
+      "description": "The applicant requested $19,066.82. The baseline sent the application to manual review. The challenger proposed a $17,500.00 counteroffer.",
+      "selection": "Lowest application ID in the most frequent changed-decision transition"
+    },
+    "primary_transition": {
+      "from": "MANUAL_REVIEW",
+      "to": "COUNTEROFFER",
+      "count": 1201
+    },
+    "product": {
+      "name": "AUTO_LOAN",
+      "eligible": 9946,
+      "decisions_changed": 543,
+      "gained": 220,
+      "lost": 195,
+      "change_rate": 0.054594811984717474
+    },
+    "products": [
+      {
+        "name": "AUTO_LOAN",
+        "eligible": 9946,
+        "decisions_changed": 543,
+        "gained": 220,
+        "lost": 195,
+        "change_rate": 0.054594811984717474
+      },
+      {
+        "name": "HELOC",
+        "eligible": 4962,
+        "decisions_changed": 227,
+        "gained": 112,
+        "lost": 35,
+        "change_rate": 0.04574768238613462
+      },
+      {
+        "name": "MORTGAGE",
+        "eligible": 15065,
+        "decisions_changed": 675,
+        "gained": 412,
+        "lost": 199,
+        "change_rate": 0.0448058413541321
+      },
+      {
+        "name": "REVOLVING_LINE",
+        "eligible": 12455,
+        "decisions_changed": 529,
+        "gained": 239,
+        "lost": 142,
+        "change_rate": 0.042472902448815734
+      },
+      {
+        "name": "UNSECURED_PERSONAL_LOAN",
+        "eligible": 7572,
+        "decisions_changed": 376,
+        "gained": 218,
+        "lost": 64,
+        "change_rate": 0.04965662968832541
+      }
+    ],
+    "numbers": {
+      "matched": 50000,
+      "decisions_changed": 2350,
+      "baseline_offers": 29371,
+      "challenger_offers": 29937,
+      "gained": 1201,
+      "lost": 635,
+      "net": 566,
+      "amount_delta": "-220060716.86",
+      "modeled_loss_delta": "-5867289.19465000000000"
+    },
+    "comparison": "Near-Prime Baseline vs Aggressive Counteroffer Expansion"
+  },
+  "CG20": {
+    "headline": "Growth in high-balance offers came from 6,347 reviews that became counteroffers.",
+    "movement": "7,573 final decisions changed. 6,347 applications gained an offer and 696 lost one, leaving 5,651 more offers overall.",
+    "concentration": "Revolving lines had the highest decision-change rate at 23.9% (2,982 of 12,455 applications).",
+    "exposure": "Total offered dollars rose by $62.23 million. Modeled expected loss on those offers rose by $0.66 million.",
+    "example": {
+      "id": "APP-00000001",
+      "baseline": "MANUAL_REVIEW",
+      "challenger": "COUNTEROFFER",
+      "product": "REVOLVING_LINE",
+      "request": 37256.38,
+      "principal": [
+        null,
+        17500.0
+      ],
+      "reason": [
+        "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+        "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT"
+      ],
+      "description": "The applicant requested $37,256.38. The baseline sent the application to manual review. The challenger proposed a $17,500.00 counteroffer.",
+      "selection": "Lowest application ID in the most frequent changed-decision transition"
+    },
+    "primary_transition": {
+      "from": "MANUAL_REVIEW",
+      "to": "COUNTEROFFER",
+      "count": 6347
+    },
+    "product": {
+      "name": "REVOLVING_LINE",
+      "eligible": 12455,
+      "decisions_changed": 2982,
+      "gained": 2710,
+      "lost": 123,
+      "change_rate": 0.23942191890806905
+    },
+    "products": [
+      {
+        "name": "AUTO_LOAN",
+        "eligible": 9946,
+        "decisions_changed": 1178,
+        "gained": 817,
+        "lost": 227,
+        "change_rate": 0.11843957369796904
+      },
+      {
+        "name": "HELOC",
+        "eligible": 4962,
+        "decisions_changed": 1082,
+        "gained": 952,
+        "lost": 46,
+        "change_rate": 0.21805723498589277
+      },
+      {
+        "name": "MORTGAGE",
+        "eligible": 15065,
+        "decisions_changed": 828,
+        "gained": 498,
+        "lost": 247,
+        "change_rate": 0.0549618320610687
+      },
+      {
+        "name": "REVOLVING_LINE",
+        "eligible": 12455,
+        "decisions_changed": 2982,
+        "gained": 2710,
+        "lost": 123,
+        "change_rate": 0.23942191890806905
+      },
+      {
+        "name": "UNSECURED_PERSONAL_LOAN",
+        "eligible": 7572,
+        "decisions_changed": 1503,
+        "gained": 1370,
+        "lost": 53,
+        "change_rate": 0.1984944532488114
+      }
+    ],
+    "numbers": {
+      "matched": 50000,
+      "decisions_changed": 7573,
+      "baseline_offers": 24153,
+      "challenger_offers": 29804,
+      "gained": 6347,
+      "lost": 696,
+      "net": 5651,
+      "amount_delta": "62226392.87",
+      "modeled_loss_delta": "657490.77670000000000"
+    },
+    "comparison": "High-Balance Baseline vs Aggressive Counteroffer Expansion"
+  }
+}

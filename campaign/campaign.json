@@ -1,0 +1,3170 @@
+{
+  "schema": 1,
+  "pinned_cds": "ebd2b8e57f26d5ecc879690c1f513e347ce013dc",
+  "historical_authority": "65e7cc84528008ea40c6f9bb70a02745df592f4c",
+  "inputs": {
+    "manifest": {
+      "path": "site/data/full/manifest.json",
+      "sha256": "f75d8c848d1a285844d796d293eb7ae3b44bcbd8442d0d3282329332d07dc934"
+    },
+    "run_registry": {
+      "path": "Module_2_Credit_Policy_Strategy_&_Decision_Outcome_Simulation_Engine/v1.0/outputs/module2_credit_policy_strategy_decision_outcome_simulation_engine_v1.0_OUTPUT_strategy_run_campaign_registry.csv",
+      "sha256": "50da5c6c50764f0e18c5524e04d718cb511d57c2da303b0b57cb438f013bfb04"
+    },
+    "pair_registry": {
+      "path": "Module_2_Credit_Policy_Strategy_&_Decision_Outcome_Simulation_Engine/v1.0/outputs/module2_credit_policy_strategy_decision_outcome_simulation_engine_v1.0_OUTPUT_strategy_comparison_campaign_registry.csv",
+      "sha256": "db3255d4bc718e6e73c299b5153654b0ff18d522dcac9799ace4b140922ce8dc"
+    },
+    "17.12": {
+      "path": "Module_2_Credit_Policy_Strategy_&_Decision_Outcome_Simulation_Engine/v1.0/tests/review_queries/campaign/module2_credit_policy_strategy_decision_outcome_simulation_engine_v1.0_17.12_QA_active_comparison_registry_readiness_campaign.csv",
+      "sha256": "825f822929d81df9d03db2a03f204f144e2c93a3fa30c4f8006923bd6bfa61cd"
+    },
+    "17.13": {
+      "path": "Module_2_Credit_Policy_Strategy_&_Decision_Outcome_Simulation_Engine/v1.0/tests/review_queries/campaign/module2_credit_policy_strategy_decision_outcome_simulation_engine_v1.0_17.13_QA_active_comparison_matched_source_field_consistency_campaign.csv",
+      "sha256": "fb6b0eb33f2ef528878e8474d9f806653d0ca547a641c418bc34660629b5392d"
+    },
+    "17.14": {
+      "path": "Module_2_Credit_Policy_Strategy_&_Decision_Outcome_Simulation_Engine/v1.0/tests/review_queries/campaign/module2_credit_policy_strategy_decision_outcome_simulation_engine_v1.0_17.14_QA_executive_evidence_campaign_summary_campaign.csv",
+      "sha256": "d448f451b0aa1e68e0f4bf1a204bae7ebb786b2576176c9213c511a7a9ce37df"
+    },
+    "17.15": {
+      "path": "Module_2_Credit_Policy_Strategy_&_Decision_Outcome_Simulation_Engine/v1.0/tests/review_queries/campaign/module2_credit_policy_strategy_decision_outcome_simulation_engine_v1.0_17.15_QA_baseline_x_challenger_delta_summary_for_active_comparison_groups_campaign.csv",
+      "sha256": "3de251ee5378d6e6739e9bc2d6293b2f2975350284b3165040fc36589dd3b116"
+    }
+  },
+  "source_archive_sha256": "a7cffc86ce37bfc8dfdbb66bab94f941296a5553aa7d0b363b1a91487a12815e",
+  "applications": 50000,
+  "shards_verified": 500,
+  "registered_pairs": 20,
+  "archived_runs": 39,
+  "paired_runs": [
+    "M2-01",
+    "M2-02",
+    "M2-03",
+    "M2-04",
+    "M2-05",
+    "M2-06",
+    "M2-07",
+    "M2-08",
+    "M2-09",
+    "M2-10",
+    "M2-11",
+    "M2-12",
+    "M2-13",
+    "M2-16",
+    "M2-17",
+    "M2-18",
+    "M2-19",
+    "M2-20",
+    "M2-22",
+    "M2-23",
+    "M2-25",
+    "M2-26",
+    "M2-28",
+    "M2-29",
+    "M2-33",
+    "M2-34",
+    "M2-35",
+    "M2-36",
+    "M2-37",
+    "M2-38",
+    "M2-39"
+  ],
+  "unpaired_runs": [
+    "M2-14",
+    "M2-15",
+    "M2-21",
+    "M2-24",
+    "M2-27",
+    "M2-30",
+    "M2-31",
+    "M2-32"
+  ],
+  "archived_application_run_observations": 1950000,
+  "distinct_module1_source_runs": 19,
+  "paired_source_runs": [
+    "M1-01",
+    "M1-02",
+    "M1-03",
+    "M1-04",
+    "M1-07",
+    "M1-08",
+    "M1-10",
+    "M1-12",
+    "M1-14",
+    "M1-18",
+    "M1-19"
+  ],
+  "contract": {
+    "pair_key": [
+      "module1_scenario_set_name",
+      "module1_scenario_name",
+      "population_id",
+      "application_id"
+    ],
+    "retain_separately_from_outputs": [
+      "module2_run_id",
+      "strategy_run_id",
+      "strategy_run_ts",
+      "strategy_set_name",
+      "strategy_name"
+    ],
+    "outcome_fields": [
+      "decision_outcome",
+      "approved_amount",
+      "approved_expected_loss_amount",
+      "approved_monthly_payment_proxy",
+      "approved_payment_to_income_ratio",
+      "primary_reason_code",
+      "secondary_reason_code",
+      "tertiary_reason_code",
+      "decision_path",
+      "decision_resolution_source"
+    ],
+    "offer_outcomes": [
+      "APPROVE",
+      "COUNTEROFFER"
+    ],
+    "categories": [
+      "APPROVE",
+      "COUNTEROFFER",
+      "MANUAL_REVIEW",
+      "DECLINE"
+    ],
+    "source_evidence": "The archive stores a shared original source profile per selected Module 1 run. Historical QA 17.12 checked keys on both sides and 17.13 compared original source fields and lineage.",
+    "denominator": "One matched application in one registered pair. Across pairs the same application IDs, source scenarios or baseline executions can recur.",
+    "money": "Offer amounts and modeled approved expected loss are summed before rounding. Reported dollar totals use the historical native decimal values, matched within half a cent. No take-up or realized loss is observed."
+  },
+  "totals": {
+    "matched": 1000000,
+    "decision_changed": 104492,
+    "any_output_changed": 287069,
+    "offer_changed": 79999,
+    "gained": 24656,
+    "lost": 55343,
+    "net": -30687
+  },
+  "runs": [
+    {
+      "id": "M2-01",
+      "applications": 50000,
+      "offers": 29762,
+      "category_counts": {
+        "APPROVE": 10695,
+        "COUNTEROFFER": 19067,
+        "MANUAL_REVIEW": 7535,
+        "DECLINE": 12703
+      },
+      "approved_amount": "3827278124.10",
+      "approved_expected_loss": "58551692.22",
+      "source_run": "M1-01",
+      "scenario": "BASELINE_V2",
+      "strategy": "BASELINE_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T03:12:23.669632+00:00",
+        "observedUTC": "2026-05-28T12:40:03.698802+00:00",
+        "basis": "may-28-archive-refresh"
+      }
+    },
+    {
+      "id": "M2-02",
+      "applications": 50000,
+      "offers": 28538,
+      "category_counts": {
+        "APPROVE": 10086,
+        "COUNTEROFFER": 18452,
+        "MANUAL_REVIEW": 6580,
+        "DECLINE": 14882
+      },
+      "approved_amount": "3677999148.76",
+      "approved_expected_loss": "51327551.78",
+      "source_run": "M1-01",
+      "scenario": "BASELINE_V2",
+      "strategy": "TIGHTER_SYNTHETIC_RISK_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T03:29:27.529789+00:00",
+        "observedUTC": "2026-05-20T03:29:27.529789+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-03",
+      "applications": 50000,
+      "offers": 31125,
+      "category_counts": {
+        "APPROVE": 13692,
+        "COUNTEROFFER": 17433,
+        "MANUAL_REVIEW": 7903,
+        "DECLINE": 10972
+      },
+      "approved_amount": "4065698262.08",
+      "approved_expected_loss": "67226942.14",
+      "source_run": "M1-01",
+      "scenario": "BASELINE_V2",
+      "strategy": "GROWTH_ORIENTED_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T03:55:37.514212+00:00",
+        "observedUTC": "2026-05-20T03:55:37.514212+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-04",
+      "applications": 50000,
+      "offers": 28276,
+      "category_counts": {
+        "APPROVE": 8960,
+        "COUNTEROFFER": 19316,
+        "MANUAL_REVIEW": 8315,
+        "DECLINE": 13409
+      },
+      "approved_amount": "3569433393.72",
+      "approved_expected_loss": "55019611.29",
+      "source_run": "M1-01",
+      "scenario": "BASELINE_V2",
+      "strategy": "TIGHTER_AFFORDABILITY_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T04:11:55.358650+00:00",
+        "observedUTC": "2026-05-20T04:11:55.358650+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-05",
+      "applications": 50000,
+      "offers": 26291,
+      "category_counts": {
+        "APPROVE": 9374,
+        "COUNTEROFFER": 16917,
+        "MANUAL_REVIEW": 11006,
+        "DECLINE": 12703
+      },
+      "approved_amount": "3463854014.82",
+      "approved_expected_loss": "50527926.46",
+      "source_run": "M1-01",
+      "scenario": "BASELINE_V2",
+      "strategy": "SELECTIVE_COUNTEROFFER_FEASIBILITY_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T04:25:53.981743+00:00",
+        "observedUTC": "2026-05-20T04:25:53.981743+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-06",
+      "applications": 50000,
+      "offers": 25630,
+      "category_counts": {
+        "APPROVE": 9889,
+        "COUNTEROFFER": 15741,
+        "MANUAL_REVIEW": 11667,
+        "DECLINE": 12703
+      },
+      "approved_amount": "3716432230.48",
+      "approved_expected_loss": "54217273.42",
+      "source_run": "M1-01",
+      "scenario": "BASELINE_V2",
+      "strategy": "PRODUCT_SPECIFIC_GUARDRAIL_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T04:34:54.938901+00:00",
+        "observedUTC": "2026-05-20T04:34:54.938901+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-07",
+      "applications": 50000,
+      "offers": 29762,
+      "category_counts": {
+        "APPROVE": 10695,
+        "COUNTEROFFER": 19067,
+        "MANUAL_REVIEW": 5316,
+        "DECLINE": 14922
+      },
+      "approved_amount": "3827278124.10",
+      "approved_expected_loss": "58551692.22",
+      "source_run": "M1-01",
+      "scenario": "BASELINE_V2",
+      "strategy": "MANUAL_REVIEW_REDUCTION_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T04:44:40.457578+00:00",
+        "observedUTC": "2026-05-20T04:44:40.457578+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-08",
+      "applications": 50000,
+      "offers": 29955,
+      "category_counts": {
+        "APPROVE": 10073,
+        "COUNTEROFFER": 19882,
+        "MANUAL_REVIEW": 7307,
+        "DECLINE": 12738
+      },
+      "approved_amount": "3736457657.95",
+      "approved_expected_loss": "58124250.71",
+      "source_run": "M1-02",
+      "scenario": "RATE_UP_200BP",
+      "strategy": "BASELINE_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T04:53:23.462261+00:00",
+        "observedUTC": "2026-05-20T04:53:23.462261+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-09",
+      "applications": 50000,
+      "offers": 29554,
+      "category_counts": {
+        "APPROVE": 11611,
+        "COUNTEROFFER": 17943,
+        "MANUAL_REVIEW": 7782,
+        "DECLINE": 12664
+      },
+      "approved_amount": "3905761728.37",
+      "approved_expected_loss": "58746710.81",
+      "source_run": "M1-03",
+      "scenario": "RATE_DOWN_200BP",
+      "strategy": "BASELINE_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T05:03:36.315002+00:00",
+        "observedUTC": "2026-05-20T05:03:36.315002+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-10",
+      "applications": 50000,
+      "offers": 29957,
+      "category_counts": {
+        "APPROVE": 9937,
+        "COUNTEROFFER": 20020,
+        "MANUAL_REVIEW": 7291,
+        "DECLINE": 12752
+      },
+      "approved_amount": "3696832818.93",
+      "approved_expected_loss": "57976368.32",
+      "source_run": "M1-04",
+      "scenario": "RATE_UP_300BP",
+      "strategy": "BASELINE_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T05:11:48.755833+00:00",
+        "observedUTC": "2026-05-20T05:11:48.755833+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-11",
+      "applications": 50000,
+      "offers": 28416,
+      "category_counts": {
+        "APPROVE": 8553,
+        "COUNTEROFFER": 19863,
+        "MANUAL_REVIEW": 8144,
+        "DECLINE": 13440
+      },
+      "approved_amount": "3453826289.68",
+      "approved_expected_loss": "54291793.40",
+      "source_run": "M1-02",
+      "scenario": "RATE_UP_200BP",
+      "strategy": "TIGHTER_AFFORDABILITY_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T05:20:15.119708+00:00",
+        "observedUTC": "2026-05-20T05:20:15.119708+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-12",
+      "applications": 50000,
+      "offers": 28388,
+      "category_counts": {
+        "APPROVE": 8408,
+        "COUNTEROFFER": 19980,
+        "MANUAL_REVIEW": 8159,
+        "DECLINE": 13453
+      },
+      "approved_amount": "3413183073.91",
+      "approved_expected_loss": "54118090.11",
+      "source_run": "M1-04",
+      "scenario": "RATE_UP_300BP",
+      "strategy": "TIGHTER_AFFORDABILITY_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T05:30:46.091243+00:00",
+        "observedUTC": "2026-05-20T05:30:46.091243+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-13",
+      "applications": 50000,
+      "offers": 31004,
+      "category_counts": {
+        "APPROVE": 14838,
+        "COUNTEROFFER": 16166,
+        "MANUAL_REVIEW": 8056,
+        "DECLINE": 10940
+      },
+      "approved_amount": "4190368792.08",
+      "approved_expected_loss": "68023725.59",
+      "source_run": "M1-03",
+      "scenario": "RATE_DOWN_200BP",
+      "strategy": "GROWTH_ORIENTED_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T05:39:50.146818+00:00",
+        "observedUTC": "2026-05-20T05:39:50.146818+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-14",
+      "applications": 50000,
+      "offers": 29762,
+      "category_counts": {
+        "APPROVE": 10695,
+        "COUNTEROFFER": 19067,
+        "MANUAL_REVIEW": 7535,
+        "DECLINE": 12703
+      },
+      "approved_amount": "3827278124.10",
+      "approved_expected_loss": "58551692.22",
+      "source_run": "M1-05",
+      "scenario": "CREDIT_BOX_BASELINE_REFERENCE",
+      "strategy": "BASELINE_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T05:49:37.420892+00:00",
+        "observedUTC": "2026-05-20T05:49:37.420892+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-15",
+      "applications": 50000,
+      "offers": 35407,
+      "category_counts": {
+        "APPROVE": 14381,
+        "COUNTEROFFER": 21026,
+        "MANUAL_REVIEW": 7052,
+        "DECLINE": 7541
+      },
+      "approved_amount": "4702350541.90",
+      "approved_expected_loss": "60457996.31",
+      "source_run": "M1-06",
+      "scenario": "PRIME_GROWTH_SCORE_MIX",
+      "strategy": "BASELINE_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T05:58:52.434469+00:00",
+        "observedUTC": "2026-05-20T05:58:52.434469+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-16",
+      "applications": 50000,
+      "offers": 29371,
+      "category_counts": {
+        "APPROVE": 8219,
+        "COUNTEROFFER": 21152,
+        "MANUAL_REVIEW": 7859,
+        "DECLINE": 12770
+      },
+      "approved_amount": "3556448077.24",
+      "approved_expected_loss": "69968528.81",
+      "source_run": "M1-07",
+      "scenario": "NEAR_PRIME_EXPANSION_MIX",
+      "strategy": "BASELINE_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T06:08:16.576190+00:00",
+        "observedUTC": "2026-05-20T06:08:16.576190+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-17",
+      "applications": 50000,
+      "offers": 27764,
+      "category_counts": {
+        "APPROVE": 7379,
+        "COUNTEROFFER": 20385,
+        "MANUAL_REVIEW": 7058,
+        "DECLINE": 15178
+      },
+      "approved_amount": "3338293092.94",
+      "approved_expected_loss": "60437144.08",
+      "source_run": "M1-07",
+      "scenario": "NEAR_PRIME_EXPANSION_MIX",
+      "strategy": "TIGHTER_SYNTHETIC_RISK_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T11:57:29.377804+00:00",
+        "observedUTC": "2026-05-20T11:57:29.377804+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-18",
+      "applications": 50000,
+      "offers": 26246,
+      "category_counts": {
+        "APPROVE": 7234,
+        "COUNTEROFFER": 19012,
+        "MANUAL_REVIEW": 10984,
+        "DECLINE": 12770
+      },
+      "approved_amount": "3178859860.38",
+      "approved_expected_loss": "59780939.70",
+      "source_run": "M1-07",
+      "scenario": "NEAR_PRIME_EXPANSION_MIX",
+      "strategy": "SELECTIVE_COUNTEROFFER_FEASIBILITY_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T12:11:20.364845+00:00",
+        "observedUTC": "2026-05-20T12:11:20.364845+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-19",
+      "applications": 50000,
+      "offers": 20222,
+      "category_counts": {
+        "APPROVE": 5675,
+        "COUNTEROFFER": 14547,
+        "MANUAL_REVIEW": 8033,
+        "DECLINE": 21745
+      },
+      "approved_amount": "2446261060.19",
+      "approved_expected_loss": "49430694.03",
+      "source_run": "M1-08",
+      "scenario": "CREDIT_STRESS_SCORE_MIX",
+      "strategy": "BASELINE_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T12:29:02.535772+00:00",
+        "observedUTC": "2026-05-20T12:29:02.535772+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-20",
+      "applications": 50000,
+      "offers": 18716,
+      "category_counts": {
+        "APPROVE": 5146,
+        "COUNTEROFFER": 13570,
+        "MANUAL_REVIEW": 5910,
+        "DECLINE": 25374
+      },
+      "approved_amount": "2266578563.42",
+      "approved_expected_loss": "40059949.74",
+      "source_run": "M1-08",
+      "scenario": "CREDIT_STRESS_SCORE_MIX",
+      "strategy": "TIGHTER_SYNTHETIC_RISK_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T12:41:03.014996+00:00",
+        "observedUTC": "2026-05-20T12:41:03.014996+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-21",
+      "applications": 50000,
+      "offers": 29762,
+      "category_counts": {
+        "APPROVE": 10695,
+        "COUNTEROFFER": 19067,
+        "MANUAL_REVIEW": 7535,
+        "DECLINE": 12703
+      },
+      "approved_amount": "3827278124.10",
+      "approved_expected_loss": "58551692.22",
+      "source_run": "M1-09",
+      "scenario": "PORTFOLIO_MIX_BASELINE_REFERENCE",
+      "strategy": "BASELINE_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T12:57:08.060115+00:00",
+        "observedUTC": "2026-05-20T12:57:08.060115+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-22",
+      "applications": 50000,
+      "offers": 29715,
+      "category_counts": {
+        "APPROVE": 10631,
+        "COUNTEROFFER": 19084,
+        "MANUAL_REVIEW": 7626,
+        "DECLINE": 12659
+      },
+      "approved_amount": "2872127920.04",
+      "approved_expected_loss": "48348572.91",
+      "source_run": "M1-10",
+      "scenario": "UNSECURED_GROWTH_MIX",
+      "strategy": "BASELINE_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T13:07:32.702595+00:00",
+        "observedUTC": "2026-05-20T13:07:32.702595+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-23",
+      "applications": 50000,
+      "offers": 24303,
+      "category_counts": {
+        "APPROVE": 9472,
+        "COUNTEROFFER": 14831,
+        "MANUAL_REVIEW": 13038,
+        "DECLINE": 12659
+      },
+      "approved_amount": "2706451004.58",
+      "approved_expected_loss": "42091543.73",
+      "source_run": "M1-10",
+      "scenario": "UNSECURED_GROWTH_MIX",
+      "strategy": "PRODUCT_SPECIFIC_GUARDRAIL_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T13:17:23.972129+00:00",
+        "observedUTC": "2026-05-20T13:17:23.972129+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-24",
+      "applications": 50000,
+      "offers": 29548,
+      "category_counts": {
+        "APPROVE": 10866,
+        "COUNTEROFFER": 18682,
+        "MANUAL_REVIEW": 7501,
+        "DECLINE": 12951
+      },
+      "approved_amount": "4968013262.92",
+      "approved_expected_loss": "71270045.79",
+      "source_run": "M1-11",
+      "scenario": "SECURED_BALANCE_GROWTH_MIX",
+      "strategy": "BASELINE_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T13:28:41.862159+00:00",
+        "observedUTC": "2026-05-20T13:28:41.862159+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-25",
+      "applications": 50000,
+      "offers": 29985,
+      "category_counts": {
+        "APPROVE": 10541,
+        "COUNTEROFFER": 19444,
+        "MANUAL_REVIEW": 7556,
+        "DECLINE": 12459
+      },
+      "approved_amount": "2824206644.99",
+      "approved_expected_loss": "47199155.09",
+      "source_run": "M1-12",
+      "scenario": "REVOLVING_LINE_EXPANSION_MIX",
+      "strategy": "BASELINE_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T13:43:42.048283+00:00",
+        "observedUTC": "2026-05-20T13:43:42.048283+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-26",
+      "applications": 50000,
+      "offers": 24222,
+      "category_counts": {
+        "APPROVE": 9405,
+        "COUNTEROFFER": 14817,
+        "MANUAL_REVIEW": 13319,
+        "DECLINE": 12459
+      },
+      "approved_amount": "2678046337.36",
+      "approved_expected_loss": "41388277.83",
+      "source_run": "M1-12",
+      "scenario": "REVOLVING_LINE_EXPANSION_MIX",
+      "strategy": "PRODUCT_SPECIFIC_GUARDRAIL_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T13:55:27.311456+00:00",
+        "observedUTC": "2026-05-20T13:55:27.311456+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-27",
+      "applications": 50000,
+      "offers": 29762,
+      "category_counts": {
+        "APPROVE": 10695,
+        "COUNTEROFFER": 19067,
+        "MANUAL_REVIEW": 7535,
+        "DECLINE": 12703
+      },
+      "approved_amount": "3827278124.10",
+      "approved_expected_loss": "58551692.22",
+      "source_run": "M1-13",
+      "scenario": "EXPOSURE_BASELINE_REFERENCE",
+      "strategy": "BASELINE_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T14:06:48.378795+00:00",
+        "observedUTC": "2026-05-20T14:06:48.378795+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-28",
+      "applications": 50000,
+      "offers": 24153,
+      "category_counts": {
+        "APPROVE": 8615,
+        "COUNTEROFFER": 15538,
+        "MANUAL_REVIEW": 12853,
+        "DECLINE": 12994
+      },
+      "approved_amount": "3816868655.39",
+      "approved_expected_loss": "55458245.62",
+      "source_run": "M1-14",
+      "scenario": "HIGH_BALANCE_APPETITE",
+      "strategy": "BASELINE_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T19:01:01.755398+00:00",
+        "observedUTC": "2026-05-20T19:01:01.755398+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-29",
+      "applications": 50000,
+      "offers": 22729,
+      "category_counts": {
+        "APPROVE": 7550,
+        "COUNTEROFFER": 15179,
+        "MANUAL_REVIEW": 14277,
+        "DECLINE": 12994
+      },
+      "approved_amount": "3493474548.26",
+      "approved_expected_loss": "49103656.29",
+      "source_run": "M1-14",
+      "scenario": "HIGH_BALANCE_APPETITE",
+      "strategy": "SELECTIVE_COUNTEROFFER_FEASIBILITY_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T19:10:59.814251+00:00",
+        "observedUTC": "2026-05-20T19:10:59.814251+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-30",
+      "applications": 50000,
+      "offers": 29297,
+      "category_counts": {
+        "APPROVE": 14439,
+        "COUNTEROFFER": 14858,
+        "MANUAL_REVIEW": 8344,
+        "DECLINE": 12359
+      },
+      "approved_amount": "3320104841.25",
+      "approved_expected_loss": "52321985.28",
+      "source_run": "M1-15",
+      "scenario": "LOW_BALANCE_CONSERVATIVE_REQUESTS",
+      "strategy": "BASELINE_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T19:23:01.673551+00:00",
+        "observedUTC": "2026-05-20T19:23:01.673551+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-31",
+      "applications": 50000,
+      "offers": 29762,
+      "category_counts": {
+        "APPROVE": 10695,
+        "COUNTEROFFER": 19067,
+        "MANUAL_REVIEW": 7535,
+        "DECLINE": 12703
+      },
+      "approved_amount": "3827278124.10",
+      "approved_expected_loss": "58551692.22",
+      "source_run": "M1-16",
+      "scenario": "LGD_BASELINE_REFERENCE",
+      "strategy": "BASELINE_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T19:33:48.542340+00:00",
+        "observedUTC": "2026-05-20T19:33:48.542340+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-32",
+      "applications": 50000,
+      "offers": 29197,
+      "category_counts": {
+        "APPROVE": 10682,
+        "COUNTEROFFER": 18515,
+        "MANUAL_REVIEW": 8100,
+        "DECLINE": 12703
+      },
+      "approved_amount": "3582154893.66",
+      "approved_expected_loss": "65450652.95",
+      "source_run": "M1-17",
+      "scenario": "SECURED_SEVERITY_STRESS",
+      "strategy": "BASELINE_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T19:45:19.674492+00:00",
+        "observedUTC": "2026-05-20T19:45:19.674492+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-33",
+      "applications": 50000,
+      "offers": 29558,
+      "category_counts": {
+        "APPROVE": 10695,
+        "COUNTEROFFER": 18863,
+        "MANUAL_REVIEW": 7739,
+        "DECLINE": 12703
+      },
+      "approved_amount": "3820066624.10",
+      "approved_expected_loss": "59051299.94",
+      "source_run": "M1-18",
+      "scenario": "UNSECURED_SEVERITY_STRESS",
+      "strategy": "BASELINE_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T19:58:00.708560+00:00",
+        "observedUTC": "2026-05-20T19:58:00.708560+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-34",
+      "applications": 50000,
+      "offers": 25534,
+      "category_counts": {
+        "APPROVE": 9889,
+        "COUNTEROFFER": 15645,
+        "MANUAL_REVIEW": 11763,
+        "DECLINE": 12703
+      },
+      "approved_amount": "3713394730.48",
+      "approved_expected_loss": "54553234.05",
+      "source_run": "M1-18",
+      "scenario": "UNSECURED_SEVERITY_STRESS",
+      "strategy": "PRODUCT_SPECIFIC_GUARDRAIL_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T23:09:04.851196+00:00",
+        "observedUTC": "2026-05-20T23:09:04.851196+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-35",
+      "applications": 50000,
+      "offers": 28993,
+      "category_counts": {
+        "APPROVE": 10682,
+        "COUNTEROFFER": 18311,
+        "MANUAL_REVIEW": 8304,
+        "DECLINE": 12703
+      },
+      "approved_amount": "3574943393.66",
+      "approved_expected_loss": "65950260.67",
+      "source_run": "M1-19",
+      "scenario": "BROAD_LGD_STRESS",
+      "strategy": "BASELINE_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T23:22:47.543974+00:00",
+        "observedUTC": "2026-05-20T23:22:47.543974+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-36",
+      "applications": 50000,
+      "offers": 24969,
+      "category_counts": {
+        "APPROVE": 9876,
+        "COUNTEROFFER": 15093,
+        "MANUAL_REVIEW": 12328,
+        "DECLINE": 12703
+      },
+      "approved_amount": "3468271500.04",
+      "approved_expected_loss": "61452194.78",
+      "source_run": "M1-19",
+      "scenario": "BROAD_LGD_STRESS",
+      "strategy": "PRODUCT_SPECIFIC_GUARDRAIL_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-20T23:51:39.771279+00:00",
+        "observedUTC": "2026-05-20T23:51:39.771279+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-37",
+      "applications": 50000,
+      "offers": 30351,
+      "category_counts": {
+        "APPROVE": 9374,
+        "COUNTEROFFER": 20977,
+        "MANUAL_REVIEW": 6946,
+        "DECLINE": 12703
+      },
+      "approved_amount": "3639742514.82",
+      "approved_expected_loss": "54365057.92",
+      "source_run": "M1-01",
+      "scenario": "BASELINE_V2",
+      "strategy": "AGGRESSIVE_COUNTEROFFER_EXPANSION_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-21T00:13:30.041970+00:00",
+        "observedUTC": "2026-05-21T00:13:30.041970+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-38",
+      "applications": 50000,
+      "offers": 29937,
+      "category_counts": {
+        "APPROVE": 7234,
+        "COUNTEROFFER": 22703,
+        "MANUAL_REVIEW": 7293,
+        "DECLINE": 12770
+      },
+      "approved_amount": "3336387360.38",
+      "approved_expected_loss": "64101239.62",
+      "source_run": "M1-07",
+      "scenario": "NEAR_PRIME_EXPANSION_MIX",
+      "strategy": "AGGRESSIVE_COUNTEROFFER_EXPANSION_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-21T00:29:32.928617+00:00",
+        "observedUTC": "2026-05-21T00:29:32.928617+00:00",
+        "basis": "original-snapshot"
+      }
+    },
+    {
+      "id": "M2-39",
+      "applications": 50000,
+      "offers": 29804,
+      "category_counts": {
+        "APPROVE": 7550,
+        "COUNTEROFFER": 22254,
+        "MANUAL_REVIEW": 7202,
+        "DECLINE": 12994
+      },
+      "approved_amount": "3879095048.26",
+      "approved_expected_loss": "56115736.40",
+      "source_run": "M1-14",
+      "scenario": "HIGH_BALANCE_APPETITE",
+      "strategy": "AGGRESSIVE_COUNTEROFFER_EXPANSION_STRATEGY",
+      "execution": {
+        "authorityUTC": "2026-05-21T02:38:29.186844+00:00",
+        "observedUTC": "2026-05-21T02:38:29.186844+00:00",
+        "basis": "original-snapshot"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "CG01",
+      "name": "Baseline vs Tighter Synthetic Risk",
+      "baseline_run": "M2-01",
+      "challenger_run": "M2-02",
+      "baseline_strategy": "BASELINE_STRATEGY",
+      "challenger_strategy": "TIGHTER_SYNTHETIC_RISK_STRATEGY",
+      "source_run": "M1-01",
+      "scenario_set": "MODULE1_V2_BASELINE_SET",
+      "scenario": "BASELINE_V2",
+      "population_id": "BASE_POPULATION_V1",
+      "showcase": "Baseline Strategy Frontier",
+      "focus": "approved Expected Loss reduction",
+      "matched": 50000,
+      "any_output_changed": 7164,
+      "field_counts": {
+        "decision_outcome": 4510,
+        "approved_amount": 4510,
+        "approved_expected_loss_amount": 4510,
+        "approved_monthly_payment_proxy": 4510,
+        "approved_payment_to_income_ratio": 4510,
+        "primary_reason_code": 4637,
+        "secondary_reason_code": 5976,
+        "tertiary_reason_code": 5453,
+        "decision_path": 4637,
+        "decision_resolution_source": 4562
+      },
+      "transitions": {
+        "APPROVE": {
+          "APPROVE": 10086,
+          "COUNTEROFFER": 569,
+          "MANUAL_REVIEW": 40,
+          "DECLINE": 0
+        },
+        "COUNTEROFFER": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 17324,
+          "MANUAL_REVIEW": 1163,
+          "DECLINE": 580
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 559,
+          "MANUAL_REVIEW": 5377,
+          "DECLINE": 1599
+        },
+        "DECLINE": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 0,
+          "MANUAL_REVIEW": 0,
+          "DECLINE": 12703
+        }
+      },
+      "examples": {
+        "APPROVE": {
+          "APPROVE": "APP-00000004",
+          "COUNTEROFFER": "APP-00000284",
+          "MANUAL_REVIEW": "APP-00002333",
+          "DECLINE": null
+        },
+        "COUNTEROFFER": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000001",
+          "MANUAL_REVIEW": "APP-00000055",
+          "DECLINE": "APP-00000010"
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000027",
+          "MANUAL_REVIEW": "APP-00000016",
+          "DECLINE": "APP-00000039"
+        },
+        "DECLINE": {
+          "APPROVE": null,
+          "COUNTEROFFER": null,
+          "MANUAL_REVIEW": null,
+          "DECLINE": "APP-00000002"
+        }
+      },
+      "baseline_only": 0,
+      "challenger_only": 0,
+      "original_source_mismatch_counts": {
+        "product_type_mismatch_count": 0,
+        "score_band_mismatch_count": 0,
+        "credit_score_mismatch_count": 0,
+        "annual_income_mismatch_count": 0,
+        "requested_amount_mismatch_count": 0,
+        "requested_payment_mismatch_count": 0,
+        "requested_pti_mismatch_count": 0,
+        "amount_to_income_mismatch_count": 0,
+        "estimated_pd_mismatch_count": 0,
+        "estimated_lgd_mismatch_count": 0,
+        "requested_expected_loss_mismatch_count": 0,
+        "module1_lineage_mismatch_count": 0,
+        "source_field_mismatch_count": 0
+      },
+      "decision_changed": 4510,
+      "gained": 559,
+      "lost": 1783,
+      "offer_changed": 2342,
+      "net": -1224,
+      "baseline_offers": 29762,
+      "challenger_offers": 28538,
+      "baseline_amount": "3827278124.10",
+      "challenger_amount": "3677999148.76",
+      "delta_amount": "-149278975.34",
+      "baseline_expected_loss": "58551692.22",
+      "challenger_expected_loss": "51327551.78",
+      "delta_expected_loss": "-7224140.44"
+    },
+    {
+      "id": "CG02",
+      "name": "Baseline vs Growth Oriented",
+      "baseline_run": "M2-01",
+      "challenger_run": "M2-03",
+      "baseline_strategy": "BASELINE_STRATEGY",
+      "challenger_strategy": "GROWTH_ORIENTED_STRATEGY",
+      "source_run": "M1-01",
+      "scenario_set": "MODULE1_V2_BASELINE_SET",
+      "scenario": "BASELINE_V2",
+      "population_id": "BASE_POPULATION_V1",
+      "showcase": "Baseline Strategy Frontier",
+      "focus": "offer exposure and approved amount growth",
+      "matched": 50000,
+      "any_output_changed": 19098,
+      "field_counts": {
+        "decision_outcome": 6884,
+        "approved_amount": 15692,
+        "approved_expected_loss_amount": 15692,
+        "approved_monthly_payment_proxy": 15692,
+        "approved_payment_to_income_ratio": 15692,
+        "primary_reason_code": 8599,
+        "secondary_reason_code": 10071,
+        "tertiary_reason_code": 6963,
+        "decision_path": 7005,
+        "decision_resolution_source": 6932
+      },
+      "transitions": {
+        "APPROVE": {
+          "APPROVE": 10695,
+          "COUNTEROFFER": 0,
+          "MANUAL_REVIEW": 0,
+          "DECLINE": 0
+        },
+        "COUNTEROFFER": {
+          "APPROVE": 1410,
+          "COUNTEROFFER": 16181,
+          "MANUAL_REVIEW": 1476,
+          "DECLINE": 0
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": 1587,
+          "COUNTEROFFER": 680,
+          "MANUAL_REVIEW": 5268,
+          "DECLINE": 0
+        },
+        "DECLINE": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 572,
+          "MANUAL_REVIEW": 1159,
+          "DECLINE": 10972
+        }
+      },
+      "examples": {
+        "APPROVE": {
+          "APPROVE": "APP-00000004",
+          "COUNTEROFFER": null,
+          "MANUAL_REVIEW": null,
+          "DECLINE": null
+        },
+        "COUNTEROFFER": {
+          "APPROVE": "APP-00000011",
+          "COUNTEROFFER": "APP-00000001",
+          "MANUAL_REVIEW": "APP-00000030",
+          "DECLINE": null
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": "APP-00000029",
+          "COUNTEROFFER": "APP-00000254",
+          "MANUAL_REVIEW": "APP-00000016",
+          "DECLINE": null
+        },
+        "DECLINE": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000071",
+          "MANUAL_REVIEW": "APP-00000017",
+          "DECLINE": "APP-00000002"
+        }
+      },
+      "baseline_only": 0,
+      "challenger_only": 0,
+      "original_source_mismatch_counts": {
+        "product_type_mismatch_count": 0,
+        "score_band_mismatch_count": 0,
+        "credit_score_mismatch_count": 0,
+        "annual_income_mismatch_count": 0,
+        "requested_amount_mismatch_count": 0,
+        "requested_payment_mismatch_count": 0,
+        "requested_pti_mismatch_count": 0,
+        "amount_to_income_mismatch_count": 0,
+        "estimated_pd_mismatch_count": 0,
+        "estimated_lgd_mismatch_count": 0,
+        "requested_expected_loss_mismatch_count": 0,
+        "module1_lineage_mismatch_count": 0,
+        "source_field_mismatch_count": 0
+      },
+      "decision_changed": 6884,
+      "gained": 2839,
+      "lost": 1476,
+      "offer_changed": 4315,
+      "net": 1363,
+      "baseline_offers": 29762,
+      "challenger_offers": 31125,
+      "baseline_amount": "3827278124.10",
+      "challenger_amount": "4065698262.08",
+      "delta_amount": "238420137.98",
+      "baseline_expected_loss": "58551692.22",
+      "challenger_expected_loss": "67226942.14",
+      "delta_expected_loss": "8675249.92"
+    },
+    {
+      "id": "CG03",
+      "name": "Baseline vs Tighter Affordability",
+      "baseline_run": "M2-01",
+      "challenger_run": "M2-04",
+      "baseline_strategy": "BASELINE_STRATEGY",
+      "challenger_strategy": "TIGHTER_AFFORDABILITY_STRATEGY",
+      "source_run": "M1-01",
+      "scenario_set": "MODULE1_V2_BASELINE_SET",
+      "scenario": "BASELINE_V2",
+      "population_id": "BASE_POPULATION_V1",
+      "showcase": "Baseline Strategy Frontier",
+      "focus": "approved PTI discipline",
+      "matched": 50000,
+      "any_output_changed": 14335,
+      "field_counts": {
+        "decision_outcome": 3240,
+        "approved_amount": 9513,
+        "approved_expected_loss_amount": 9513,
+        "approved_monthly_payment_proxy": 9513,
+        "approved_payment_to_income_ratio": 9513,
+        "primary_reason_code": 4512,
+        "secondary_reason_code": 7364,
+        "tertiary_reason_code": 6718,
+        "decision_path": 3240,
+        "decision_resolution_source": 3240
+      },
+      "transitions": {
+        "APPROVE": {
+          "APPROVE": 8960,
+          "COUNTEROFFER": 259,
+          "MANUAL_REVIEW": 1476,
+          "DECLINE": 0
+        },
+        "COUNTEROFFER": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 18521,
+          "MANUAL_REVIEW": 263,
+          "DECLINE": 283
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 536,
+          "MANUAL_REVIEW": 6576,
+          "DECLINE": 423
+        },
+        "DECLINE": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 0,
+          "MANUAL_REVIEW": 0,
+          "DECLINE": 12703
+        }
+      },
+      "examples": {
+        "APPROVE": {
+          "APPROVE": "APP-00000004",
+          "COUNTEROFFER": "APP-00000062",
+          "MANUAL_REVIEW": "APP-00000047",
+          "DECLINE": null
+        },
+        "COUNTEROFFER": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000001",
+          "MANUAL_REVIEW": "APP-00000010",
+          "DECLINE": "APP-00000483"
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000229",
+          "MANUAL_REVIEW": "APP-00000016",
+          "DECLINE": "APP-00000225"
+        },
+        "DECLINE": {
+          "APPROVE": null,
+          "COUNTEROFFER": null,
+          "MANUAL_REVIEW": null,
+          "DECLINE": "APP-00000002"
+        }
+      },
+      "baseline_only": 0,
+      "challenger_only": 0,
+      "original_source_mismatch_counts": {
+        "product_type_mismatch_count": 0,
+        "score_band_mismatch_count": 0,
+        "credit_score_mismatch_count": 0,
+        "annual_income_mismatch_count": 0,
+        "requested_amount_mismatch_count": 0,
+        "requested_payment_mismatch_count": 0,
+        "requested_pti_mismatch_count": 0,
+        "amount_to_income_mismatch_count": 0,
+        "estimated_pd_mismatch_count": 0,
+        "estimated_lgd_mismatch_count": 0,
+        "requested_expected_loss_mismatch_count": 0,
+        "module1_lineage_mismatch_count": 0,
+        "source_field_mismatch_count": 0
+      },
+      "decision_changed": 3240,
+      "gained": 536,
+      "lost": 2022,
+      "offer_changed": 2558,
+      "net": -1486,
+      "baseline_offers": 29762,
+      "challenger_offers": 28276,
+      "baseline_amount": "3827278124.10",
+      "challenger_amount": "3569433393.72",
+      "delta_amount": "-257844730.38",
+      "baseline_expected_loss": "58551692.22",
+      "challenger_expected_loss": "55019611.29",
+      "delta_expected_loss": "-3532080.93"
+    },
+    {
+      "id": "CG04",
+      "name": "Baseline vs Selective Counteroffer Feasibility",
+      "baseline_run": "M2-01",
+      "challenger_run": "M2-05",
+      "baseline_strategy": "BASELINE_STRATEGY",
+      "challenger_strategy": "SELECTIVE_COUNTEROFFER_FEASIBILITY_STRATEGY",
+      "source_run": "M1-01",
+      "scenario_set": "MODULE1_V2_BASELINE_SET",
+      "scenario": "BASELINE_V2",
+      "population_id": "BASE_POPULATION_V1",
+      "showcase": "Baseline Strategy Frontier",
+      "focus": "selective counteroffer feasibility and exposure reduction",
+      "matched": 50000,
+      "any_output_changed": 19701,
+      "field_counts": {
+        "decision_outcome": 6810,
+        "approved_amount": 18488,
+        "approved_expected_loss_amount": 18488,
+        "approved_monthly_payment_proxy": 18488,
+        "approved_payment_to_income_ratio": 18488,
+        "primary_reason_code": 8924,
+        "secondary_reason_code": 9481,
+        "tertiary_reason_code": 8365,
+        "decision_path": 7245,
+        "decision_resolution_source": 7245
+      },
+      "transitions": {
+        "APPROVE": {
+          "APPROVE": 9374,
+          "COUNTEROFFER": 705,
+          "MANUAL_REVIEW": 616,
+          "DECLINE": 0
+        },
+        "COUNTEROFFER": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 14895,
+          "MANUAL_REVIEW": 4172,
+          "DECLINE": 0
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 1317,
+          "MANUAL_REVIEW": 6218,
+          "DECLINE": 0
+        },
+        "DECLINE": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 0,
+          "MANUAL_REVIEW": 0,
+          "DECLINE": 12703
+        }
+      },
+      "examples": {
+        "APPROVE": {
+          "APPROVE": "APP-00000004",
+          "COUNTEROFFER": "APP-00000014",
+          "MANUAL_REVIEW": "APP-00000047",
+          "DECLINE": null
+        },
+        "COUNTEROFFER": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000003",
+          "MANUAL_REVIEW": "APP-00000001",
+          "DECLINE": null
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000029",
+          "MANUAL_REVIEW": "APP-00000016",
+          "DECLINE": null
+        },
+        "DECLINE": {
+          "APPROVE": null,
+          "COUNTEROFFER": null,
+          "MANUAL_REVIEW": null,
+          "DECLINE": "APP-00000002"
+        }
+      },
+      "baseline_only": 0,
+      "challenger_only": 0,
+      "original_source_mismatch_counts": {
+        "product_type_mismatch_count": 0,
+        "score_band_mismatch_count": 0,
+        "credit_score_mismatch_count": 0,
+        "annual_income_mismatch_count": 0,
+        "requested_amount_mismatch_count": 0,
+        "requested_payment_mismatch_count": 0,
+        "requested_pti_mismatch_count": 0,
+        "amount_to_income_mismatch_count": 0,
+        "estimated_pd_mismatch_count": 0,
+        "estimated_lgd_mismatch_count": 0,
+        "requested_expected_loss_mismatch_count": 0,
+        "module1_lineage_mismatch_count": 0,
+        "source_field_mismatch_count": 0
+      },
+      "decision_changed": 6810,
+      "gained": 1317,
+      "lost": 4788,
+      "offer_changed": 6105,
+      "net": -3471,
+      "baseline_offers": 29762,
+      "challenger_offers": 26291,
+      "baseline_amount": "3827278124.10",
+      "challenger_amount": "3463854014.82",
+      "delta_amount": "-363424109.28",
+      "baseline_expected_loss": "58551692.22",
+      "challenger_expected_loss": "50527926.46",
+      "delta_expected_loss": "-8023765.76"
+    },
+    {
+      "id": "CG05",
+      "name": "Baseline vs Product Guardrails",
+      "baseline_run": "M2-01",
+      "challenger_run": "M2-06",
+      "baseline_strategy": "BASELINE_STRATEGY",
+      "challenger_strategy": "PRODUCT_SPECIFIC_GUARDRAIL_STRATEGY",
+      "source_run": "M1-01",
+      "scenario_set": "MODULE1_V2_BASELINE_SET",
+      "scenario": "BASELINE_V2",
+      "population_id": "BASE_POPULATION_V1",
+      "showcase": "Baseline Strategy Frontier",
+      "focus": "product-level approved EL reduction",
+      "matched": 50000,
+      "any_output_changed": 9940,
+      "field_counts": {
+        "decision_outcome": 5862,
+        "approved_amount": 8103,
+        "approved_expected_loss_amount": 8103,
+        "approved_monthly_payment_proxy": 8103,
+        "approved_payment_to_income_ratio": 8103,
+        "primary_reason_code": 7069,
+        "secondary_reason_code": 7352,
+        "tertiary_reason_code": 7181,
+        "decision_path": 6412,
+        "decision_resolution_source": 6412
+      },
+      "transitions": {
+        "APPROVE": {
+          "APPROVE": 9889,
+          "COUNTEROFFER": 656,
+          "MANUAL_REVIEW": 150,
+          "DECLINE": 0
+        },
+        "COUNTEROFFER": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 14548,
+          "MANUAL_REVIEW": 4519,
+          "DECLINE": 0
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 537,
+          "MANUAL_REVIEW": 6998,
+          "DECLINE": 0
+        },
+        "DECLINE": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 0,
+          "MANUAL_REVIEW": 0,
+          "DECLINE": 12703
+        }
+      },
+      "examples": {
+        "APPROVE": {
+          "APPROVE": "APP-00000004",
+          "COUNTEROFFER": "APP-00000047",
+          "MANUAL_REVIEW": "APP-00000397",
+          "DECLINE": null
+        },
+        "COUNTEROFFER": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000003",
+          "MANUAL_REVIEW": "APP-00000001",
+          "DECLINE": null
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000029",
+          "MANUAL_REVIEW": "APP-00000016",
+          "DECLINE": null
+        },
+        "DECLINE": {
+          "APPROVE": null,
+          "COUNTEROFFER": null,
+          "MANUAL_REVIEW": null,
+          "DECLINE": "APP-00000002"
+        }
+      },
+      "baseline_only": 0,
+      "challenger_only": 0,
+      "original_source_mismatch_counts": {
+        "product_type_mismatch_count": 0,
+        "score_band_mismatch_count": 0,
+        "credit_score_mismatch_count": 0,
+        "annual_income_mismatch_count": 0,
+        "requested_amount_mismatch_count": 0,
+        "requested_payment_mismatch_count": 0,
+        "requested_pti_mismatch_count": 0,
+        "amount_to_income_mismatch_count": 0,
+        "estimated_pd_mismatch_count": 0,
+        "estimated_lgd_mismatch_count": 0,
+        "requested_expected_loss_mismatch_count": 0,
+        "module1_lineage_mismatch_count": 0,
+        "source_field_mismatch_count": 0
+      },
+      "decision_changed": 5862,
+      "gained": 537,
+      "lost": 4669,
+      "offer_changed": 5206,
+      "net": -4132,
+      "baseline_offers": 29762,
+      "challenger_offers": 25630,
+      "baseline_amount": "3827278124.10",
+      "challenger_amount": "3716432230.48",
+      "delta_amount": "-110845893.62",
+      "baseline_expected_loss": "58551692.22",
+      "challenger_expected_loss": "54217273.42",
+      "delta_expected_loss": "-4334418.79"
+    },
+    {
+      "id": "CG06",
+      "name": "Baseline vs Manual Review Reduction",
+      "baseline_run": "M2-01",
+      "challenger_run": "M2-07",
+      "baseline_strategy": "BASELINE_STRATEGY",
+      "challenger_strategy": "MANUAL_REVIEW_REDUCTION_STRATEGY",
+      "source_run": "M1-01",
+      "scenario_set": "MODULE1_V2_BASELINE_SET",
+      "scenario": "BASELINE_V2",
+      "population_id": "BASE_POPULATION_V1",
+      "showcase": "Baseline Strategy Frontier",
+      "focus": "manual-review rate reduction",
+      "matched": 50000,
+      "any_output_changed": 2219,
+      "field_counts": {
+        "decision_outcome": 2219,
+        "approved_amount": 2219,
+        "approved_expected_loss_amount": 2219,
+        "approved_monthly_payment_proxy": 2219,
+        "approved_payment_to_income_ratio": 2219,
+        "primary_reason_code": 2219,
+        "secondary_reason_code": 2219,
+        "tertiary_reason_code": 2219,
+        "decision_path": 2219,
+        "decision_resolution_source": 2219
+      },
+      "transitions": {
+        "APPROVE": {
+          "APPROVE": 10695,
+          "COUNTEROFFER": 0,
+          "MANUAL_REVIEW": 0,
+          "DECLINE": 0
+        },
+        "COUNTEROFFER": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 19067,
+          "MANUAL_REVIEW": 0,
+          "DECLINE": 0
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 0,
+          "MANUAL_REVIEW": 5316,
+          "DECLINE": 2219
+        },
+        "DECLINE": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 0,
+          "MANUAL_REVIEW": 0,
+          "DECLINE": 12703
+        }
+      },
+      "examples": {
+        "APPROVE": {
+          "APPROVE": "APP-00000004",
+          "COUNTEROFFER": null,
+          "MANUAL_REVIEW": null,
+          "DECLINE": null
+        },
+        "COUNTEROFFER": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000001",
+          "MANUAL_REVIEW": null,
+          "DECLINE": null
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": null,
+          "COUNTEROFFER": null,
+          "MANUAL_REVIEW": "APP-00000016",
+          "DECLINE": "APP-00000039"
+        },
+        "DECLINE": {
+          "APPROVE": null,
+          "COUNTEROFFER": null,
+          "MANUAL_REVIEW": null,
+          "DECLINE": "APP-00000002"
+        }
+      },
+      "baseline_only": 0,
+      "challenger_only": 0,
+      "original_source_mismatch_counts": {
+        "product_type_mismatch_count": 0,
+        "score_band_mismatch_count": 0,
+        "credit_score_mismatch_count": 0,
+        "annual_income_mismatch_count": 0,
+        "requested_amount_mismatch_count": 0,
+        "requested_payment_mismatch_count": 0,
+        "requested_pti_mismatch_count": 0,
+        "amount_to_income_mismatch_count": 0,
+        "estimated_pd_mismatch_count": 0,
+        "estimated_lgd_mismatch_count": 0,
+        "requested_expected_loss_mismatch_count": 0,
+        "module1_lineage_mismatch_count": 0,
+        "source_field_mismatch_count": 0
+      },
+      "decision_changed": 2219,
+      "gained": 0,
+      "lost": 0,
+      "offer_changed": 0,
+      "net": 0,
+      "baseline_offers": 29762,
+      "challenger_offers": 29762,
+      "baseline_amount": "3827278124.10",
+      "challenger_amount": "3827278124.10",
+      "delta_amount": "0.00",
+      "baseline_expected_loss": "58551692.22",
+      "challenger_expected_loss": "58551692.22",
+      "delta_expected_loss": "0.00"
+    },
+    {
+      "id": "CG07",
+      "name": "Rate-Up 200bp Baseline vs Affordability Tight",
+      "baseline_run": "M2-08",
+      "challenger_run": "M2-11",
+      "baseline_strategy": "BASELINE_STRATEGY",
+      "challenger_strategy": "TIGHTER_AFFORDABILITY_STRATEGY",
+      "source_run": "M1-02",
+      "scenario_set": "MODULE1_V2_BASELINE_SET",
+      "scenario": "RATE_UP_200BP",
+      "population_id": "BASE_POPULATION_V1",
+      "showcase": "Rate Environment Sensitivity",
+      "focus": "approved PTI under rate stress",
+      "matched": 50000,
+      "any_output_changed": 15128,
+      "field_counts": {
+        "decision_outcome": 2912,
+        "approved_amount": 10307,
+        "approved_expected_loss_amount": 10307,
+        "approved_monthly_payment_proxy": 10307,
+        "approved_payment_to_income_ratio": 10307,
+        "primary_reason_code": 4146,
+        "secondary_reason_code": 7043,
+        "tertiary_reason_code": 6696,
+        "decision_path": 2912,
+        "decision_resolution_source": 2912
+      },
+      "transitions": {
+        "APPROVE": {
+          "APPROVE": 8553,
+          "COUNTEROFFER": 169,
+          "MANUAL_REVIEW": 1351,
+          "DECLINE": 0
+        },
+        "COUNTEROFFER": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 19299,
+          "MANUAL_REVIEW": 295,
+          "DECLINE": 288
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 395,
+          "MANUAL_REVIEW": 6498,
+          "DECLINE": 414
+        },
+        "DECLINE": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 0,
+          "MANUAL_REVIEW": 0,
+          "DECLINE": 12738
+        }
+      },
+      "examples": {
+        "APPROVE": {
+          "APPROVE": "APP-00000004",
+          "COUNTEROFFER": "APP-00000012",
+          "MANUAL_REVIEW": "APP-00000102",
+          "DECLINE": null
+        },
+        "COUNTEROFFER": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000001",
+          "MANUAL_REVIEW": "APP-00000314",
+          "DECLINE": "APP-00000483"
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000062",
+          "MANUAL_REVIEW": "APP-00000010",
+          "DECLINE": "APP-00000225"
+        },
+        "DECLINE": {
+          "APPROVE": null,
+          "COUNTEROFFER": null,
+          "MANUAL_REVIEW": null,
+          "DECLINE": "APP-00000002"
+        }
+      },
+      "baseline_only": 0,
+      "challenger_only": 0,
+      "original_source_mismatch_counts": {
+        "product_type_mismatch_count": 0,
+        "score_band_mismatch_count": 0,
+        "credit_score_mismatch_count": 0,
+        "annual_income_mismatch_count": 0,
+        "requested_amount_mismatch_count": 0,
+        "requested_payment_mismatch_count": 0,
+        "requested_pti_mismatch_count": 0,
+        "amount_to_income_mismatch_count": 0,
+        "estimated_pd_mismatch_count": 0,
+        "estimated_lgd_mismatch_count": 0,
+        "requested_expected_loss_mismatch_count": 0,
+        "module1_lineage_mismatch_count": 0,
+        "source_field_mismatch_count": 0
+      },
+      "decision_changed": 2912,
+      "gained": 395,
+      "lost": 1934,
+      "offer_changed": 2329,
+      "net": -1539,
+      "baseline_offers": 29955,
+      "challenger_offers": 28416,
+      "baseline_amount": "3736457657.95",
+      "challenger_amount": "3453826289.68",
+      "delta_amount": "-282631368.27",
+      "baseline_expected_loss": "58124250.71",
+      "challenger_expected_loss": "54291793.40",
+      "delta_expected_loss": "-3832457.31"
+    },
+    {
+      "id": "CG08",
+      "name": "Rate-Up 300bp Baseline vs Affordability Tight",
+      "baseline_run": "M2-10",
+      "challenger_run": "M2-12",
+      "baseline_strategy": "BASELINE_STRATEGY",
+      "challenger_strategy": "TIGHTER_AFFORDABILITY_STRATEGY",
+      "source_run": "M1-04",
+      "scenario_set": "MODULE1_V2_BASELINE_SET",
+      "scenario": "RATE_UP_300BP",
+      "population_id": "BASE_POPULATION_V1",
+      "showcase": "Rate Environment Sensitivity",
+      "focus": "approved PTI under severe rate stress",
+      "matched": 50000,
+      "any_output_changed": 15422,
+      "field_counts": {
+        "decision_outcome": 2952,
+        "approved_amount": 10606,
+        "approved_expected_loss_amount": 10606,
+        "approved_monthly_payment_proxy": 10606,
+        "approved_payment_to_income_ratio": 10606,
+        "primary_reason_code": 4182,
+        "secondary_reason_code": 7096,
+        "tertiary_reason_code": 6737,
+        "decision_path": 2952,
+        "decision_resolution_source": 2952
+      },
+      "transitions": {
+        "APPROVE": {
+          "APPROVE": 8408,
+          "COUNTEROFFER": 172,
+          "MANUAL_REVIEW": 1357,
+          "DECLINE": 0
+        },
+        "COUNTEROFFER": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 19409,
+          "MANUAL_REVIEW": 323,
+          "DECLINE": 288
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 399,
+          "MANUAL_REVIEW": 6479,
+          "DECLINE": 413
+        },
+        "DECLINE": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 0,
+          "MANUAL_REVIEW": 0,
+          "DECLINE": 12752
+        }
+      },
+      "examples": {
+        "APPROVE": {
+          "APPROVE": "APP-00000004",
+          "COUNTEROFFER": "APP-00000012",
+          "MANUAL_REVIEW": "APP-00000102",
+          "DECLINE": null
+        },
+        "COUNTEROFFER": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000001",
+          "MANUAL_REVIEW": "APP-00000314",
+          "DECLINE": "APP-00000483"
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000062",
+          "MANUAL_REVIEW": "APP-00000010",
+          "DECLINE": "APP-00000225"
+        },
+        "DECLINE": {
+          "APPROVE": null,
+          "COUNTEROFFER": null,
+          "MANUAL_REVIEW": null,
+          "DECLINE": "APP-00000002"
+        }
+      },
+      "baseline_only": 0,
+      "challenger_only": 0,
+      "original_source_mismatch_counts": {
+        "product_type_mismatch_count": 0,
+        "score_band_mismatch_count": 0,
+        "credit_score_mismatch_count": 0,
+        "annual_income_mismatch_count": 0,
+        "requested_amount_mismatch_count": 0,
+        "requested_payment_mismatch_count": 0,
+        "requested_pti_mismatch_count": 0,
+        "amount_to_income_mismatch_count": 0,
+        "estimated_pd_mismatch_count": 0,
+        "estimated_lgd_mismatch_count": 0,
+        "requested_expected_loss_mismatch_count": 0,
+        "module1_lineage_mismatch_count": 0,
+        "source_field_mismatch_count": 0
+      },
+      "decision_changed": 2952,
+      "gained": 399,
+      "lost": 1968,
+      "offer_changed": 2367,
+      "net": -1569,
+      "baseline_offers": 29957,
+      "challenger_offers": 28388,
+      "baseline_amount": "3696832818.93",
+      "challenger_amount": "3413183073.91",
+      "delta_amount": "-283649745.02",
+      "baseline_expected_loss": "57976368.32",
+      "challenger_expected_loss": "54118090.11",
+      "delta_expected_loss": "-3858278.20"
+    },
+    {
+      "id": "CG09",
+      "name": "Rate-Down 200bp Baseline vs Growth",
+      "baseline_run": "M2-09",
+      "challenger_run": "M2-13",
+      "baseline_strategy": "BASELINE_STRATEGY",
+      "challenger_strategy": "GROWTH_ORIENTED_STRATEGY",
+      "source_run": "M1-03",
+      "scenario_set": "MODULE1_V2_BASELINE_SET",
+      "scenario": "RATE_DOWN_200BP",
+      "population_id": "BASE_POPULATION_V1",
+      "showcase": "Rate Environment Sensitivity",
+      "focus": "offer growth under rate relief",
+      "matched": 50000,
+      "any_output_changed": 19654,
+      "field_counts": {
+        "decision_outcome": 7229,
+        "approved_amount": 16352,
+        "approved_expected_loss_amount": 16352,
+        "approved_monthly_payment_proxy": 16352,
+        "approved_payment_to_income_ratio": 16352,
+        "primary_reason_code": 8924,
+        "secondary_reason_code": 10428,
+        "tertiary_reason_code": 6956,
+        "decision_path": 7353,
+        "decision_resolution_source": 7279
+      },
+      "transitions": {
+        "APPROVE": {
+          "APPROVE": 11611,
+          "COUNTEROFFER": 0,
+          "MANUAL_REVIEW": 0,
+          "DECLINE": 0
+        },
+        "COUNTEROFFER": {
+          "APPROVE": 1486,
+          "COUNTEROFFER": 14888,
+          "MANUAL_REVIEW": 1569,
+          "DECLINE": 0
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": 1741,
+          "COUNTEROFFER": 709,
+          "MANUAL_REVIEW": 5332,
+          "DECLINE": 0
+        },
+        "DECLINE": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 569,
+          "MANUAL_REVIEW": 1155,
+          "DECLINE": 10940
+        }
+      },
+      "examples": {
+        "APPROVE": {
+          "APPROVE": "APP-00000004",
+          "COUNTEROFFER": null,
+          "MANUAL_REVIEW": null,
+          "DECLINE": null
+        },
+        "COUNTEROFFER": {
+          "APPROVE": "APP-00000011",
+          "COUNTEROFFER": "APP-00000001",
+          "MANUAL_REVIEW": "APP-00000005",
+          "DECLINE": null
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": "APP-00000029",
+          "COUNTEROFFER": "APP-00000220",
+          "MANUAL_REVIEW": "APP-00000016",
+          "DECLINE": null
+        },
+        "DECLINE": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000071",
+          "MANUAL_REVIEW": "APP-00000017",
+          "DECLINE": "APP-00000002"
+        }
+      },
+      "baseline_only": 0,
+      "challenger_only": 0,
+      "original_source_mismatch_counts": {
+        "product_type_mismatch_count": 0,
+        "score_band_mismatch_count": 0,
+        "credit_score_mismatch_count": 0,
+        "annual_income_mismatch_count": 0,
+        "requested_amount_mismatch_count": 0,
+        "requested_payment_mismatch_count": 0,
+        "requested_pti_mismatch_count": 0,
+        "amount_to_income_mismatch_count": 0,
+        "estimated_pd_mismatch_count": 0,
+        "estimated_lgd_mismatch_count": 0,
+        "requested_expected_loss_mismatch_count": 0,
+        "module1_lineage_mismatch_count": 0,
+        "source_field_mismatch_count": 0
+      },
+      "decision_changed": 7229,
+      "gained": 3019,
+      "lost": 1569,
+      "offer_changed": 4588,
+      "net": 1450,
+      "baseline_offers": 29554,
+      "challenger_offers": 31004,
+      "baseline_amount": "3905761728.37",
+      "challenger_amount": "4190368792.08",
+      "delta_amount": "284607063.71",
+      "baseline_expected_loss": "58746710.81",
+      "challenger_expected_loss": "68023725.59",
+      "delta_expected_loss": "9277014.78"
+    },
+    {
+      "id": "CG10",
+      "name": "Near-Prime Baseline vs Tighter Risk",
+      "baseline_run": "M2-16",
+      "challenger_run": "M2-17",
+      "baseline_strategy": "BASELINE_STRATEGY",
+      "challenger_strategy": "TIGHTER_SYNTHETIC_RISK_STRATEGY",
+      "source_run": "M1-07",
+      "scenario_set": "MODULE1_V2_CREDIT_BOX_SENSITIVITY_SET",
+      "scenario": "NEAR_PRIME_EXPANSION_MIX",
+      "population_id": "BASE_POPULATION_V1",
+      "showcase": "Credit Box Sensitivity",
+      "focus": "approved EL reduction",
+      "matched": 50000,
+      "any_output_changed": 9414,
+      "field_counts": {
+        "decision_outcome": 5706,
+        "approved_amount": 5706,
+        "approved_expected_loss_amount": 5706,
+        "approved_monthly_payment_proxy": 5706,
+        "approved_payment_to_income_ratio": 5706,
+        "primary_reason_code": 5871,
+        "secondary_reason_code": 7679,
+        "tertiary_reason_code": 7116,
+        "decision_path": 5871,
+        "decision_resolution_source": 5787
+      },
+      "transitions": {
+        "APPROVE": {
+          "APPROVE": 7379,
+          "COUNTEROFFER": 808,
+          "MANUAL_REVIEW": 32,
+          "DECLINE": 0
+        },
+        "COUNTEROFFER": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 18813,
+          "MANUAL_REVIEW": 1694,
+          "DECLINE": 645
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 764,
+          "MANUAL_REVIEW": 5332,
+          "DECLINE": 1763
+        },
+        "DECLINE": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 0,
+          "MANUAL_REVIEW": 0,
+          "DECLINE": 12770
+        }
+      },
+      "examples": {
+        "APPROVE": {
+          "APPROVE": "APP-00000004",
+          "COUNTEROFFER": "APP-00000188",
+          "MANUAL_REVIEW": "APP-00004560",
+          "DECLINE": null
+        },
+        "COUNTEROFFER": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000001",
+          "MANUAL_REVIEW": "APP-00000023",
+          "DECLINE": "APP-00000010"
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000027",
+          "MANUAL_REVIEW": "APP-00000029",
+          "DECLINE": "APP-00000039"
+        },
+        "DECLINE": {
+          "APPROVE": null,
+          "COUNTEROFFER": null,
+          "MANUAL_REVIEW": null,
+          "DECLINE": "APP-00000002"
+        }
+      },
+      "baseline_only": 0,
+      "challenger_only": 0,
+      "original_source_mismatch_counts": {
+        "product_type_mismatch_count": 0,
+        "score_band_mismatch_count": 0,
+        "credit_score_mismatch_count": 0,
+        "annual_income_mismatch_count": 0,
+        "requested_amount_mismatch_count": 0,
+        "requested_payment_mismatch_count": 0,
+        "requested_pti_mismatch_count": 0,
+        "amount_to_income_mismatch_count": 0,
+        "estimated_pd_mismatch_count": 0,
+        "estimated_lgd_mismatch_count": 0,
+        "requested_expected_loss_mismatch_count": 0,
+        "module1_lineage_mismatch_count": 0,
+        "source_field_mismatch_count": 0
+      },
+      "decision_changed": 5706,
+      "gained": 764,
+      "lost": 2371,
+      "offer_changed": 3135,
+      "net": -1607,
+      "baseline_offers": 29371,
+      "challenger_offers": 27764,
+      "baseline_amount": "3556448077.24",
+      "challenger_amount": "3338293092.94",
+      "delta_amount": "-218154984.30",
+      "baseline_expected_loss": "69968528.81",
+      "challenger_expected_loss": "60437144.08",
+      "delta_expected_loss": "-9531384.73"
+    },
+    {
+      "id": "CG11",
+      "name": "Near-Prime Baseline vs Selective Counteroffer Feasibility",
+      "baseline_run": "M2-16",
+      "challenger_run": "M2-18",
+      "baseline_strategy": "BASELINE_STRATEGY",
+      "challenger_strategy": "SELECTIVE_COUNTEROFFER_FEASIBILITY_STRATEGY",
+      "source_run": "M1-07",
+      "scenario_set": "MODULE1_V2_CREDIT_BOX_SENSITIVITY_SET",
+      "scenario": "NEAR_PRIME_EXPANSION_MIX",
+      "population_id": "BASE_POPULATION_V1",
+      "showcase": "Credit Box Sensitivity",
+      "focus": "selective counteroffer feasibility and exposure reduction",
+      "matched": 50000,
+      "any_output_changed": 19931,
+      "field_counts": {
+        "decision_outcome": 6001,
+        "approved_amount": 18526,
+        "approved_expected_loss_amount": 18526,
+        "approved_monthly_payment_proxy": 18526,
+        "approved_payment_to_income_ratio": 18526,
+        "primary_reason_code": 8584,
+        "secondary_reason_code": 9307,
+        "tertiary_reason_code": 8824,
+        "decision_path": 6541,
+        "decision_resolution_source": 6541
+      },
+      "transitions": {
+        "APPROVE": {
+          "APPROVE": 7234,
+          "COUNTEROFFER": 514,
+          "MANUAL_REVIEW": 471,
+          "DECLINE": 0
+        },
+        "COUNTEROFFER": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 17317,
+          "MANUAL_REVIEW": 3835,
+          "DECLINE": 0
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 1181,
+          "MANUAL_REVIEW": 6678,
+          "DECLINE": 0
+        },
+        "DECLINE": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 0,
+          "MANUAL_REVIEW": 0,
+          "DECLINE": 12770
+        }
+      },
+      "examples": {
+        "APPROVE": {
+          "APPROVE": "APP-00000004",
+          "COUNTEROFFER": "APP-00000014",
+          "MANUAL_REVIEW": "APP-00000047",
+          "DECLINE": null
+        },
+        "COUNTEROFFER": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000003",
+          "MANUAL_REVIEW": "APP-00000001",
+          "DECLINE": null
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000029",
+          "MANUAL_REVIEW": "APP-00000027",
+          "DECLINE": null
+        },
+        "DECLINE": {
+          "APPROVE": null,
+          "COUNTEROFFER": null,
+          "MANUAL_REVIEW": null,
+          "DECLINE": "APP-00000002"
+        }
+      },
+      "baseline_only": 0,
+      "challenger_only": 0,
+      "original_source_mismatch_counts": {
+        "product_type_mismatch_count": 0,
+        "score_band_mismatch_count": 0,
+        "credit_score_mismatch_count": 0,
+        "annual_income_mismatch_count": 0,
+        "requested_amount_mismatch_count": 0,
+        "requested_payment_mismatch_count": 0,
+        "requested_pti_mismatch_count": 0,
+        "amount_to_income_mismatch_count": 0,
+        "estimated_pd_mismatch_count": 0,
+        "estimated_lgd_mismatch_count": 0,
+        "requested_expected_loss_mismatch_count": 0,
+        "module1_lineage_mismatch_count": 0,
+        "source_field_mismatch_count": 0
+      },
+      "decision_changed": 6001,
+      "gained": 1181,
+      "lost": 4306,
+      "offer_changed": 5487,
+      "net": -3125,
+      "baseline_offers": 29371,
+      "challenger_offers": 26246,
+      "baseline_amount": "3556448077.24",
+      "challenger_amount": "3178859860.38",
+      "delta_amount": "-377588216.86",
+      "baseline_expected_loss": "69968528.81",
+      "challenger_expected_loss": "59780939.70",
+      "delta_expected_loss": "-10187589.11"
+    },
+    {
+      "id": "CG12",
+      "name": "Credit Stress Baseline vs Tighter Risk",
+      "baseline_run": "M2-19",
+      "challenger_run": "M2-20",
+      "baseline_strategy": "BASELINE_STRATEGY",
+      "challenger_strategy": "TIGHTER_SYNTHETIC_RISK_STRATEGY",
+      "source_run": "M1-08",
+      "scenario_set": "MODULE1_V2_CREDIT_BOX_SENSITIVITY_SET",
+      "scenario": "CREDIT_STRESS_SCORE_MIX",
+      "population_id": "BASE_POPULATION_V1",
+      "showcase": "Credit Box Sensitivity",
+      "focus": "approved EL reduction under stress",
+      "matched": 50000,
+      "any_output_changed": 8211,
+      "field_counts": {
+        "decision_outcome": 5657,
+        "approved_amount": 5657,
+        "approved_expected_loss_amount": 5657,
+        "approved_monthly_payment_proxy": 5657,
+        "approved_payment_to_income_ratio": 5657,
+        "primary_reason_code": 5843,
+        "secondary_reason_code": 7056,
+        "tertiary_reason_code": 6290,
+        "decision_path": 5843,
+        "decision_resolution_source": 5709
+      },
+      "transitions": {
+        "APPROVE": {
+          "APPROVE": 5146,
+          "COUNTEROFFER": 504,
+          "MANUAL_REVIEW": 25,
+          "DECLINE": 0
+        },
+        "COUNTEROFFER": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 12571,
+          "MANUAL_REVIEW": 1004,
+          "DECLINE": 972
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 495,
+          "MANUAL_REVIEW": 4881,
+          "DECLINE": 2657
+        },
+        "DECLINE": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 0,
+          "MANUAL_REVIEW": 0,
+          "DECLINE": 21745
+        }
+      },
+      "examples": {
+        "APPROVE": {
+          "APPROVE": "APP-00000004",
+          "COUNTEROFFER": "APP-00000188",
+          "MANUAL_REVIEW": "APP-00004645",
+          "DECLINE": null
+        },
+        "COUNTEROFFER": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000001",
+          "MANUAL_REVIEW": "APP-00000023",
+          "DECLINE": "APP-00000018"
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000147",
+          "MANUAL_REVIEW": "APP-00000009",
+          "DECLINE": "APP-00000020"
+        },
+        "DECLINE": {
+          "APPROVE": null,
+          "COUNTEROFFER": null,
+          "MANUAL_REVIEW": null,
+          "DECLINE": "APP-00000002"
+        }
+      },
+      "baseline_only": 0,
+      "challenger_only": 0,
+      "original_source_mismatch_counts": {
+        "product_type_mismatch_count": 0,
+        "score_band_mismatch_count": 0,
+        "credit_score_mismatch_count": 0,
+        "annual_income_mismatch_count": 0,
+        "requested_amount_mismatch_count": 0,
+        "requested_payment_mismatch_count": 0,
+        "requested_pti_mismatch_count": 0,
+        "amount_to_income_mismatch_count": 0,
+        "estimated_pd_mismatch_count": 0,
+        "estimated_lgd_mismatch_count": 0,
+        "requested_expected_loss_mismatch_count": 0,
+        "module1_lineage_mismatch_count": 0,
+        "source_field_mismatch_count": 0
+      },
+      "decision_changed": 5657,
+      "gained": 495,
+      "lost": 2001,
+      "offer_changed": 2496,
+      "net": -1506,
+      "baseline_offers": 20222,
+      "challenger_offers": 18716,
+      "baseline_amount": "2446261060.19",
+      "challenger_amount": "2266578563.42",
+      "delta_amount": "-179682496.77",
+      "baseline_expected_loss": "49430694.03",
+      "challenger_expected_loss": "40059949.74",
+      "delta_expected_loss": "-9370744.29"
+    },
+    {
+      "id": "CG13",
+      "name": "Unsecured Growth Baseline vs Product Guardrails",
+      "baseline_run": "M2-22",
+      "challenger_run": "M2-23",
+      "baseline_strategy": "BASELINE_STRATEGY",
+      "challenger_strategy": "PRODUCT_SPECIFIC_GUARDRAIL_STRATEGY",
+      "source_run": "M1-10",
+      "scenario_set": "MODULE1_V2_PORTFOLIO_MIX_SENSITIVITY_SET",
+      "scenario": "UNSECURED_GROWTH_MIX",
+      "population_id": "BASE_POPULATION_V1",
+      "showcase": "Portfolio Mix Sensitivity",
+      "focus": "unsecured approved EL reduction",
+      "matched": 50000,
+      "any_output_changed": 13317,
+      "field_counts": {
+        "decision_outcome": 7802,
+        "approved_amount": 10918,
+        "approved_expected_loss_amount": 10918,
+        "approved_monthly_payment_proxy": 10918,
+        "approved_payment_to_income_ratio": 10918,
+        "primary_reason_code": 9503,
+        "secondary_reason_code": 9868,
+        "tertiary_reason_code": 9490,
+        "decision_path": 8537,
+        "decision_resolution_source": 8537
+      },
+      "transitions": {
+        "APPROVE": {
+          "APPROVE": 9472,
+          "COUNTEROFFER": 936,
+          "MANUAL_REVIEW": 223,
+          "DECLINE": 0
+        },
+        "COUNTEROFFER": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 13168,
+          "MANUAL_REVIEW": 5916,
+          "DECLINE": 0
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 727,
+          "MANUAL_REVIEW": 6899,
+          "DECLINE": 0
+        },
+        "DECLINE": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 0,
+          "MANUAL_REVIEW": 0,
+          "DECLINE": 12659
+        }
+      },
+      "examples": {
+        "APPROVE": {
+          "APPROVE": "APP-00000004",
+          "COUNTEROFFER": "APP-00000012",
+          "MANUAL_REVIEW": "APP-00000069",
+          "DECLINE": null
+        },
+        "COUNTEROFFER": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000001",
+          "MANUAL_REVIEW": "APP-00000037",
+          "DECLINE": null
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000068",
+          "MANUAL_REVIEW": "APP-00000006",
+          "DECLINE": null
+        },
+        "DECLINE": {
+          "APPROVE": null,
+          "COUNTEROFFER": null,
+          "MANUAL_REVIEW": null,
+          "DECLINE": "APP-00000002"
+        }
+      },
+      "baseline_only": 0,
+      "challenger_only": 0,
+      "original_source_mismatch_counts": {
+        "product_type_mismatch_count": 0,
+        "score_band_mismatch_count": 0,
+        "credit_score_mismatch_count": 0,
+        "annual_income_mismatch_count": 0,
+        "requested_amount_mismatch_count": 0,
+        "requested_payment_mismatch_count": 0,
+        "requested_pti_mismatch_count": 0,
+        "amount_to_income_mismatch_count": 0,
+        "estimated_pd_mismatch_count": 0,
+        "estimated_lgd_mismatch_count": 0,
+        "requested_expected_loss_mismatch_count": 0,
+        "module1_lineage_mismatch_count": 0,
+        "source_field_mismatch_count": 0
+      },
+      "decision_changed": 7802,
+      "gained": 727,
+      "lost": 6139,
+      "offer_changed": 6866,
+      "net": -5412,
+      "baseline_offers": 29715,
+      "challenger_offers": 24303,
+      "baseline_amount": "2872127920.04",
+      "challenger_amount": "2706451004.58",
+      "delta_amount": "-165676915.46",
+      "baseline_expected_loss": "48348572.91",
+      "challenger_expected_loss": "42091543.73",
+      "delta_expected_loss": "-6257029.18"
+    },
+    {
+      "id": "CG14",
+      "name": "Revolving Expansion Baseline vs Product Guardrails",
+      "baseline_run": "M2-25",
+      "challenger_run": "M2-26",
+      "baseline_strategy": "BASELINE_STRATEGY",
+      "challenger_strategy": "PRODUCT_SPECIFIC_GUARDRAIL_STRATEGY",
+      "source_run": "M1-12",
+      "scenario_set": "MODULE1_V2_PORTFOLIO_MIX_SENSITIVITY_SET",
+      "scenario": "REVOLVING_LINE_EXPANSION_MIX",
+      "population_id": "BASE_POPULATION_V1",
+      "showcase": "Portfolio Mix Sensitivity",
+      "focus": "revolving approved EL reduction",
+      "matched": 50000,
+      "any_output_changed": 13796,
+      "field_counts": {
+        "decision_outcome": 8221,
+        "approved_amount": 11293,
+        "approved_expected_loss_amount": 11293,
+        "approved_monthly_payment_proxy": 11293,
+        "approved_payment_to_income_ratio": 11293,
+        "primary_reason_code": 9860,
+        "secondary_reason_code": 10261,
+        "tertiary_reason_code": 9931,
+        "decision_path": 8984,
+        "decision_resolution_source": 8984
+      },
+      "transitions": {
+        "APPROVE": {
+          "APPROVE": 9405,
+          "COUNTEROFFER": 912,
+          "MANUAL_REVIEW": 224,
+          "DECLINE": 0
+        },
+        "COUNTEROFFER": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 13132,
+          "MANUAL_REVIEW": 6312,
+          "DECLINE": 0
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 773,
+          "MANUAL_REVIEW": 6783,
+          "DECLINE": 0
+        },
+        "DECLINE": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 0,
+          "MANUAL_REVIEW": 0,
+          "DECLINE": 12459
+        }
+      },
+      "examples": {
+        "APPROVE": {
+          "APPROVE": "APP-00000004",
+          "COUNTEROFFER": "APP-00000012",
+          "MANUAL_REVIEW": "APP-00000397",
+          "DECLINE": null
+        },
+        "COUNTEROFFER": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000003",
+          "MANUAL_REVIEW": "APP-00000001",
+          "DECLINE": null
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000029",
+          "MANUAL_REVIEW": "APP-00000016",
+          "DECLINE": null
+        },
+        "DECLINE": {
+          "APPROVE": null,
+          "COUNTEROFFER": null,
+          "MANUAL_REVIEW": null,
+          "DECLINE": "APP-00000002"
+        }
+      },
+      "baseline_only": 0,
+      "challenger_only": 0,
+      "original_source_mismatch_counts": {
+        "product_type_mismatch_count": 0,
+        "score_band_mismatch_count": 0,
+        "credit_score_mismatch_count": 0,
+        "annual_income_mismatch_count": 0,
+        "requested_amount_mismatch_count": 0,
+        "requested_payment_mismatch_count": 0,
+        "requested_pti_mismatch_count": 0,
+        "amount_to_income_mismatch_count": 0,
+        "estimated_pd_mismatch_count": 0,
+        "estimated_lgd_mismatch_count": 0,
+        "requested_expected_loss_mismatch_count": 0,
+        "module1_lineage_mismatch_count": 0,
+        "source_field_mismatch_count": 0
+      },
+      "decision_changed": 8221,
+      "gained": 773,
+      "lost": 6536,
+      "offer_changed": 7309,
+      "net": -5763,
+      "baseline_offers": 29985,
+      "challenger_offers": 24222,
+      "baseline_amount": "2824206644.99",
+      "challenger_amount": "2678046337.36",
+      "delta_amount": "-146160307.63",
+      "baseline_expected_loss": "47199155.09",
+      "challenger_expected_loss": "41388277.83",
+      "delta_expected_loss": "-5810877.26"
+    },
+    {
+      "id": "CG15",
+      "name": "High-Balance Baseline vs Selective Counteroffer Feasibility",
+      "baseline_run": "M2-28",
+      "challenger_run": "M2-29",
+      "baseline_strategy": "BASELINE_STRATEGY",
+      "challenger_strategy": "SELECTIVE_COUNTEROFFER_FEASIBILITY_STRATEGY",
+      "source_run": "M1-14",
+      "scenario_set": "MODULE1_V2_EXPOSURE_INTENSITY_SENSITIVITY_SET",
+      "scenario": "HIGH_BALANCE_APPETITE",
+      "population_id": "BASE_POPULATION_V1",
+      "showcase": "Exposure Intensity Sensitivity",
+      "focus": "selective counteroffer feasibility and exposure reduction",
+      "matched": 50000,
+      "any_output_changed": 17064,
+      "field_counts": {
+        "decision_outcome": 4318,
+        "approved_amount": 15228,
+        "approved_expected_loss_amount": 15228,
+        "approved_monthly_payment_proxy": 15228,
+        "approved_payment_to_income_ratio": 15228,
+        "primary_reason_code": 6405,
+        "secondary_reason_code": 7148,
+        "tertiary_reason_code": 6667,
+        "decision_path": 4820,
+        "decision_resolution_source": 4820
+      },
+      "transitions": {
+        "APPROVE": {
+          "APPROVE": 7550,
+          "COUNTEROFFER": 530,
+          "MANUAL_REVIEW": 535,
+          "DECLINE": 0
+        },
+        "COUNTEROFFER": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 13467,
+          "MANUAL_REVIEW": 2071,
+          "DECLINE": 0
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 1182,
+          "MANUAL_REVIEW": 11671,
+          "DECLINE": 0
+        },
+        "DECLINE": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 0,
+          "MANUAL_REVIEW": 0,
+          "DECLINE": 12994
+        }
+      },
+      "examples": {
+        "APPROVE": {
+          "APPROVE": "APP-00000004",
+          "COUNTEROFFER": "APP-00000032",
+          "MANUAL_REVIEW": "APP-00000051",
+          "DECLINE": null
+        },
+        "COUNTEROFFER": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000003",
+          "MANUAL_REVIEW": "APP-00000026",
+          "DECLINE": null
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000229",
+          "MANUAL_REVIEW": "APP-00000001",
+          "DECLINE": null
+        },
+        "DECLINE": {
+          "APPROVE": null,
+          "COUNTEROFFER": null,
+          "MANUAL_REVIEW": null,
+          "DECLINE": "APP-00000002"
+        }
+      },
+      "baseline_only": 0,
+      "challenger_only": 0,
+      "original_source_mismatch_counts": {
+        "product_type_mismatch_count": 0,
+        "score_band_mismatch_count": 0,
+        "credit_score_mismatch_count": 0,
+        "annual_income_mismatch_count": 0,
+        "requested_amount_mismatch_count": 0,
+        "requested_payment_mismatch_count": 0,
+        "requested_pti_mismatch_count": 0,
+        "amount_to_income_mismatch_count": 0,
+        "estimated_pd_mismatch_count": 0,
+        "estimated_lgd_mismatch_count": 0,
+        "requested_expected_loss_mismatch_count": 0,
+        "module1_lineage_mismatch_count": 0,
+        "source_field_mismatch_count": 0
+      },
+      "decision_changed": 4318,
+      "gained": 1182,
+      "lost": 2606,
+      "offer_changed": 3788,
+      "net": -1424,
+      "baseline_offers": 24153,
+      "challenger_offers": 22729,
+      "baseline_amount": "3816868655.39",
+      "challenger_amount": "3493474548.26",
+      "delta_amount": "-323394107.13",
+      "baseline_expected_loss": "55458245.62",
+      "challenger_expected_loss": "49103656.29",
+      "delta_expected_loss": "-6354589.33"
+    },
+    {
+      "id": "CG16",
+      "name": "Unsecured Severity Baseline vs Product Guardrails",
+      "baseline_run": "M2-33",
+      "challenger_run": "M2-34",
+      "baseline_strategy": "BASELINE_STRATEGY",
+      "challenger_strategy": "PRODUCT_SPECIFIC_GUARDRAIL_STRATEGY",
+      "source_run": "M1-18",
+      "scenario_set": "MODULE1_V2_LGD_SEVERITY_SENSITIVITY_SET",
+      "scenario": "UNSECURED_SEVERITY_STRESS",
+      "population_id": "BASE_POPULATION_V1",
+      "showcase": "LGD Severity Sensitivity",
+      "focus": "approved EL reduction under severity stress",
+      "matched": 50000,
+      "any_output_changed": 9960,
+      "field_counts": {
+        "decision_outcome": 5728,
+        "approved_amount": 7987,
+        "approved_expected_loss_amount": 7987,
+        "approved_monthly_payment_proxy": 7987,
+        "approved_payment_to_income_ratio": 7987,
+        "primary_reason_code": 7104,
+        "secondary_reason_code": 7352,
+        "tertiary_reason_code": 7165,
+        "decision_path": 6424,
+        "decision_resolution_source": 6424
+      },
+      "transitions": {
+        "APPROVE": {
+          "APPROVE": 9889,
+          "COUNTEROFFER": 656,
+          "MANUAL_REVIEW": 150,
+          "DECLINE": 0
+        },
+        "COUNTEROFFER": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 14465,
+          "MANUAL_REVIEW": 4398,
+          "DECLINE": 0
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 524,
+          "MANUAL_REVIEW": 7215,
+          "DECLINE": 0
+        },
+        "DECLINE": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 0,
+          "MANUAL_REVIEW": 0,
+          "DECLINE": 12703
+        }
+      },
+      "examples": {
+        "APPROVE": {
+          "APPROVE": "APP-00000004",
+          "COUNTEROFFER": "APP-00000047",
+          "MANUAL_REVIEW": "APP-00000397",
+          "DECLINE": null
+        },
+        "COUNTEROFFER": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000003",
+          "MANUAL_REVIEW": "APP-00000001",
+          "DECLINE": null
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000029",
+          "MANUAL_REVIEW": "APP-00000016",
+          "DECLINE": null
+        },
+        "DECLINE": {
+          "APPROVE": null,
+          "COUNTEROFFER": null,
+          "MANUAL_REVIEW": null,
+          "DECLINE": "APP-00000002"
+        }
+      },
+      "baseline_only": 0,
+      "challenger_only": 0,
+      "original_source_mismatch_counts": {
+        "product_type_mismatch_count": 0,
+        "score_band_mismatch_count": 0,
+        "credit_score_mismatch_count": 0,
+        "annual_income_mismatch_count": 0,
+        "requested_amount_mismatch_count": 0,
+        "requested_payment_mismatch_count": 0,
+        "requested_pti_mismatch_count": 0,
+        "amount_to_income_mismatch_count": 0,
+        "estimated_pd_mismatch_count": 0,
+        "estimated_lgd_mismatch_count": 0,
+        "requested_expected_loss_mismatch_count": 0,
+        "module1_lineage_mismatch_count": 0,
+        "source_field_mismatch_count": 0
+      },
+      "decision_changed": 5728,
+      "gained": 524,
+      "lost": 4548,
+      "offer_changed": 5072,
+      "net": -4024,
+      "baseline_offers": 29558,
+      "challenger_offers": 25534,
+      "baseline_amount": "3820066624.10",
+      "challenger_amount": "3713394730.48",
+      "delta_amount": "-106671893.62",
+      "baseline_expected_loss": "59051299.94",
+      "challenger_expected_loss": "54553234.05",
+      "delta_expected_loss": "-4498065.89"
+    },
+    {
+      "id": "CG17",
+      "name": "Broad LGD Baseline vs Product Guardrails",
+      "baseline_run": "M2-35",
+      "challenger_run": "M2-36",
+      "baseline_strategy": "BASELINE_STRATEGY",
+      "challenger_strategy": "PRODUCT_SPECIFIC_GUARDRAIL_STRATEGY",
+      "source_run": "M1-19",
+      "scenario_set": "MODULE1_V2_LGD_SEVERITY_SENSITIVITY_SET",
+      "scenario": "BROAD_LGD_STRESS",
+      "population_id": "BASE_POPULATION_V1",
+      "showcase": "LGD Severity Sensitivity",
+      "focus": "approved EL reduction under broad severity stress",
+      "matched": 50000,
+      "any_output_changed": 9960,
+      "field_counts": {
+        "decision_outcome": 5728,
+        "approved_amount": 7987,
+        "approved_expected_loss_amount": 7987,
+        "approved_monthly_payment_proxy": 7987,
+        "approved_payment_to_income_ratio": 7987,
+        "primary_reason_code": 7104,
+        "secondary_reason_code": 7352,
+        "tertiary_reason_code": 7165,
+        "decision_path": 6424,
+        "decision_resolution_source": 6424
+      },
+      "transitions": {
+        "APPROVE": {
+          "APPROVE": 9876,
+          "COUNTEROFFER": 656,
+          "MANUAL_REVIEW": 150,
+          "DECLINE": 0
+        },
+        "COUNTEROFFER": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 13913,
+          "MANUAL_REVIEW": 4398,
+          "DECLINE": 0
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 524,
+          "MANUAL_REVIEW": 7780,
+          "DECLINE": 0
+        },
+        "DECLINE": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 0,
+          "MANUAL_REVIEW": 0,
+          "DECLINE": 12703
+        }
+      },
+      "examples": {
+        "APPROVE": {
+          "APPROVE": "APP-00000004",
+          "COUNTEROFFER": "APP-00000047",
+          "MANUAL_REVIEW": "APP-00000397",
+          "DECLINE": null
+        },
+        "COUNTEROFFER": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000003",
+          "MANUAL_REVIEW": "APP-00000001",
+          "DECLINE": null
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000029",
+          "MANUAL_REVIEW": "APP-00000016",
+          "DECLINE": null
+        },
+        "DECLINE": {
+          "APPROVE": null,
+          "COUNTEROFFER": null,
+          "MANUAL_REVIEW": null,
+          "DECLINE": "APP-00000002"
+        }
+      },
+      "baseline_only": 0,
+      "challenger_only": 0,
+      "original_source_mismatch_counts": {
+        "product_type_mismatch_count": 0,
+        "score_band_mismatch_count": 0,
+        "credit_score_mismatch_count": 0,
+        "annual_income_mismatch_count": 0,
+        "requested_amount_mismatch_count": 0,
+        "requested_payment_mismatch_count": 0,
+        "requested_pti_mismatch_count": 0,
+        "amount_to_income_mismatch_count": 0,
+        "estimated_pd_mismatch_count": 0,
+        "estimated_lgd_mismatch_count": 0,
+        "requested_expected_loss_mismatch_count": 0,
+        "module1_lineage_mismatch_count": 0,
+        "source_field_mismatch_count": 0
+      },
+      "decision_changed": 5728,
+      "gained": 524,
+      "lost": 4548,
+      "offer_changed": 5072,
+      "net": -4024,
+      "baseline_offers": 28993,
+      "challenger_offers": 24969,
+      "baseline_amount": "3574943393.66",
+      "challenger_amount": "3468271500.04",
+      "delta_amount": "-106671893.62",
+      "baseline_expected_loss": "65950260.67",
+      "challenger_expected_loss": "61452194.78",
+      "delta_expected_loss": "-4498065.89"
+    },
+    {
+      "id": "CG18",
+      "name": "Baseline vs Aggressive Counteroffer Expansion",
+      "baseline_run": "M2-01",
+      "challenger_run": "M2-37",
+      "baseline_strategy": "BASELINE_STRATEGY",
+      "challenger_strategy": "AGGRESSIVE_COUNTEROFFER_EXPANSION_STRATEGY",
+      "source_run": "M1-01",
+      "scenario_set": "MODULE1_V2_BASELINE_SET",
+      "scenario": "BASELINE_V2",
+      "population_id": "BASE_POPULATION_V1",
+      "showcase": "Baseline Strategy Frontier",
+      "focus": "counteroffer expansion",
+      "matched": 50000,
+      "any_output_changed": 19819,
+      "field_counts": {
+        "decision_outcome": 2790,
+        "approved_amount": 18508,
+        "approved_expected_loss_amount": 18508,
+        "approved_monthly_payment_proxy": 18508,
+        "approved_payment_to_income_ratio": 18508,
+        "primary_reason_code": 5140,
+        "secondary_reason_code": 9492,
+        "tertiary_reason_code": 8441,
+        "decision_path": 2790,
+        "decision_resolution_source": 2790
+      },
+      "transitions": {
+        "APPROVE": {
+          "APPROVE": 9374,
+          "COUNTEROFFER": 705,
+          "MANUAL_REVIEW": 616,
+          "DECLINE": 0
+        },
+        "COUNTEROFFER": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 18935,
+          "MANUAL_REVIEW": 132,
+          "DECLINE": 0
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 1337,
+          "MANUAL_REVIEW": 6198,
+          "DECLINE": 0
+        },
+        "DECLINE": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 0,
+          "MANUAL_REVIEW": 0,
+          "DECLINE": 12703
+        }
+      },
+      "examples": {
+        "APPROVE": {
+          "APPROVE": "APP-00000004",
+          "COUNTEROFFER": "APP-00000014",
+          "MANUAL_REVIEW": "APP-00000047",
+          "DECLINE": null
+        },
+        "COUNTEROFFER": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000001",
+          "MANUAL_REVIEW": "APP-00000678",
+          "DECLINE": null
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000029",
+          "MANUAL_REVIEW": "APP-00000016",
+          "DECLINE": null
+        },
+        "DECLINE": {
+          "APPROVE": null,
+          "COUNTEROFFER": null,
+          "MANUAL_REVIEW": null,
+          "DECLINE": "APP-00000002"
+        }
+      },
+      "baseline_only": 0,
+      "challenger_only": 0,
+      "original_source_mismatch_counts": {
+        "product_type_mismatch_count": 0,
+        "score_band_mismatch_count": 0,
+        "credit_score_mismatch_count": 0,
+        "annual_income_mismatch_count": 0,
+        "requested_amount_mismatch_count": 0,
+        "requested_payment_mismatch_count": 0,
+        "requested_pti_mismatch_count": 0,
+        "amount_to_income_mismatch_count": 0,
+        "estimated_pd_mismatch_count": 0,
+        "estimated_lgd_mismatch_count": 0,
+        "requested_expected_loss_mismatch_count": 0,
+        "module1_lineage_mismatch_count": 0,
+        "source_field_mismatch_count": 0
+      },
+      "decision_changed": 2790,
+      "gained": 1337,
+      "lost": 748,
+      "offer_changed": 2085,
+      "net": 589,
+      "baseline_offers": 29762,
+      "challenger_offers": 30351,
+      "baseline_amount": "3827278124.10",
+      "challenger_amount": "3639742514.82",
+      "delta_amount": "-187535609.28",
+      "baseline_expected_loss": "58551692.22",
+      "challenger_expected_loss": "54365057.92",
+      "delta_expected_loss": "-4186634.30"
+    },
+    {
+      "id": "CG19",
+      "name": "Near-Prime Baseline vs Aggressive Counteroffer Expansion",
+      "baseline_run": "M2-16",
+      "challenger_run": "M2-38",
+      "baseline_strategy": "BASELINE_STRATEGY",
+      "challenger_strategy": "AGGRESSIVE_COUNTEROFFER_EXPANSION_STRATEGY",
+      "source_run": "M1-07",
+      "scenario_set": "MODULE1_V2_CREDIT_BOX_SENSITIVITY_SET",
+      "scenario": "NEAR_PRIME_EXPANSION_MIX",
+      "population_id": "BASE_POPULATION_V1",
+      "showcase": "Credit Box Sensitivity",
+      "focus": "counteroffer expansion",
+      "matched": 50000,
+      "any_output_changed": 20075,
+      "field_counts": {
+        "decision_outcome": 2350,
+        "approved_amount": 18546,
+        "approved_expected_loss_amount": 18546,
+        "approved_monthly_payment_proxy": 18546,
+        "approved_payment_to_income_ratio": 18546,
+        "primary_reason_code": 5295,
+        "secondary_reason_code": 9360,
+        "tertiary_reason_code": 8918,
+        "decision_path": 2350,
+        "decision_resolution_source": 2350
+      },
+      "transitions": {
+        "APPROVE": {
+          "APPROVE": 7234,
+          "COUNTEROFFER": 514,
+          "MANUAL_REVIEW": 471,
+          "DECLINE": 0
+        },
+        "COUNTEROFFER": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 20988,
+          "MANUAL_REVIEW": 164,
+          "DECLINE": 0
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 1201,
+          "MANUAL_REVIEW": 6658,
+          "DECLINE": 0
+        },
+        "DECLINE": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 0,
+          "MANUAL_REVIEW": 0,
+          "DECLINE": 12770
+        }
+      },
+      "examples": {
+        "APPROVE": {
+          "APPROVE": "APP-00000004",
+          "COUNTEROFFER": "APP-00000014",
+          "MANUAL_REVIEW": "APP-00000047",
+          "DECLINE": null
+        },
+        "COUNTEROFFER": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000001",
+          "MANUAL_REVIEW": "APP-00000276",
+          "DECLINE": null
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000029",
+          "MANUAL_REVIEW": "APP-00000027",
+          "DECLINE": null
+        },
+        "DECLINE": {
+          "APPROVE": null,
+          "COUNTEROFFER": null,
+          "MANUAL_REVIEW": null,
+          "DECLINE": "APP-00000002"
+        }
+      },
+      "baseline_only": 0,
+      "challenger_only": 0,
+      "original_source_mismatch_counts": {
+        "product_type_mismatch_count": 0,
+        "score_band_mismatch_count": 0,
+        "credit_score_mismatch_count": 0,
+        "annual_income_mismatch_count": 0,
+        "requested_amount_mismatch_count": 0,
+        "requested_payment_mismatch_count": 0,
+        "requested_pti_mismatch_count": 0,
+        "amount_to_income_mismatch_count": 0,
+        "estimated_pd_mismatch_count": 0,
+        "estimated_lgd_mismatch_count": 0,
+        "requested_expected_loss_mismatch_count": 0,
+        "module1_lineage_mismatch_count": 0,
+        "source_field_mismatch_count": 0
+      },
+      "decision_changed": 2350,
+      "gained": 1201,
+      "lost": 635,
+      "offer_changed": 1836,
+      "net": 566,
+      "baseline_offers": 29371,
+      "challenger_offers": 29937,
+      "baseline_amount": "3556448077.24",
+      "challenger_amount": "3336387360.38",
+      "delta_amount": "-220060716.86",
+      "baseline_expected_loss": "69968528.81",
+      "challenger_expected_loss": "64101239.62",
+      "delta_expected_loss": "-5867289.19"
+    },
+    {
+      "id": "CG20",
+      "name": "High-Balance Baseline vs Aggressive Counteroffer Expansion",
+      "baseline_run": "M2-28",
+      "challenger_run": "M2-39",
+      "baseline_strategy": "BASELINE_STRATEGY",
+      "challenger_strategy": "AGGRESSIVE_COUNTEROFFER_EXPANSION_STRATEGY",
+      "source_run": "M1-14",
+      "scenario_set": "MODULE1_V2_EXPOSURE_INTENSITY_SENSITIVITY_SET",
+      "scenario": "HIGH_BALANCE_APPETITE",
+      "population_id": "BASE_POPULATION_V1",
+      "showcase": "Exposure Intensity Sensitivity",
+      "focus": "counteroffer expansion",
+      "matched": 50000,
+      "any_output_changed": 22861,
+      "field_counts": {
+        "decision_outcome": 7573,
+        "approved_amount": 20393,
+        "approved_expected_loss_amount": 20393,
+        "approved_monthly_payment_proxy": 20393,
+        "approved_payment_to_income_ratio": 20393,
+        "primary_reason_code": 10792,
+        "secondary_reason_code": 13251,
+        "tertiary_reason_code": 12510,
+        "decision_path": 8690,
+        "decision_resolution_source": 8690
+      },
+      "transitions": {
+        "APPROVE": {
+          "APPROVE": 7550,
+          "COUNTEROFFER": 530,
+          "MANUAL_REVIEW": 535,
+          "DECLINE": 0
+        },
+        "COUNTEROFFER": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 15377,
+          "MANUAL_REVIEW": 161,
+          "DECLINE": 0
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 6347,
+          "MANUAL_REVIEW": 6506,
+          "DECLINE": 0
+        },
+        "DECLINE": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 0,
+          "MANUAL_REVIEW": 0,
+          "DECLINE": 12994
+        }
+      },
+      "examples": {
+        "APPROVE": {
+          "APPROVE": "APP-00000004",
+          "COUNTEROFFER": "APP-00000032",
+          "MANUAL_REVIEW": "APP-00000051",
+          "DECLINE": null
+        },
+        "COUNTEROFFER": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000003",
+          "MANUAL_REVIEW": "APP-00000483",
+          "DECLINE": null
+        },
+        "MANUAL_REVIEW": {
+          "APPROVE": null,
+          "COUNTEROFFER": "APP-00000001",
+          "MANUAL_REVIEW": "APP-00000010",
+          "DECLINE": null
+        },
+        "DECLINE": {
+          "APPROVE": null,
+          "COUNTEROFFER": null,
+          "MANUAL_REVIEW": null,
+          "DECLINE": "APP-00000002"
+        }
+      },
+      "baseline_only": 0,
+      "challenger_only": 0,
+      "original_source_mismatch_counts": {
+        "product_type_mismatch_count": 0,
+        "score_band_mismatch_count": 0,
+        "credit_score_mismatch_count": 0,
+        "annual_income_mismatch_count": 0,
+        "requested_amount_mismatch_count": 0,
+        "requested_payment_mismatch_count": 0,
+        "requested_pti_mismatch_count": 0,
+        "amount_to_income_mismatch_count": 0,
+        "estimated_pd_mismatch_count": 0,
+        "estimated_lgd_mismatch_count": 0,
+        "requested_expected_loss_mismatch_count": 0,
+        "module1_lineage_mismatch_count": 0,
+        "source_field_mismatch_count": 0
+      },
+      "decision_changed": 7573,
+      "gained": 6347,
+      "lost": 696,
+      "offer_changed": 7043,
+      "net": 5651,
+      "baseline_offers": 24153,
+      "challenger_offers": 29804,
+      "baseline_amount": "3816868655.39",
+      "challenger_amount": "3879095048.26",
+      "delta_amount": "62226392.87",
+      "baseline_expected_loss": "55458245.62",
+      "challenger_expected_loss": "56115736.40",
+      "delta_expected_loss": "657490.78"
+    }
+  ]
+}

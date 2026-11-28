@@ -1,0 +1,74 @@
+"""Verify campaign synthesis, source-linked group findings, the downloaded data and responsive navigation."""
+import argparse
+from collections import Counter
+import csv
+from decimal import Decimal
+from hashlib import sha256
+import json
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+def require(ok, text):
+    if not ok: raise ValueError(text)
+
+def read(p):
+    return json.loads(p.read_text(encoding='utf-8'))
+
+def verify(kit,chrome):
+    proof=read(kit/'reproduction/campaign_insights.json')
+    original={x['id']:x for x in read(kit/'campaign.json')['groups']}
+    patterns=read(kit/'reproduction/all_policy_drivers.json')['groups']
+    case=read(kit/'reproduction/cg20_interaction_case.json')
+    traces={frozenset(x['challenger_families']):x for x in case['substitutions']}
+    eligibility='expanded counteroffer eligibility';cap='product amount limit';size='counteroffer sizing rules'
+    require(case['application']=='APP-00000001' and case['original']['request']==37256.38,'Wrong high-balance case')
+    require(traces[frozenset([eligibility])]['approved_cents']==2000000,'Eligibility-only amount')
+    require(traces[frozenset([eligibility,cap])]['final_path'].endswith('REVIEW'),'Two-way route')
+    require(traces[frozenset([eligibility,cap,size])]['approved_cents']==1750000,'Three-way amount')
+    require(proof['unique_single_family']['product amount limit']==50023 and proof['unique_single_family']['modeled default-risk limits']==22564,'Unexpected campaign-wide unique drivers')
+    same=proof['guardrail_pair_check']
+    require(same['paired_application_ids']==50000 and same['per_id_checks']['different_starting_decisions']==1290
+            and same['effect_vector_sha256']['CG16']==same['effect_vector_sha256']['CG17'],'Wrong two-portfolio effect check')
+    r636=read(kit/'reproduction/residual_policy.json')
+    trace=r636['traces'][dict(r636['groups']['CG02']['records'])[636]]
+    require(trace['sufficient_family_masks']==[1<<r636['policy_family_bits'].index('modeled default-risk limits')],'Unexpected residual explanation')
+    with (kit/'Campaign_Insights.csv').open(encoding='utf-8-sig',newline='') as f:rows=list(csv.DictReader(f))
+    require(len(rows)==len(original)==20,'Missing scorecard rows')
+    for row in rows:
+        gid=row['pair'];g=original[gid]
+        for k in ('gained','lost','matched','net','decision_changed','any_output_changed'):
+            require(int(row[k])==g[k],f'{gid} count {k}')
+        for k in ('baseline_offers','challenger_offers','baseline_amount','challenger_amount','delta_amount','delta_expected_loss'):
+            require(Decimal(row[k])==Decimal(g[k]),f'{gid} value {k}')
+        require(Decimal(row['principal_new'])-Decimal(row['principal_lost'])+Decimal(row['principal_change_retained'])==Decimal(row['delta_amount']),f'{gid} missing principal change')
+        c=Counter()
+        for b,after in patterns[gid]['cells'].items():
+            for a,entry in after.items():
+                if b!=a:c.update({p['label']:p['count'] for p in entry['patterns']})
+        require(max(c.values())==c[row['leading_decision_mechanism']]==int(row['leading_mechanism_count']),f'{gid} narrative doesnt apply to changed decisions')
+    require(proof['mechanism_target']['different_explanations']==16166 and proof['partitions']['same_decision_and_amount_other_fields_changed']==50530,'Unexpected audit coverage')
+    widths=[]
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(executable_path=str(chrome) if chrome else None,args=['--no-sandbox'])
+        for width in (320,390,1440):
+            ctx=browser.new_context(viewport={'width':width,'height':850},accept_downloads=True,offline=True)
+            page=ctx.new_page(); errors=[];page.on('pageerror',lambda e: errors.append(str(e)))
+            page.goto((kit/'campaign-insights.html').resolve().as_uri())
+            require(page.title().startswith('Campaign insights') and page.locator('.family').count()==7,'Campaign site heading or sections')
+            require(page.evaluate('document.documentElement.scrollWidth<=innerWidth'),'Campaign page exceeds viewport')
+            for node in page.locator('.family').all():
+                if not node.evaluate('el=>el.open'):node.locator('summary').click()
+                require(node.locator('table').is_visible(),'Family details did not expand')
+            require(page.locator('.family tbody tr').count()==20,'Missing comparison link')
+            with page.expect_download() as ev:page.locator('a[download]').click()
+            blob=ev.value.path(); require(sha256(blob.read_bytes()).digest()==sha256((kit/'Campaign_Insights.csv').read_bytes()).digest(),'Downloaded comparison file changed')
+            case_link=page.get_by_role('link',name='Follow a high-balance application');case_link.click()
+            require('CG20' in page.url and 'APP-00000001' in page.url,'Wrong linked application')
+            require(not errors,'Browser errors')
+            widths.append(width);ctx.close()
+        browser.close()
+    return {'portfolios':20,'policy_families':7,'exact_portfolio_principal_bridges':20,'reader_widths':widths,'download_hash_at_every_width':'verified','high_balance_setting_combinations':len(traces),'high_balance_path_changes_checked':3,'residual_case':'CG02 / APP-00000636'}
+if __name__=='__main__':
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('kit',type=Path);ap.add_argument('--chromium',type=Path);ap.add_argument('--output',type=Path,required=True);args=ap.parse_args()
+    receipt=verify(args.kit,args.chromium);args.output.write_text(json.dumps(receipt,indent=2)+'\n');print(receipt)

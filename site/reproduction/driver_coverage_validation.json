@@ -1,0 +1,21 @@
+{
+  "reason_changes_with_one_sufficient_family": 48089,
+  "populated_cells": 173,
+  "empty_cells": 147,
+  "pairs": 1000000,
+  "groups": 20,
+  "sampled_apps": 1006,
+  "stable_pairs": 712931,
+  "same_decision_other_change": 182577,
+  "changed_decision": 104492,
+  "rule_patterns": 758,
+  "unchanged_decision_and_amount_other_fields_changed": 50530,
+  "reason_changes_needing_a_joint_set": 2369,
+  "reason_changes_with_alternative_sufficient_sets": 72,
+  "complete_browser_lookup_count": 1000000,
+  "archived_decision_index_cross_checked": true,
+  "exact_pattern_totals_at_both_levels": true,
+  "sampled_application_labels_details_and_scopes_checked_in_browser": true,
+  "online_requests": 0,
+  "page_errors": 0
+}

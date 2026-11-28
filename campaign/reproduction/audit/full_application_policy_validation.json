@@ -1,0 +1,9 @@
+{
+  "node": "v24.22.3",
+  "all_registered_pairs": 20,
+  "application_narratives_exercised": 1000000,
+  "changed_both_tested_attributions": 139118,
+  "unassigned_changed_tested_decisions": 0,
+  "portfolio_decision_cell_pattern_count_disagreements": 0,
+  "tests": "Checked every source hash. Both the browser and Python independently reproduce the conditional rule patterns grouped by portfolio, decision pair and complete set of minimal setting bundles."
+}

@@ -1,0 +1,143 @@
+{
+  "source_revision": "ebd2b8e57f26d5ecc879690c1f513e347ce013dc",
+  "source_rule": "https://github.com/andrew-goad/credit_decisioning_strategy/blob/ebd2b8e57f26d5ecc879690c1f513e347ce013dc/Module_2_Credit_Policy_Strategy_%26_Decision_Outcome_Simulation_Engine/v1.0/src/module2_credit_policy_strategy_decision_outcome_simulation_engine_v1.0.sql#L19835-L19877",
+  "final_outcome_rule": "https://github.com/andrew-goad/credit_decisioning_strategy/blob/ebd2b8e57f26d5ecc879690c1f513e347ce013dc/Module_2_Credit_Policy_Strategy_%26_Decision_Outcome_Simulation_Engine/v1.0/src/module2_credit_policy_strategy_decision_outcome_simulation_engine_v1.0.sql#L23452-L23538",
+  "comparisons": 20,
+  "application_pair_side_occurrences": 2000000,
+  "economic_values_verified": 6000000,
+  "mismatched_values": 0,
+  "negative_controls_rejected": 4,
+  "archived_numeric_tolerance": {
+    "approvedEL": "1E-8",
+    "payment": "1E-8",
+    "pti": "1E-12"
+  },
+  "largest_absolute_difference": {
+    "approvedEL": "0",
+    "payment": "9.04993272886E-13",
+    "pti": "5.50201155572E-17"
+  },
+  "decision_side_occurrences": {
+    "CG02": {
+      "COUNTEROFFER": 36500,
+      "DECLINE": 23675,
+      "APPROVE": 24387,
+      "MANUAL_REVIEW": 15438
+    },
+    "CG10": {
+      "COUNTEROFFER": 41537,
+      "DECLINE": 27948,
+      "APPROVE": 15598,
+      "MANUAL_REVIEW": 14917
+    },
+    "CG11": {
+      "COUNTEROFFER": 40164,
+      "MANUAL_REVIEW": 18843,
+      "DECLINE": 25540,
+      "APPROVE": 15453
+    },
+    "CG12": {
+      "COUNTEROFFER": 28117,
+      "DECLINE": 47119,
+      "APPROVE": 10821,
+      "MANUAL_REVIEW": 13943
+    },
+    "CG13": {
+      "COUNTEROFFER": 33915,
+      "DECLINE": 25318,
+      "APPROVE": 20103,
+      "MANUAL_REVIEW": 20664
+    },
+    "CG14": {
+      "COUNTEROFFER": 34261,
+      "MANUAL_REVIEW": 20875,
+      "DECLINE": 24918,
+      "APPROVE": 19946
+    },
+    "CG01": {
+      "COUNTEROFFER": 37519,
+      "DECLINE": 27585,
+      "APPROVE": 20781,
+      "MANUAL_REVIEW": 14115
+    },
+    "CG03": {
+      "COUNTEROFFER": 38383,
+      "DECLINE": 26112,
+      "APPROVE": 19655,
+      "MANUAL_REVIEW": 15850
+    },
+    "CG15": {
+      "MANUAL_REVIEW": 27130,
+      "DECLINE": 25988,
+      "COUNTEROFFER": 30717,
+      "APPROVE": 16165
+    },
+    "CG16": {
+      "COUNTEROFFER": 34508,
+      "MANUAL_REVIEW": 19502,
+      "DECLINE": 25406,
+      "APPROVE": 20584
+    },
+    "CG17": {
+      "COUNTEROFFER": 33404,
+      "MANUAL_REVIEW": 20632,
+      "DECLINE": 25406,
+      "APPROVE": 20558
+    },
+    "CG18": {
+      "COUNTEROFFER": 40044,
+      "DECLINE": 25406,
+      "APPROVE": 20069,
+      "MANUAL_REVIEW": 14481
+    },
+    "CG19": {
+      "COUNTEROFFER": 43855,
+      "DECLINE": 25540,
+      "APPROVE": 15453,
+      "MANUAL_REVIEW": 15152
+    },
+    "CG20": {
+      "MANUAL_REVIEW": 20055,
+      "COUNTEROFFER": 37792,
+      "DECLINE": 25988,
+      "APPROVE": 16165
+    },
+    "CG04": {
+      "COUNTEROFFER": 35984,
+      "MANUAL_REVIEW": 18541,
+      "DECLINE": 25406,
+      "APPROVE": 20069
+    },
+    "CG05": {
+      "COUNTEROFFER": 34808,
+      "MANUAL_REVIEW": 19202,
+      "DECLINE": 25406,
+      "APPROVE": 20584
+    },
+    "CG06": {
+      "COUNTEROFFER": 38134,
+      "DECLINE": 27625,
+      "APPROVE": 21390,
+      "MANUAL_REVIEW": 12851
+    },
+    "CG07": {
+      "COUNTEROFFER": 39745,
+      "DECLINE": 26178,
+      "APPROVE": 18626,
+      "MANUAL_REVIEW": 15451
+    },
+    "CG08": {
+      "COUNTEROFFER": 40000,
+      "DECLINE": 26205,
+      "APPROVE": 18345,
+      "MANUAL_REVIEW": 15450
+    },
+    "CG09": {
+      "COUNTEROFFER": 34109,
+      "DECLINE": 23604,
+      "APPROVE": 26449,
+      "MANUAL_REVIEW": 15838
+    }
+  },
+  "scope": "Given the archived decision and offered amount. Payment and loss measures are modeled; this check does not determine who should receive an offer. A missing value must match exactly."
+}

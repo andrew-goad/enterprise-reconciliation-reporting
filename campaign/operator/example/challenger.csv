@@ -1,0 +1,7 @@
+application_id,new_decision,amount,reason,run_id
+A-001,Review,,Manual review required,C-06
+A-002,Decline,0,Policy stop,C-06
+A-003,Counteroffer,16000,Product cap,C-06
+A-004,Approve,15000.00,As requested,C-06
+A-005,Review,,More evidence,C-06
+A-007,Approve,8000,As requested,C-06

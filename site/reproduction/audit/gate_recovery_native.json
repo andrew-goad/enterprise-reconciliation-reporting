@@ -1,0 +1,18 @@
+{
+  "pass": true,
+  "postgres": "postgres (PostgreSQL) 16.2",
+  "source_revision": "ebd2b8e57f26d5ecc879690c1f513e347ce013dc",
+  "module1_sql_sha256": "ae9875d8f4a23eef2441bb6948ab5d71270bafebb086322d8db67711347e42f4",
+  "original_shards": 500,
+  "unique_application_band_combinations": 106129,
+  "weighted_original_scenario_inputs": 950000,
+  "gate_fields_per_input": [
+    "utilization_rate",
+    "major_derogatory_flag",
+    "bankruptcy_flag",
+    "delinquency_count_12m"
+  ],
+  "field_values_covered": 3800000,
+  "native_discrepant_scenario_inputs": 0,
+  "method": "Exact original score band per scenario. Pinned SQL seed expressions and Section 6 borrower-profile SQL executed in a temporary isolated PostgreSQL cluster."
+}

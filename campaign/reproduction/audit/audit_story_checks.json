@@ -1,0 +1,129 @@
+{
+  "status": "passed",
+  "application_pairs_checked": 1000000,
+  "comparisons": 20,
+  "recorded_reason_combinations_verified": 313,
+  "per_group": {
+    "CG01": {
+      "distinct_reason_pairs": 14,
+      "decisions_changed": 4510,
+      "same_decision_changed_amount": 0,
+      "principal_change_cents": -14927897534
+    },
+    "CG02": {
+      "distinct_reason_pairs": 27,
+      "decisions_changed": 6884,
+      "same_decision_changed_amount": 8808,
+      "principal_change_cents": 23842013798
+    },
+    "CG03": {
+      "distinct_reason_pairs": 15,
+      "decisions_changed": 3240,
+      "same_decision_changed_amount": 6273,
+      "principal_change_cents": -25784473038
+    },
+    "CG04": {
+      "distinct_reason_pairs": 17,
+      "decisions_changed": 6810,
+      "same_decision_changed_amount": 11678,
+      "principal_change_cents": -36342410928
+    },
+    "CG05": {
+      "distinct_reason_pairs": 13,
+      "decisions_changed": 5862,
+      "same_decision_changed_amount": 2241,
+      "principal_change_cents": -11084589362
+    },
+    "CG06": {
+      "distinct_reason_pairs": 1,
+      "decisions_changed": 2219,
+      "same_decision_changed_amount": 0,
+      "principal_change_cents": 0
+    },
+    "CG07": {
+      "distinct_reason_pairs": 15,
+      "decisions_changed": 2912,
+      "same_decision_changed_amount": 7395,
+      "principal_change_cents": -28263136827
+    },
+    "CG08": {
+      "distinct_reason_pairs": 15,
+      "decisions_changed": 2952,
+      "same_decision_changed_amount": 7654,
+      "principal_change_cents": -28364974502
+    },
+    "CG09": {
+      "distinct_reason_pairs": 27,
+      "decisions_changed": 7229,
+      "same_decision_changed_amount": 9123,
+      "principal_change_cents": 28460706371
+    },
+    "CG10": {
+      "distinct_reason_pairs": 14,
+      "decisions_changed": 5706,
+      "same_decision_changed_amount": 0,
+      "principal_change_cents": -21815498430
+    },
+    "CG11": {
+      "distinct_reason_pairs": 17,
+      "decisions_changed": 6001,
+      "same_decision_changed_amount": 12525,
+      "principal_change_cents": -37758821686
+    },
+    "CG12": {
+      "distinct_reason_pairs": 14,
+      "decisions_changed": 5657,
+      "same_decision_changed_amount": 0,
+      "principal_change_cents": -17968249677
+    },
+    "CG13": {
+      "distinct_reason_pairs": 13,
+      "decisions_changed": 7802,
+      "same_decision_changed_amount": 3116,
+      "principal_change_cents": -16567691546
+    },
+    "CG14": {
+      "distinct_reason_pairs": 13,
+      "decisions_changed": 8221,
+      "same_decision_changed_amount": 3072,
+      "principal_change_cents": -14616030763
+    },
+    "CG15": {
+      "distinct_reason_pairs": 19,
+      "decisions_changed": 4318,
+      "same_decision_changed_amount": 10910,
+      "principal_change_cents": -32339410713
+    },
+    "CG16": {
+      "distinct_reason_pairs": 13,
+      "decisions_changed": 5728,
+      "same_decision_changed_amount": 2259,
+      "principal_change_cents": -10667189362
+    },
+    "CG17": {
+      "distinct_reason_pairs": 13,
+      "decisions_changed": 5728,
+      "same_decision_changed_amount": 2259,
+      "principal_change_cents": -10667189362
+    },
+    "CG18": {
+      "distinct_reason_pairs": 16,
+      "decisions_changed": 2790,
+      "same_decision_changed_amount": 15718,
+      "principal_change_cents": -18753560928
+    },
+    "CG19": {
+      "distinct_reason_pairs": 16,
+      "decisions_changed": 2350,
+      "same_decision_changed_amount": 16196,
+      "principal_change_cents": -22006071686
+    },
+    "CG20": {
+      "distinct_reason_pairs": 21,
+      "decisions_changed": 7573,
+      "same_decision_changed_amount": 12820,
+      "principal_change_cents": 6222639287
+    }
+  },
+  "full_csv_sha256": "21052a6deff0027672cc140a30ceb39fd3b2a22c9ac5ce45b38fca80be477f60"
+}

@@ -1,0 +1,19 @@
+{
+  "browser": "149.0.7827.55",
+  "loading": "Direct file URL, network offline",
+  "groups": 20,
+  "summary_controls_verified": 660,
+  "application_details_reconciled_to_index": 137,
+  "archive_boundary_reads": 120,
+  "invalid_inputs_rejected": 7,
+  "external_requests": 0,
+  "page_errors": 0,
+  "reconstructed_historical_case": {
+    "id": "APP-00037759",
+    "group": "CG02",
+    "sourceRequest": 672639.12,
+    "before": "MANUAL_REVIEW",
+    "after": "COUNTEROFFER",
+    "afterAmount": 370000
+  }
+}

@@ -1,0 +1,29 @@
+# Enterprise Reconciliation Reporting 1.1.0
+
+[Open the reconciliation website](https://andrew-goad.github.io/enterprise-reconciliation-reporting/) · [Run your own reconciliation](https://andrew-goad.github.io/enterprise-reconciliation-reporting/run-your-own.html) · [Read the 20-comparison findings](https://andrew-goad.github.io/enterprise-reconciliation-reporting/campaign-insights.html)
+
+Match two snapshots by a business key and follow a change from the portfolio to the individual record. The original workflow compares named SAS datasets. The portable operator can pair different source formats, including an Excel worksheet with a SQLite table. The campaign exhibit shows what an auditor can learn by testing the policy behind a recorded decision.
+
+## Choose your download
+
+| Asset | What it contains | Start here |
+| --- | --- | --- |
+| `CDS_Campaign_Reconciliation.zip` | Complete offline explorer, portable runner, native SAS review kit, study inputs for the explorer, reproduction scripts, requirements, validation and operator guidance | Extract the entire archive into a fresh directory and open `index.html`. Use `START_HERE.md` for the reproducible study. |
+| `reconciliation-starter.zip` | Portable operator, small sample datasets, example configuration, tests and setup instructions | Extract in a fresh directory. Open `RUN_PROCEDURES.md` or `operator/OPERATOR.md`. The Python runner quick start uses the ordinary sample files in this ZIP. |
+| `native-sas-review.zip` | Source candidate and acceptance materials for the native SAS workflow | Extract into a dedicated directory and follow `START_NATIVE_REVIEW.md`. Native execution requires a licensed SAS session. |
+| `CDS_Campaign_Scorecard.pdf` | Four-page overview of the opening audit case and all 20 strategy comparisons | Open the PDF. Its web links point to the project site. |
+| `Campaign_Insights.csv` | Twenty portfolio rows with amounts gained, lost and resized, the leading tested decision rule and a representative application | Read one row per comparison. Applications recur across scenarios. |
+| `SHA256SUMS.txt` | SHA-256 for each of the five assets above | From the download folder, run `Get-FileHash -Algorithm SHA256 .\CDS_Campaign_Reconciliation.zip` and match its digest to the entry for that name. |
+
+## What changed
+
+- The operator compares keyed CSV, TSV, Excel, SQLite and SAS inputs. An optional reader handles SAS datasets and single-member SAS transport files. The run guide covers installation, input layout, keys, parameters, exclusions and mixed-format examples.
+- CG02 opens the credit strategy showcase. Within its 989 elevated-risk counteroffers that became full approvals, 779 qualified when only the modeled risk ceiling rose from 8% to 10%. The rest needed another change. Each explanation links the original inputs to a tested rule.
+- The campaign explorer and exported explanations cover 20 comparisons of 50,000 matched applications each. The evidence distinguishes a changed decision, a revised offer, and a change in reasons or routing. The change log and validation record identify the underlying tests.
+- The separate native candidate addresses documented historical defects. Its source, edit comments and acceptance checks accompany the release for licensed SAS qualification.
+
+## Validation scope
+
+The campaign uses synthetic applications. Its dollar values represent proposed offers and modeled loss. The evidence covers one million matched application comparisons. Counts across different strategies reuse source portfolios and application IDs. Linux execution evidence for the portable operator and the synthetic PostgreSQL policy replay is included in the kit. The native SAS code has a separate test procedure, and the runner's SAS file-reader checks establish portable input handling. Licensed SAS execution and native Windows execution remain open for this candidate.
+
+**Release preparation.** These notes are staged for owner review. The links identify the intended GitHub Pages destination. The release and tag await the owner's approval.

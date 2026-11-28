@@ -1,0 +1,80 @@
+{
+  "status": "passed",
+  "applications_by_comparison": 1000000,
+  "decisions_per_side": 4,
+  "groups_checked": 20,
+  "matrix_cells_checked": 320,
+  "field_counts_checked": 3200,
+  "populated_cells_and_leading_examples_checked": 173,
+  "populated_same_decision_cells": 80,
+  "empty_cells_checked": 147,
+  "wide_csv_sha256": "21052a6deff0027672cc140a30ceb39fd3b2a22c9ac5ce45b38fca80be477f60",
+  "original_manifest_sha256": "f75d8c848d1a285844d796d293eb7ae3b44bcbd8442d0d3282329332d07dc934",
+  "all_recorded_reason_patterns_and_case_ids_checked": 721,
+  "cg02_examples": {
+    "COUNTEROFFER_to_COUNTEROFFER": {
+      "applications": 16181,
+      "row_denominator": 19067,
+      "portfolio_denominator": 50000,
+      "changed": 9527,
+      "nominal_principal_field_changed": 8808,
+      "offered_principal_increased": 8808,
+      "offered_principal_decreased": 0,
+      "before_principal_cents": 246129550000,
+      "after_principal_cents": 252721200000,
+      "largest_reason": [
+        "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        7243
+      ],
+      "representative_application": [
+        "APP-00000001",
+        "REVOLVING_LINE",
+        "20000.0",
+        "22000.0"
+      ],
+      "largest_product": [
+        "MORTGAGE",
+        5669
+      ],
+      "product_baseline_denominator": 5848
+    },
+    "COUNTEROFFER_to_MANUAL_REVIEW": {
+      "applications": 1476,
+      "row_denominator": 19067,
+      "portfolio_denominator": 50000,
+      "changed": 1476,
+      "nominal_principal_field_changed": 1476,
+      "offered_principal_increased": 0,
+      "offered_principal_decreased": 1476,
+      "before_principal_cents": 8162500000,
+      "after_principal_cents": 0,
+      "largest_reason": [
+        "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        561
+      ],
+      "representative_application": [
+        "APP-00000034",
+        "UNSECURED_PERSONAL_LOAN",
+        "35000.0",
+        ""
+      ],
+      "largest_product": [
+        "REVOLVING_LINE",
+        520
+      ],
+      "product_baseline_denominator": 5231
+    }
+  },
+  "flat_scorecard_rows_checked": 320,
+  "invalid_result_fixtures_rejected": [
+    "wrong baseline denominator",
+    "incorrect lost principal total",
+    "an application outside the recorded leading pair",
+    "missed amount change on a diagonal",
+    "product concentration from another group",
+    "unsupported percentage in the recorded explanation",
+    "fictitious application in a zero cell"
+  ]
+}

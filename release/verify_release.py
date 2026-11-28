@@ -1,0 +1,97 @@
+"""Check all release assets, manifests, included ZIP copies and public link destinations.
+
+python release/verify_release.py ../enterprise-reconciliation-assets --repo . --site site --output ../release-identity.json
+Run on the prepared tracked sources and a newly built Pages folder, or omit both optional comparisons.
+"""
+import argparse
+import hashlib
+import io
+import json
+from pathlib import Path, PurePosixPath
+import re
+import zipfile
+
+NATIVE="native-sas-review.zip"
+STARTER="reconciliation-starter.zip"
+CAMPAIGN="CDS_Campaign_Reconciliation.zip"
+PDF="CDS_Campaign_Scorecard.pdf"
+CSV="Campaign_Insights.csv"
+ARTIFACTS={CAMPAIGN,NATIVE,STARTER,PDF,CSV}
+SHA="SHA256SUMS.txt"
+STARTER_SHA="STARTER_SHA256SUMS.txt"
+
+def require(ok,reason):
+    if not ok:raise ValueError(reason)
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+def parse_digests(raw):
+    result={}
+    for line in raw.decode("utf-8").splitlines():
+        checksum,sep,relative=line.partition("  ")
+        path=PurePosixPath(relative)
+        require(sep and re.fullmatch('[0-9a-f]{64}',checksum) and relative and
+                not path.is_absolute() and '..' not in path.parts and '\\' not in relative and
+                relative not in result,"Invalid or duplicate checksum entry")
+        result[relative]=checksum
+    return result
+
+def verify_zip(raw,manifest):
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        require(z.testzip() is None,"Invalid archive CRC")
+        names=z.namelist()
+        require(len(names)==len(set(n.casefold() for n in names)),"Duplicate or Windows-ambiguous member")
+        checks=parse_digests(z.read(manifest))
+        require(set(checks)|{manifest}==set(names),"Unlisted or missing archive members")
+        for name,expected in checks.items():
+            data=z.read(name)
+            require(digest(data)==expected,f"Hash mismatch in {name}")
+            if name.endswith(('.js','.md','.html','.py','.json','.csv','.cjs','.sas')):
+                require(b'.chatgpt.site' not in data and b'chatgpt.com/library?' not in data,f"Owner-only link in {name}")
+    return checks
+
+def check_release(assets,repo=None,site=None):
+    blob={name:(assets/name).read_bytes() for name in ARTIFACTS}
+    expected=parse_digests((assets/SHA).read_bytes())
+    require(set(expected)==ARTIFACTS and {p.name for p in assets.iterdir()}==ARTIFACTS|{SHA},"Release inventory disagreement")
+    require(expected=={name:digest(data) for name,data in blob.items()},"Top-level release digest mismatch")
+    loose=[(CAMPAIGN,SHA),(STARTER,STARTER_SHA),(NATIVE,SHA)]
+    inventories={name:verify_zip(blob[name],manifest) for name,manifest in loose}
+    with zipfile.ZipFile(io.BytesIO(blob[CAMPAIGN])) as full:
+        for filename in (NATIVE,STARTER,PDF,CSV):
+            require(full.read(filename)==blob[filename],f"Nested release copy differs: {filename}")
+        require(CAMPAIGN not in full.namelist(),"Recursive release archive")
+        if repo:
+            root=repo/'campaign'
+            tracked_names={p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() and
+                           '__pycache__' not in p.relative_to(root).parts and p.suffix not in {'.pyc','.pyo'}}
+            require(tracked_names==set(full.namelist()),'Candidate campaign inventory differs from the sealed archive')
+            for filename in full.namelist():
+                require((root/filename).is_file() and (root/filename).read_bytes()==full.read(filename),f"Candidate repository differs: {filename}")
+    with zipfile.ZipFile(io.BytesIO(blob[STARTER])) as portable:
+        require(portable.read(NATIVE)==blob[NATIVE],"Portable starter native copy mismatch")
+        require({'RUN_PROCEDURES.md','operator/reconcile.py','operator/example/baseline.xlsx','operator/example/challenger.sqlite','RELEASE_SCOPE.md'}<=set(portable.namelist()),"Incomplete portable archive")
+    with zipfile.ZipFile(io.BytesIO(blob[NATIVE])) as sas:
+        require({'src/enterprise_reconciliation_diagnostic.sas','tests/native_candidate_acceptance.sas',
+                 'NATIVE_SAS_CANDIDATE.md','START_NATIVE_REVIEW.md',
+                 'historical/native-v1/enterprise_reconciliation_diagnostic.sas'}<=set(sas.namelist()),"Incomplete native archive")
+        require(sas.read('src/enterprise_reconciliation_diagnostic.sas')!=sas.read('historical/native-v1/enterprise_reconciliation_diagnostic.sas'),"Native candidate matches historical defective source unexpectedly")
+        if repo:
+            for path in inventories[NATIVE]:
+                local=repo/'release/START_NATIVE_REVIEW.md' if path=='START_NATIVE_REVIEW.md' else repo/path
+                require(local.read_bytes()==sas.read(path),f'Native payload disagrees with repository: {path}')
+    if site:
+        for filename,data in (blob|{SHA:(assets/SHA).read_bytes()}).items():
+            require((site/filename).read_bytes()==data,f"Pages asset differs from release: {filename}")
+    return {'proposed_version':'1.1.0','release_assets':expected,'zip_members_excluding_manifests':{name:len(checks) for name,checks in inventories.items()},
+            'repo_copies_checked':repo is not None,'site_copies_checked':site is not None,'nested_assets_checked':5, 'result':'pass'}
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('assets',type=Path);p.add_argument('--repo',type=Path);p.add_argument('--site',type=Path);p.add_argument('--output',type=Path)
+    args=p.parse_args();receipt=check_release(args.assets,args.repo,args.site)
+    data=json.dumps(receipt,indent=2)+'\n'
+    if args.output:
+        require(not args.output.resolve().is_relative_to(args.assets.resolve()),"Write the receipt outside the release assets")
+        args.output.write_text(data,encoding="utf-8")
+    print(data)

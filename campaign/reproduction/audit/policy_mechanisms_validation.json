@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "source_commit": "ebd2b8e57f26d5ecc879690c1f513e347ce013dc",
+ "manifest_sha256": "f75d8c848d1a285844d796d293eb7ae3b44bcbd8442d0d3282329332d07dc934",
+ "parameter_snapshot_sha256": "7805e3388b5618e3e43a7225de3bdd95068574d3cab4499ec0fa16c4f645dafa",
+ "sql_sha256": "5620d2e6b309c06000364b95a8c20cb2b141853b9cfc61faf29c9d741a83cf07",
+ "shards_hash_checked": 500,
+ "registered_pairs": 20,
+ "paired_application_comparisons": 1000000,
+ "decision_cells_reconciled": 320,
+ "populated_cells": 173,
+ "conditional_counteroffer_tests_rebuilt": {
+  "baseline_side_occurrences": 424759,
+  "challenger_side_occurrences": 402280
+ },
+ "both_sides_recorded_size_test": 369445,
+ "size_or_decision_changed_both_tested": 139118,
+ "minimal_bundle_definition": "Hold the applicant and referral fixed. Apply subsets of changed sizing settings to baseline and require the challenger final decision and approved amount. Return all inclusion-minimal sufficient bundles, including alternatives.",
+ "conditional_decision_and_amount_mismatches": 0,
+ "scope": "Threshold counts compare the same observed measurements with each strategy's settings. They may overlap. Offer-size checks independently apply both product rules when a test is recorded. The archive identifies which applications entered that test. Several upstream rules can act on the same request."
+}

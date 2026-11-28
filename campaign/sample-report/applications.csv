@@ -1,0 +1,8 @@
+key.application_id,presence,decision_changed,any_field_changed,changed_fields,baseline.decision,baseline.amount,baseline.reason,challenger.decision,challenger.amount,challenger.reason
+A-001,matched,1,1,"[""decision"",""amount"",""reason""]",Counteroffer,18000,Payment limit,Review,,Manual review required
+A-002,matched,1,1,"[""decision"",""amount"",""reason""]",Review,,No viable offer,Decline,0,Policy stop
+A-003,matched,0,1,"[""amount""]",Counteroffer,20000,Product cap,Counteroffer,16000,Product cap
+A-004,matched,0,0,[],Approve,15000,As requested,Approve,15000,As requested
+A-005,matched,0,0,[],Review,,More evidence,Review,,More evidence
+A-006,baseline_only,,,,Decline,0,Policy stop,,,
+A-007,challenger_only,,,,,,,Approve,8000,As requested

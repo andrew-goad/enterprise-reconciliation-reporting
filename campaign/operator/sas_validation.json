@@ -1,0 +1,53 @@
+{
+  "scope": "Local direct SAS inputs on Linux. The licensed SAS macro runtime was not exercised.",
+  "python": "3.12.14",
+  "pyreadstat": "1.3.2",
+  "test_command": "python test_sas_inputs.py",
+  "fixture_source": "https://github.com/Roche/pyreadstat/tree/v1.3.2/test_data/basic",
+  "fixture_sha256": {
+    "fixtures/sas/sample.sas7bdat": "007425379a0504f5c54a7c0bb8f9776670a2456d3692f37907d38e080ac4b07b",
+    "fixtures/sas/sample.xpt": "2e7791b96e35234d1f7016b4f4b22ddc93b4c27b7cad6ae23cfc8dab692c79ab",
+    "fixtures/sas/reference.csv": "33583f3cf4bbdf5749c170fe7b01c26b45dc68368018376df98c15937dbebf72",
+    "example/baseline.xpt": "899a83cb30d01f903a78c1692765796baca301115582829856938723bdde68a1",
+    "fixtures/sas/padded_key.xpt": "2d01e717879362c0b0ac5d15fea2c9f10295ea11eced20dff543a5e64658af40"
+  },
+  "result": "pass",
+  "tests_run": 8,
+  "test_methods": [
+    "test_binary_identities",
+    "test_full_and_partial_final_chunks",
+    "test_identifier_and_numeric_rendering",
+    "test_native_and_v5_match_external_reference",
+    "test_native_to_v5_reconciliation",
+    "test_rejected_content_and_selector",
+    "test_tagged_missing_collapses_to_null",
+    "test_v8_to_csv_reconciliation"
+  ],
+  "verified": {
+    "native_to_xport5": {
+      "matched": 5,
+      "all_fields_stable": 5
+    },
+    "xport8_to_csv": {
+      "matched": 5,
+      "baseline_only": 1,
+      "challenger_only": 1,
+      "decision_changed": 2,
+      "terms_only": 1,
+      "all_fields_stable": 2
+    },
+    "xport8_observations_checked_at_chunk_boundary": [
+      20000,
+      20001
+    ],
+    "typed_fields": [
+      "character key, including a leading-zero series",
+      "stored numeric codes",
+      "signed decimals",
+      "date",
+      "datetime",
+      "time",
+      "null, including SAS tagged numeric missing"
+    ]
+  }
+}

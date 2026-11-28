@@ -1,0 +1,298 @@
+{
+  "source_revision": "ebd2b8e57f26d5ecc879690c1f513e347ce013dc",
+  "group": "CG20",
+  "application": "APP-00000001",
+  "source": "M1-14",
+  "original": {
+    "product": "REVOLVING_LINE",
+    "band": "PRIME",
+    "score": 702,
+    "income": 143421.83,
+    "dti": 0.1722,
+    "request": 37256.38,
+    "payment": 1080.71,
+    "pti": 0.090422,
+    "pd": 0.028597,
+    "lgd": 0.85,
+    "requestEL": 905.61
+  },
+  "original_gate_inputs": {
+    "utilization_rate": "0.2593",
+    "major_derogatory_flag": false,
+    "bankruptcy_flag": false,
+    "delinquency_count_12m": 0
+  },
+  "substitutions": [
+    {
+      "challenger_families": [],
+      "final_path": "SEVERE_REQUESTED_STRUCTURE_REVIEW",
+      "approved_cents": null
+    },
+    {
+      "challenger_families": [
+        "requested payment limits"
+      ],
+      "final_path": "SEVERE_REQUESTED_STRUCTURE_REVIEW",
+      "approved_cents": null
+    },
+    {
+      "challenger_families": [
+        "product amount limit"
+      ],
+      "final_path": "SEVERE_REQUESTED_STRUCTURE_REVIEW",
+      "approved_cents": null
+    },
+    {
+      "challenger_families": [
+        "requested-loss limits"
+      ],
+      "final_path": "SEVERE_REQUESTED_STRUCTURE_REVIEW",
+      "approved_cents": null
+    },
+    {
+      "challenger_families": [
+        "counteroffer sizing rules"
+      ],
+      "final_path": "SEVERE_REQUESTED_STRUCTURE_REVIEW",
+      "approved_cents": null
+    },
+    {
+      "challenger_families": [
+        "expanded counteroffer eligibility"
+      ],
+      "final_path": "COUNTEROFFER_FEASIBLE",
+      "approved_cents": 2000000
+    },
+    {
+      "challenger_families": [
+        "requested payment limits",
+        "product amount limit"
+      ],
+      "final_path": "SEVERE_REQUESTED_STRUCTURE_REVIEW",
+      "approved_cents": null
+    },
+    {
+      "challenger_families": [
+        "requested payment limits",
+        "requested-loss limits"
+      ],
+      "final_path": "SEVERE_REQUESTED_STRUCTURE_REVIEW",
+      "approved_cents": null
+    },
+    {
+      "challenger_families": [
+        "requested payment limits",
+        "counteroffer sizing rules"
+      ],
+      "final_path": "SEVERE_REQUESTED_STRUCTURE_REVIEW",
+      "approved_cents": null
+    },
+    {
+      "challenger_families": [
+        "requested payment limits",
+        "expanded counteroffer eligibility"
+      ],
+      "final_path": "COUNTEROFFER_FEASIBLE",
+      "approved_cents": 2000000
+    },
+    {
+      "challenger_families": [
+        "product amount limit",
+        "requested-loss limits"
+      ],
+      "final_path": "SEVERE_REQUESTED_STRUCTURE_REVIEW",
+      "approved_cents": null
+    },
+    {
+      "challenger_families": [
+        "product amount limit",
+        "counteroffer sizing rules"
+      ],
+      "final_path": "SEVERE_REQUESTED_STRUCTURE_REVIEW",
+      "approved_cents": null
+    },
+    {
+      "challenger_families": [
+        "product amount limit",
+        "expanded counteroffer eligibility"
+      ],
+      "final_path": "COUNTEROFFER_NOT_FEASIBLE_REVIEW",
+      "approved_cents": null
+    },
+    {
+      "challenger_families": [
+        "requested-loss limits",
+        "counteroffer sizing rules"
+      ],
+      "final_path": "SEVERE_REQUESTED_STRUCTURE_REVIEW",
+      "approved_cents": null
+    },
+    {
+      "challenger_families": [
+        "requested-loss limits",
+        "expanded counteroffer eligibility"
+      ],
+      "final_path": "COUNTEROFFER_FEASIBLE",
+      "approved_cents": 2000000
+    },
+    {
+      "challenger_families": [
+        "counteroffer sizing rules",
+        "expanded counteroffer eligibility"
+      ],
+      "final_path": "COUNTEROFFER_FEASIBLE",
+      "approved_cents": 2000000
+    },
+    {
+      "challenger_families": [
+        "requested payment limits",
+        "product amount limit",
+        "requested-loss limits"
+      ],
+      "final_path": "SEVERE_REQUESTED_STRUCTURE_REVIEW",
+      "approved_cents": null
+    },
+    {
+      "challenger_families": [
+        "requested payment limits",
+        "product amount limit",
+        "counteroffer sizing rules"
+      ],
+      "final_path": "SEVERE_REQUESTED_STRUCTURE_REVIEW",
+      "approved_cents": null
+    },
+    {
+      "challenger_families": [
+        "requested payment limits",
+        "product amount limit",
+        "expanded counteroffer eligibility"
+      ],
+      "final_path": "COUNTEROFFER_NOT_FEASIBLE_REVIEW",
+      "approved_cents": null
+    },
+    {
+      "challenger_families": [
+        "requested payment limits",
+        "requested-loss limits",
+        "counteroffer sizing rules"
+      ],
+      "final_path": "SEVERE_REQUESTED_STRUCTURE_REVIEW",
+      "approved_cents": null
+    },
+    {
+      "challenger_families": [
+        "requested payment limits",
+        "requested-loss limits",
+        "expanded counteroffer eligibility"
+      ],
+      "final_path": "COUNTEROFFER_FEASIBLE",
+      "approved_cents": 2000000
+    },
+    {
+      "challenger_families": [
+        "requested payment limits",
+        "counteroffer sizing rules",
+        "expanded counteroffer eligibility"
+      ],
+      "final_path": "COUNTEROFFER_FEASIBLE",
+      "approved_cents": 2000000
+    },
+    {
+      "challenger_families": [
+        "product amount limit",
+        "requested-loss limits",
+        "counteroffer sizing rules"
+      ],
+      "final_path": "SEVERE_REQUESTED_STRUCTURE_REVIEW",
+      "approved_cents": null
+    },
+    {
+      "challenger_families": [
+        "product amount limit",
+        "requested-loss limits",
+        "expanded counteroffer eligibility"
+      ],
+      "final_path": "COUNTEROFFER_NOT_FEASIBLE_REVIEW",
+      "approved_cents": null
+    },
+    {
+      "challenger_families": [
+        "product amount limit",
+        "counteroffer sizing rules",
+        "expanded counteroffer eligibility"
+      ],
+      "final_path": "COUNTEROFFER_FEASIBLE",
+      "approved_cents": 1750000
+    },
+    {
+      "challenger_families": [
+        "requested-loss limits",
+        "counteroffer sizing rules",
+        "expanded counteroffer eligibility"
+      ],
+      "final_path": "COUNTEROFFER_FEASIBLE",
+      "approved_cents": 2000000
+    },
+    {
+      "challenger_families": [
+        "requested payment limits",
+        "product amount limit",
+        "requested-loss limits",
+        "counteroffer sizing rules"
+      ],
+      "final_path": "SEVERE_REQUESTED_STRUCTURE_REVIEW",
+      "approved_cents": null
+    },
+    {
+      "challenger_families": [
+        "requested payment limits",
+        "product amount limit",
+        "requested-loss limits",
+        "expanded counteroffer eligibility"
+      ],
+      "final_path": "COUNTEROFFER_NOT_FEASIBLE_REVIEW",
+      "approved_cents": null
+    },
+    {
+      "challenger_families": [
+        "requested payment limits",
+        "product amount limit",
+        "counteroffer sizing rules",
+        "expanded counteroffer eligibility"
+      ],
+      "final_path": "COUNTEROFFER_FEASIBLE",
+      "approved_cents": 1750000
+    },
+    {
+      "challenger_families": [
+        "requested payment limits",
+        "requested-loss limits",
+        "counteroffer sizing rules",
+        "expanded counteroffer eligibility"
+      ],
+      "final_path": "COUNTEROFFER_FEASIBLE",
+      "approved_cents": 2000000
+    },
+    {
+      "challenger_families": [
+        "product amount limit",
+        "requested-loss limits",
+        "counteroffer sizing rules",
+        "expanded counteroffer eligibility"
+      ],
+      "final_path": "COUNTEROFFER_FEASIBLE",
+      "approved_cents": 1750000
+    },
+    {
+      "challenger_families": [
+        "requested payment limits",
+        "product amount limit",
+        "requested-loss limits",
+        "counteroffer sizing rules",
+        "expanded counteroffer eligibility"
+      ],
+      "final_path": "COUNTEROFFER_FEASIBLE",
+      "approved_cents": 1750000
+    }
+  ]
+}

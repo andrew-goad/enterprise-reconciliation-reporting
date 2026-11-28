@@ -1,0 +1,11 @@
+{
+  "keys": ["application_id"],
+  "decision": {"name": "decision", "baseline": "decision", "challenger": "new_decision"},
+  "fields": [
+    {"name": "amount", "type": "decimal"},
+    "reason"
+  ],
+  "amount_field": "amount",
+  "reason_field": "reason",
+  "exclude": ["run_id"]
+}

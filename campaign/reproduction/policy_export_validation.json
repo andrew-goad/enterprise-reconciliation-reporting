@@ -1,0 +1,35 @@
+{
+  "compared_application_pairs": 1000000,
+  "reason_or_route_only_traces": 50530,
+  "unchanged_original_export_columns": 40,
+  "shared_source_measurements_per_row": 11,
+  "policy_fields_per_row": [
+    "policy_rule",
+    "policy_explanation",
+    "policy_replay_scope"
+  ],
+  "groups": {
+    "CG01": 50000,
+    "CG02": 50000,
+    "CG03": 50000,
+    "CG04": 50000,
+    "CG05": 50000,
+    "CG06": 50000,
+    "CG07": 50000,
+    "CG08": 50000,
+    "CG09": 50000,
+    "CG10": 50000,
+    "CG11": 50000,
+    "CG12": 50000,
+    "CG13": 50000,
+    "CG14": 50000,
+    "CG15": 50000,
+    "CG16": 50000,
+    "CG17": 50000,
+    "CG18": 50000,
+    "CG19": 50000,
+    "CG20": 50000
+  },
+  "cg02_case_checked": "APP-00000011",
+  "annotated_export_sha256": "abce8ee586a905e538b715b703f31d10da292f23d6c11725bd57d5794b4306f7"
+}

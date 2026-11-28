@@ -1,0 +1,15 @@
+{
+  "scope": "Full wide CSV generated, read and compared with the 20 group summaries. CSV intentionally omitted from kit.",
+  "actual_rows": 1000000,
+  "groups": 20,
+  "columns": 40,
+  "bytes": 624794681,
+  "sha256": "21052a6deff0027672cc140a30ceb39fd3b2a22c9ac5ce45b38fca80be477f60",
+  "checks_per_group": [
+    "matched",
+    "decision_changed",
+    "any_output_changed",
+    "gained",
+    "lost"
+  ]
+}

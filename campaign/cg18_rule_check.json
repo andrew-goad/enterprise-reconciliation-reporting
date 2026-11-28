@@ -1,0 +1,300 @@
+{
+  "manifest_sha256": "f75d8c848d1a285844d796d293eb7ae3b44bcbd8442d0d3282329332d07dc934",
+  "parameter_snapshot_sha256": "7805e3388b5618e3e43a7225de3bdd95068574d3cab4499ec0fa16c4f645dafa",
+  "scope": "BR-05 sizing on independently calculated source inputs and product settings. Recorded referral supplies cohort membership. No claim about upstream eligibility.",
+  "parameter_provenance": "Historical registered snapshots for all runs. CG18's M2-01 outcome slice is the May 28 refresh checked against original settings.",
+  "CG14": {
+    "source": "M1-12",
+    "pair": [
+      "M2-25",
+      "M2-26"
+    ],
+    "risk_sets": {
+      "baseline": {
+        "all_applications": 50000,
+        "recorded_as_tested": 21806,
+        "expected_pass": 19444,
+        "expected_fail": 2362,
+        "decision_disagrees": 0,
+        "amount_disagrees": 0
+      },
+      "challenger": {
+        "all_applications": 50000,
+        "recorded_as_tested": 16874,
+        "expected_pass": 14817,
+        "expected_fail": 2057,
+        "decision_disagrees": 0,
+        "amount_disagrees": 0
+      }
+    },
+    "totals": {
+      "all_applications": 50000,
+      "gained_offer": 773,
+      "both_recorded_as_tested": 15189,
+      "both_fields_and_routes_unchanged": 36204,
+      "changed_disposition": 8221
+    },
+    "featured": {
+      "application": "APP-00000001",
+      "requested": "29862.39",
+      "product": "REVOLVING_LINE",
+      "baseline": {
+        "floor": "14931.20",
+        "rounded": "20000.00",
+        "margin": "5068.81",
+        "floor_pct": "50.00",
+        "product_cap_amount": "20000.00",
+        "payment_cap_amount": "41202.57",
+        "loss_cap_amount": "74051.37",
+        "binding": [
+          "product or request"
+        ],
+        "feasible": true,
+        "rounding_increment": "500.00",
+        "observed_decision": "COUNTEROFFER",
+        "observed_amount": "20000.0",
+        "primary": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "recorded_resolution": "COUNTEROFFER_FEASIBILITY_PASSED"
+      },
+      "challenger": {
+        "floor": "14931.20",
+        "rounded": "16000.00",
+        "margin": "1068.81",
+        "floor_pct": "50.00",
+        "product_cap_amount": "16000.00",
+        "payment_cap_amount": "32962.06",
+        "loss_cap_amount": "57595.51",
+        "binding": [
+          "product or request"
+        ],
+        "feasible": true,
+        "rounding_increment": "500.00",
+        "observed_decision": "MANUAL_REVIEW",
+        "observed_amount": null,
+        "primary": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+        "recorded_resolution": "PRELIMINARY_MANUAL_REVIEW_ROUTE"
+      }
+    },
+    "unchanged_tested_example": {
+      "application": "APP-00000005",
+      "requested": "866835.52",
+      "product": "MORTGAGE",
+      "baseline": {
+        "floor": "433417.76",
+        "rounded": "725000.00",
+        "margin": "291582.24",
+        "floor_pct": "50.00",
+        "product_cap_amount": "800000.00",
+        "payment_cap_amount": "726479.65",
+        "loss_cap_amount": "2254283.14",
+        "binding": [
+          "payment burden"
+        ],
+        "feasible": true,
+        "rounding_increment": "5000.00",
+        "observed_decision": "COUNTEROFFER",
+        "observed_amount": "725000.0",
+        "primary": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "recorded_resolution": "COUNTEROFFER_FEASIBILITY_PASSED"
+      },
+      "challenger": {
+        "floor": "433417.76",
+        "rounded": "725000.00",
+        "margin": "291582.24",
+        "floor_pct": "50.00",
+        "product_cap_amount": "800000.00",
+        "payment_cap_amount": "726479.65",
+        "loss_cap_amount": "2254283.14",
+        "binding": [
+          "payment burden"
+        ],
+        "feasible": true,
+        "rounding_increment": "5000.00",
+        "observed_decision": "COUNTEROFFER",
+        "observed_amount": "725000.0",
+        "primary": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "recorded_resolution": "COUNTEROFFER_FEASIBILITY_PASSED"
+      }
+    },
+    "common_reason_changes": [
+      {
+        "baseline_primary": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "challenger_primary": "MANUAL_REVIEW_SEVERE_REQUESTED_STRUCTURE",
+        "applications": 5854
+      },
+      {
+        "baseline_primary": "APPROVED_AS_REQUESTED",
+        "challenger_primary": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "applications": 899
+      },
+      {
+        "baseline_primary": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_primary": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "applications": 388
+      },
+      {
+        "baseline_primary": "COUNTEROFFER_EXPECTED_LOSS_LIMIT",
+        "challenger_primary": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "applications": 276
+      }
+    ]
+  },
+  "CG18": {
+    "source": "M1-01",
+    "pair": [
+      "M2-01",
+      "M2-37"
+    ],
+    "risk_sets": {
+      "baseline": {
+        "all_applications": 50000,
+        "recorded_as_tested": 21286,
+        "expected_pass": 19067,
+        "expected_fail": 2219,
+        "decision_disagrees": 0,
+        "amount_disagrees": 0
+      },
+      "challenger": {
+        "all_applications": 50000,
+        "recorded_as_tested": 23243,
+        "expected_pass": 20977,
+        "expected_fail": 2266,
+        "decision_disagrees": 0,
+        "amount_disagrees": 0
+      }
+    },
+    "totals": {
+      "all_applications": 50000,
+      "gained_offer": 1337,
+      "both_recorded_as_tested": 21286,
+      "both_fields_and_routes_unchanged": 30181,
+      "changed_disposition": 2790,
+      "gained_offer_both_tested": 85,
+      "gain_new_offer_below_former_floor": 85,
+      "gain_new_offer_below_former_floor_loss_binding_both": 12
+    },
+    "unchanged_tested_example": {
+      "application": "APP-00000011",
+      "requested": "40245.87",
+      "product": "AUTO_LOAN",
+      "baseline": {
+        "floor": "20122.94",
+        "rounded": "40000.00",
+        "margin": "19877.07",
+        "floor_pct": "50.00",
+        "product_cap_amount": "40245.87",
+        "payment_cap_amount": "111631.29",
+        "loss_cap_amount": "72159.44",
+        "binding": [
+          "product or request"
+        ],
+        "feasible": true,
+        "rounding_increment": "500.00",
+        "observed_decision": "COUNTEROFFER",
+        "observed_amount": "40000.0",
+        "primary": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "recorded_resolution": "COUNTEROFFER_FEASIBILITY_PASSED"
+      },
+      "challenger": {
+        "floor": "18110.64",
+        "rounded": "40000.00",
+        "margin": "21889.36",
+        "floor_pct": "45.00",
+        "product_cap_amount": "40245.87",
+        "payment_cap_amount": "101165.85",
+        "loss_cap_amount": "57727.55",
+        "binding": [
+          "product or request"
+        ],
+        "feasible": true,
+        "rounding_increment": "500.00",
+        "observed_decision": "COUNTEROFFER",
+        "observed_amount": "40000.0",
+        "primary": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+        "recorded_resolution": "COUNTEROFFER_FEASIBILITY_PASSED"
+      }
+    },
+    "featured": {
+      "application": "APP-00040465",
+      "requested": "47475.39",
+      "product": "UNSECURED_PERSONAL_LOAN",
+      "baseline": {
+        "floor": "23737.70",
+        "rounded": "23500.00",
+        "margin": "-237.70",
+        "floor_pct": "50.00",
+        "product_cap_amount": "35000.00",
+        "payment_cap_amount": "33582.37",
+        "loss_cap_amount": "23854.37",
+        "binding": [
+          "modeled expected loss"
+        ],
+        "feasible": false,
+        "rounding_increment": "500.00",
+        "observed_decision": "MANUAL_REVIEW",
+        "observed_amount": null,
+        "primary": "MANUAL_REVIEW_FAILED_COUNTEROFFER",
+        "recorded_resolution": "COUNTEROFFER_FEASIBILITY_FAILED_TO_REVIEW"
+      },
+      "challenger": {
+        "floor": "18990.16",
+        "rounded": "19000.00",
+        "margin": "9.84",
+        "floor_pct": "40.00",
+        "product_cap_amount": "30000.00",
+        "payment_cap_amount": "29707.48",
+        "loss_cap_amount": "19083.50",
+        "binding": [
+          "modeled expected loss"
+        ],
+        "feasible": true,
+        "rounding_increment": "500.00",
+        "observed_decision": "COUNTEROFFER",
+        "observed_amount": "19000.0",
+        "primary": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "recorded_resolution": "COUNTEROFFER_FEASIBILITY_PASSED"
+      }
+    },
+    "negative_controls": {
+      "artificial_floor_edges": [
+        {
+          "request": "47500.00",
+          "floor_unrounded": "19000.00000000",
+          "rounded_candidate": "19000.00",
+          "feasible": true
+        },
+        {
+          "request": "47500.01",
+          "floor_unrounded": "19000.00400000",
+          "rounded_candidate": "19000.00",
+          "feasible": false
+        }
+      ],
+      "wrong_offer_amount_detected": true,
+      "missing_offer_on_a_tested_case_detected": true,
+      "scope": "Synthetic fixtures for an application already routed to testing."
+    },
+    "common_reason_changes": [
+      {
+        "baseline_primary": "APPROVED_AS_REQUESTED",
+        "challenger_primary": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "applications": 663
+      },
+      {
+        "baseline_primary": "APPROVED_AS_REQUESTED",
+        "challenger_primary": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "applications": 616
+      },
+      {
+        "baseline_primary": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_primary": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+        "applications": 481
+      },
+      {
+        "baseline_primary": "MANUAL_REVIEW_BORDERLINE_PROFILE",
+        "challenger_primary": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+        "applications": 279
+      }
+    ]
+  }
+}

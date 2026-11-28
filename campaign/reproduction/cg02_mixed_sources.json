@@ -1,0 +1,20 @@
+{
+  "id": "CG02",
+  "baseline_rows": 50000,
+  "challenger_rows": 50000,
+  "matched": 50000,
+  "baseline_only": 0,
+  "challenger_only": 0,
+  "decision_changed": 6884,
+  "any_field_changed": 19098,
+  "terms_only": 12214,
+  "all_fields_stable": 30902,
+  "matrix_cells_checked": 16,
+  "field_counts_checked": 160,
+  "nonempty_cells_checked": 10,
+  "report_generated": true,
+  "baseline": "XLSX worksheet Decisions",
+  "challenger": "SQLite table decisions",
+  "amount_totals": "Matched independently archived totals in every nonempty cell.",
+  "scope": "Staged synthetic CDS data. Identifiers and high-precision attributes retained as text; proposed principal stored as numeric."
+}

@@ -1,0 +1,80 @@
+{
+  "pass": true,
+  "source_revision": "ebd2b8e57f26d5ecc879690c1f513e347ce013dc",
+  "model_sha256": "ae9875d8f4a23eef2441bb6948ab5d71270bafebb086322d8db67711347e42f4",
+  "registry_sha256": "50da5c6c50764f0e18c5524e04d718cb511d57c2da303b0b57cb438f013bfb04",
+  "manifest_sha256": "f75d8c848d1a285844d796d293eb7ae3b44bcbd8442d0d3282329332d07dc934",
+  "original_csv_controls": {
+    "50k_reference": {
+      "rows": 50000,
+      "per_source": {
+        "M1-01": 50000
+      },
+      "sha256": "acb9ff4dc23d5d9b034c419b6545a517dc7879051eb64e5321518f4918d486ce"
+    },
+    "19_archived_samples": {
+      "rows": 9500,
+      "per_source": {
+        "M1-01": 500,
+        "M1-02": 500,
+        "M1-03": 500,
+        "M1-04": 500,
+        "M1-05": 500,
+        "M1-06": 500,
+        "M1-07": 500,
+        "M1-08": 500,
+        "M1-09": 500,
+        "M1-10": 500,
+        "M1-11": 500,
+        "M1-12": 500,
+        "M1-13": 500,
+        "M1-14": 500,
+        "M1-15": 500,
+        "M1-16": 500,
+        "M1-17": 500,
+        "M1-18": 500,
+        "M1-19": 500
+      },
+      "sha256": "8b2b6a17f4652bfcb064c3d18a43144f59941ef71f09abda6cc931529048b642"
+    },
+    "original_2026_05_07": {
+      "rows": 100000,
+      "per_source": {
+        "M1-01": 50000,
+        "M1-02": 50000
+      },
+      "sha256": "6b4710d82d70ccdb1934de431d3cc1b015bb5e705736ab6638359abf03826592"
+    }
+  },
+  "original_unique_source_keys_reconciled_to_shards": 108500,
+  "archived_scenarios": 19,
+  "archived_shards": 500,
+  "source_observations": 950000,
+  "applications_by_number_of_distinct_source_bands": {
+    "1": 6880,
+    "2": 30111,
+    "3": 13009
+  },
+  "native_regeneration_verified": false,
+  "original_source_projection_fields": [
+    "product_type",
+    "score_band",
+    "credit_score",
+    "annual_income",
+    "debt_to_income_ratio",
+    "requested_amount",
+    "monthly_payment_proxy",
+    "payment_to_income_ratio",
+    "estimated_pd",
+    "estimated_lgd",
+    "expected_loss_amount"
+  ],
+  "recovered_fields": [
+    "utilization_rate",
+    "major_derogatory_flag",
+    "bankruptcy_flag",
+    "delinquency_count_12m"
+  ],
+  "native_rows_reconciled_per_source": {},
+  "native_projection_and_gate_cells_compared": 0
+}

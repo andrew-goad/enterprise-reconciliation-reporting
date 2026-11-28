@@ -1,0 +1,18 @@
+# The release manifests hash the exact bytes in these directories. Some supplied
+# files use CRLF while other files use LF. Keep each file's original newlines.
+campaign/** -text
+site/** -text
+src/** -text
+tests/** -text
+docs/** -text
+historical/** -text
+release/** -text
+validation/** -text
+NATIVE_SAS_CANDIDATE.md -text
+
+# Keep the repository entry points consistent on every checkout.
+.gitattributes text eol=lf
+.github/workflows/*.yml text eol=lf
+README.md text eol=lf
+RELEASE_NOTES.md text eol=lf
+SAS_README_ARCHIVE.md text eol=lf

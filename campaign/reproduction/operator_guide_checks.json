@@ -1,0 +1,14 @@
+{
+  "local_links_resolve": 26,
+  "visible_download_and_offline_report_widths": [
+    320,
+    390,
+    1440
+  ],
+  "operating_system": "linux",
+  "powershell_sample_exit_code": 0,
+  "powershell_windows_launcher_used": false,
+  "custom_composite_key_run_matches_expected": true,
+  "published_sample_matches_extracted_config": true,
+  "unchanged_decision_amount_20000_to_16000_verified": true
+}

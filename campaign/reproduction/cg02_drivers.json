@@ -1,0 +1,248 @@
+{
+  "applications": 50000,
+  "baseline_dollars": "65288500.0",
+  "baseline_reason_counts": {
+    "affordability": 23,
+    "exposure": 398,
+    "risk": 989
+  },
+  "comparison": "CG02: M2-01 / M2-03",
+  "counteroffer_to_approve": 1410,
+  "direct_baseline_blocks_by_reason": {
+    "affordability": {
+      "default_risk_ceiling": 22,
+      "default_risk_ceiling + debt_to_income_ceiling": 1
+    },
+    "exposure": {
+      "debt_to_income_ceiling + product_amount_ceiling": 3,
+      "default_risk_ceiling + debt_to_income_ceiling + product_amount_ceiling": 2,
+      "default_risk_ceiling + product_amount_ceiling": 26,
+      "product_amount_ceiling": 367
+    },
+    "risk": {
+      "default_risk_ceiling": 943,
+      "default_risk_ceiling + debt_to_income_ceiling": 46
+    }
+  },
+  "dollar_increase": "1179568.69",
+  "examples": {
+    "APP-00000011": {
+      "baseline_counteroffer": {
+        "binding_limit": [
+          "request or product cap"
+        ],
+        "failed_tests": [],
+        "increment": "500.00",
+        "minimum_viable": "20122.93500000",
+        "request": "40245.87",
+        "rounded_ceiling": "40000.00",
+        "route": "feasible_counteroffer",
+        "target": false,
+        "triggers": [
+          "risk band"
+        ],
+        "unrounded_ceiling": "40245.87"
+      },
+      "baseline_direct_gates_exceeded": [
+        "default_risk_ceiling"
+      ],
+      "baseline_offer": "40000.0",
+      "baseline_primary": "COUNTEROFFER_ELEVATED_SYNTHETIC_RISK",
+      "debt_to_income": "0.3446",
+      "estimated_default_probability": "0.092388",
+      "growth_offer": "40245.87",
+      "minimal_policy_changes_sufficient_for_full_approval": [
+        "default_risk_ceiling"
+      ],
+      "payment_to_income": "0.057684",
+      "product": "AUTO_LOAN",
+      "requested_amount": "40245.87",
+      "requested_expected_loss": "1673.21"
+    },
+    "APP-00000153": {
+      "baseline_counteroffer": {
+        "binding_limit": [
+          "request or product cap"
+        ],
+        "failed_tests": [],
+        "increment": "500.00",
+        "minimum_viable": "33591.56000000",
+        "request": "67183.12",
+        "rounded_ceiling": "65000.00",
+        "route": "feasible_counteroffer",
+        "target": false,
+        "triggers": [
+          "product cap"
+        ],
+        "unrounded_ceiling": "65000.00"
+      },
+      "baseline_direct_gates_exceeded": [
+        "product_amount_ceiling"
+      ],
+      "baseline_offer": "65000.0",
+      "baseline_primary": "COUNTEROFFER_PRODUCT_EXPOSURE_LIMIT",
+      "debt_to_income": "0.2514",
+      "estimated_default_probability": "0.011315",
+      "growth_offer": "67183.12",
+      "minimal_policy_changes_sufficient_for_full_approval": [
+        "product_amount_ceiling"
+      ],
+      "payment_to_income": "0.064017",
+      "product": "AUTO_LOAN",
+      "requested_amount": "67183.12",
+      "requested_expected_loss": "342.08"
+    },
+    "APP-00003204": {
+      "baseline_counteroffer": {
+        "binding_limit": [
+          "payment target"
+        ],
+        "failed_tests": [],
+        "increment": "500.00",
+        "minimum_viable": "16528.90000000",
+        "request": "33057.80",
+        "rounded_ceiling": "31500.00",
+        "route": "feasible_counteroffer",
+        "target": false,
+        "triggers": [
+          "risk band"
+        ],
+        "unrounded_ceiling": "31582.41532118789179337561456"
+      },
+      "baseline_direct_gates_exceeded": [
+        "default_risk_ceiling"
+      ],
+      "baseline_offer": "31500.0",
+      "baseline_primary": "COUNTEROFFER_AFFORDABILITY_ADJUSTMENT",
+      "debt_to_income": "0.3722",
+      "estimated_default_probability": "0.090810",
+      "growth_offer": "33057.8",
+      "minimal_policy_changes_sufficient_for_full_approval": [
+        "default_risk_ceiling"
+      ],
+      "payment_to_income": "0.136073",
+      "product": "UNSECURED_PERSONAL_LOAN",
+      "requested_amount": "33057.80",
+      "requested_expected_loss": "2101.39"
+    }
+  },
+  "first_example_for_each_minimal_change_set_by_reason": {
+    "affordability": {
+      "default_risk_ceiling": "APP-00003204",
+      "default_risk_ceiling + debt_to_income_ceiling": "APP-00041358",
+      "default_risk_ceiling + product_amount_ceiling": "APP-00012858"
+    },
+    "exposure": {
+      "debt_to_income_ceiling + product_amount_ceiling": "APP-00000317",
+      "default_risk_ceiling + debt_to_income_ceiling + product_amount_ceiling": "APP-00002126",
+      "default_risk_ceiling + product_amount_ceiling": "APP-00000341",
+      "product_amount_ceiling": "APP-00000153"
+    },
+    "risk": {
+      "default_risk_ceiling": "APP-00000011",
+      "default_risk_ceiling + debt_to_income_ceiling": "APP-00000138",
+      "default_risk_ceiling + debt_to_income_ceiling + product_amount_ceiling": "APP-00017656",
+      "default_risk_ceiling + product_amount_ceiling": "APP-00001647"
+    }
+  },
+  "full_approval_discrepancies": 0,
+  "full_approvals_reconstructed": {
+    "baseline": 10695,
+    "growth": 13692
+  },
+  "growth_dollars": "66468068.69",
+  "input_sha256": {
+    "Module_1_Synthetic_Application_&_Risk_Modeling_Engine/v2.0/outputs/module1_synthetic_application_risk_engine_v2.0_OUTPUT_synthetic_applications.csv": "acb9ff4dc23d5d9b034c419b6545a517dc7879051eb64e5321518f4918d486ce",
+    "Module_2_Credit_Policy_Strategy_&_Decision_Outcome_Simulation_Engine/v1.0/outputs/module2_credit_policy_strategy_decision_outcome_simulation_engine_v1.0_OUTPUT_strategy_run_parameter_snapshot.csv": "7805e3388b5618e3e43a7225de3bdd95068574d3cab4499ec0fa16c4f645dafa",
+    "Module_2_Credit_Policy_Strategy_&_Decision_Outcome_Simulation_Engine/v1.0/src/module2_credit_policy_strategy_decision_outcome_simulation_engine_v1.0.sql": "5620d2e6b309c06000364b95a8c20cb2b141853b9cfc61faf29c9d741a83cf07",
+    "site/data/full/manifest.json": "f75d8c848d1a285844d796d293eb7ae3b44bcbd8442d0d3282329332d07dc934"
+  },
+  "interpretation": "Single-parameter substitutions use the baseline policy, updating its threshold and the related review band together. Minimal sufficient sets answer a modeled what-if conditional on all other baseline settings. Primary reasons are ranked and can reflect counteroffer sizing.",
+  "minimal_changes_for_approval_all_1410": {
+    "debt_to_income_ceiling + product_amount_ceiling": 24,
+    "default_risk_ceiling": 797,
+    "default_risk_ceiling + debt_to_income_ceiling": 181,
+    "default_risk_ceiling + debt_to_income_ceiling + product_amount_ceiling": 9,
+    "default_risk_ceiling + product_amount_ceiling": 57,
+    "product_amount_ceiling": 342
+  },
+  "minimal_changes_for_approval_by_reason": {
+    "affordability": {
+      "default_risk_ceiling": 18,
+      "default_risk_ceiling + debt_to_income_ceiling": 1,
+      "default_risk_ceiling + product_amount_ceiling": 4
+    },
+    "exposure": {
+      "debt_to_income_ceiling + product_amount_ceiling": 24,
+      "default_risk_ceiling + debt_to_income_ceiling + product_amount_ceiling": 7,
+      "default_risk_ceiling + product_amount_ceiling": 25,
+      "product_amount_ceiling": 342
+    },
+    "risk": {
+      "default_risk_ceiling": 779,
+      "default_risk_ceiling + debt_to_income_ceiling": 180,
+      "default_risk_ceiling + debt_to_income_ceiling + product_amount_ceiling": 2,
+      "default_risk_ceiling + product_amount_ceiling": 28
+    }
+  },
+  "original_counteroffer_sizing_limit_by_reason": {
+    "affordability": {
+      "payment target": 23
+    },
+    "exposure": {
+      "payment target": 14,
+      "request or product cap": 384
+    },
+    "risk": {
+      "request or product cap": 989
+    }
+  },
+  "policy": {
+    "debt_to_income_ceilings": [
+      "0.430000",
+      "0.460000"
+    ],
+    "default_risk_ceilings": [
+      "0.080000",
+      "0.100000"
+    ],
+    "near_threshold_buffer_fraction": "0.050000",
+    "product_amount_ceilings": {
+      "AUTO_LOAN": [
+        "65000.00",
+        "71500.00"
+      ],
+      "HELOC": [
+        "175000.00",
+        "192500.00"
+      ],
+      "MORTGAGE": [
+        "800000.00",
+        "880000.00"
+      ],
+      "REVOLVING_LINE": [
+        "20000.00",
+        "22000.00"
+      ],
+      "UNSECURED_PERSONAL_LOAN": [
+        "35000.00",
+        "38500.00"
+      ]
+    }
+  },
+  "scope": "Full-request approval eligibility was computed with the fixed original application values under both strategies. Baseline counteroffer feasibility and amounts were separately checked for this selected transition.",
+  "shared_input": "M1-01",
+  "source_note": "The public lookup uses the refreshed May 28 baseline with the May 20 challenger. The retained parameter snapshot documents the registered policy settings.",
+  "source_revision": "ebd2b8e57f26d5ecc879690c1f513e347ce013dc",
+  "sources": {
+    "applications": "https://github.com/andrew-goad/credit_decisioning_strategy/blob/ebd2b8e57f26d5ecc879690c1f513e347ce013dc/Module_1_Synthetic_Application_%26_Risk_Modeling_Engine/v2.0/outputs/module1_synthetic_application_risk_engine_v2.0_OUTPUT_synthetic_applications.csv",
+    "candidate_and_review_routing": "https://github.com/andrew-goad/credit_decisioning_strategy/blob/ebd2b8e57f26d5ecc879690c1f513e347ce013dc/Module_2_Credit_Policy_Strategy_%26_Decision_Outcome_Simulation_Engine/v1.0/src/module2_credit_policy_strategy_decision_outcome_simulation_engine_v1.0.sql#L17080-L17105",
+    "clean_approval": "https://github.com/andrew-goad/credit_decisioning_strategy/blob/ebd2b8e57f26d5ecc879690c1f513e347ce013dc/Module_2_Credit_Policy_Strategy_%26_Decision_Outcome_Simulation_Engine/v1.0/src/module2_credit_policy_strategy_decision_outcome_simulation_engine_v1.0.sql#L14354-L14399",
+    "counteroffer_feasibility": "https://github.com/andrew-goad/credit_decisioning_strategy/blob/ebd2b8e57f26d5ecc879690c1f513e347ce013dc/Module_2_Credit_Policy_Strategy_%26_Decision_Outcome_Simulation_Engine/v1.0/src/module2_credit_policy_strategy_decision_outcome_simulation_engine_v1.0.sql#L19897-L19919",
+    "final_approval": "https://github.com/andrew-goad/credit_decisioning_strategy/blob/ebd2b8e57f26d5ecc879690c1f513e347ce013dc/Module_2_Credit_Policy_Strategy_%26_Decision_Outcome_Simulation_Engine/v1.0/src/module2_credit_policy_strategy_decision_outcome_simulation_engine_v1.0.sql#L23127-L23154",
+    "lookup_manifest": "https://github.com/andrew-goad/credit_decisioning_strategy/blob/ebd2b8e57f26d5ecc879690c1f513e347ce013dc/site/data/full/manifest.json",
+    "policy_cards": "https://github.com/andrew-goad/credit_decisioning_strategy/blob/ebd2b8e57f26d5ecc879690c1f513e347ce013dc/Module_2_Credit_Policy_Strategy_%26_Decision_Outcome_Simulation_Engine/v1.0/outputs/module2_credit_policy_strategy_decision_outcome_simulation_engine_v1.0_OUTPUT_strategy_run_parameter_snapshot.csv",
+    "primary_reason_priority": "https://github.com/andrew-goad/credit_decisioning_strategy/blob/ebd2b8e57f26d5ecc879690c1f513e347ce013dc/Module_2_Credit_Policy_Strategy_%26_Decision_Outcome_Simulation_Engine/v1.0/src/module2_credit_policy_strategy_decision_outcome_simulation_engine_v1.0.sql#L26792-L26869",
+    "review_buffers": "https://github.com/andrew-goad/credit_decisioning_strategy/blob/ebd2b8e57f26d5ecc879690c1f513e347ce013dc/Module_2_Credit_Policy_Strategy_%26_Decision_Outcome_Simulation_Engine/v1.0/src/module2_credit_policy_strategy_decision_outcome_simulation_engine_v1.0.sql#L11345-L11406"
+  }
+}

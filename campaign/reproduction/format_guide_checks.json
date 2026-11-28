@@ -1,0 +1,53 @@
+{
+  "examples": [
+    {
+      "guide_example": "cmd-4",
+      "baseline": {
+        "format": "csv"
+      },
+      "challenger": {
+        "format": "csv"
+      },
+      "matched": 5,
+      "changed_cells": 7
+    },
+    {
+      "guide_example": "cmd-xlsx-sqlite",
+      "baseline": {
+        "format": "xlsx",
+        "sheet": "Applications"
+      },
+      "challenger": {
+        "format": "sqlite",
+        "table": "decisions"
+      },
+      "matched": 5,
+      "changed_cells": 7
+    },
+    {
+      "guide_example": "cmd-xpt-csv",
+      "baseline": {
+        "format": "xpt",
+        "member": "DECISIONS"
+      },
+      "challenger": {
+        "format": "csv"
+      },
+      "matched": 5,
+      "changed_cells": 7
+    }
+  ],
+  "same_counts_and_field_changes": true,
+  "powershell_host": "linux",
+  "offline_navigation_and_copy_widths": [
+    320,
+    390,
+    1440
+  ],
+  "native_sas_example": {
+    "first_worked_route": "two SAS library members",
+    "source_signature_and_uat_checked": true,
+    "shared_call_across_three_guides": true,
+    "native_macro_executed": false
+  }
+}

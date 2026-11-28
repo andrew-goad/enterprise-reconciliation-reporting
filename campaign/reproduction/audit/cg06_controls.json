@@ -1,0 +1,30 @@
+{
+  "scope": "Constructed in-memory test fixtures. The actual archived CG06 decisions are unchanged.",
+  "untouched_archive": "pass",
+  "swap": {
+    "passed": true,
+    "ids": [
+      "APP-00000016",
+      "APP-00000039"
+    ],
+    "portfolio_matrix_preserved": true,
+    "portfolio_offer_movement_unchanged": true,
+    "counts": {
+      "expected_and_observed": 2218,
+      "wrong_transition": 0,
+      "unexpected_change": 1,
+      "expected_but_missing": 1,
+      "unchanged_as_expected": 47780
+    },
+    "detected": {
+      "APP-00000016": "unexpected_change",
+      "APP-00000039": "expected_but_missing"
+    }
+  },
+  "wrong_destination": {
+    "passed": true,
+    "detected": {
+      "APP-00000039": "wrong_transition"
+    }
+  }
+}

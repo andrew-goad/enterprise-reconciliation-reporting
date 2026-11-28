@@ -1,0 +1,8 @@
+{
+  "result": "pass",
+  "shards_byte_identical_to_original": 500,
+  "groups_checked": 20,
+  "application_pair_transition_codes_checked": 1000000,
+  "application_pair_field_indicators_checked": 10000000,
+  "source_manifest_sha256": "f75d8c848d1a285844d796d293eb7ae3b44bcbd8442d0d3282329332d07dc934"
+}

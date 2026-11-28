@@ -1,0 +1,7 @@
+application_id	decision	amount	reason	run_id
+A-001	Counteroffer	18000	Payment limit	B-03
+A-002	Review		No viable offer	B-03
+A-003	Counteroffer	20000	Product cap	B-03
+A-004	Approve	15000.0	As requested	B-03
+A-005	Review		More evidence	B-03
+A-006	Decline	0	Policy stop	B-03
