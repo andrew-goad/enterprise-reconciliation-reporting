@@ -28,6 +28,8 @@ Match two snapshots by a business key and follow a change from the portfolio to 
 - The portable reader now protects timestamp identity when matching records or comparing tracked values. The operator guide explains how to supply a precise time when a source representation cannot be compared exactly.
 - The scorecard validation checks all 3,751 published numeric values against an independent application-level reconstruction. The six release downloads include the corrected tool, evidence and reading paths.
 
+The release verifier opens the complete campaign ZIP and checks each worked decision against the archived evidence in both reading formats. This includes whether CG06 declined APP-00001308 and whether the $20,000 and $17,500 CG20 offers are assigned to the policies that produced them. The [validation record](campaign/VALIDATION.md) includes the commands for checking the download.
+
 ## Included in this release
 
 - Select **Borderline decisions** in the application explorer to find records near an approval or decline rule. See how close the original input came to that policy’s limit and follow the controlled examples to see when changing a threshold moves a decision. In CG02, 3,589 of the 15,341 qualifying applications received different final decisions. The full offline kit includes the cases, a separate view of approvals that just cleared a review band, the campaign scorecard and the source controls.

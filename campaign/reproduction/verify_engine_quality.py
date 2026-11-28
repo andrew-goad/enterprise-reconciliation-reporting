@@ -10,7 +10,6 @@ import csv
 import gzip
 import hashlib
 from decimal import Decimal, ROUND_FLOOR
-from html import unescape
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -19,7 +18,6 @@ import struct
 from urllib.parse import parse_qs, urlsplit
 
 HEADING = "How well did the CDS decision engine work?"
-CASE_LINKS = {("CG06", "APP-00001308"), ("CG20", "APP-00000001"), ("CG04", "APP-00000677")}
 
 
 def require(condition, detail):
@@ -53,6 +51,8 @@ def verify_rounding(kit):
     traces = read(kit / "cg06_application_traces.json")
     original_policy = read(kit / "cg06_rule_check.json")
     crossed_floor = []
+    failed_before_rounding = 0
+    at_product_minimum = 0
     recovered = {}
     binding = Counter()
     example = {}
@@ -68,14 +68,20 @@ def verify_rounding(kit):
                 f"Original failed-structure cohort contains a feasible amount at {app}")
         # The saved ceiling is the minimum of the requested amount/product cap,
         # payment limit and expected-loss limit. Preserve it for the alternative.
-        if original < minimum <= ceiling:
+        if ceiling < minimum:
+            failed_before_rounding += 1
+        elif original < minimum:
             crossed_floor.append(app)
+        else:
+            require(original == ceiling == request == minimum, f"Unclassified failed structure at {app}")
+            at_product_minimum += 1
         if 0 < alternative < request and minimum <= alternative <= ceiling:
             recovered[app] = alternative
             binding.update(row["binding_limit"])
         if app == "APP-00001308":
             example = dict(request=str(request), minimum=f"{minimum:.2f}", original=f"{original:.2f}",
-                           alternative=f"{alternative:.2f}", unrounded_ceiling=str(ceiling))
+                           alternative=f"{alternative:.2f}", unrounded_ceiling=str(ceiling),
+                           archived_challenger=row["expected_challenger"], increment=str(increment))
     meta = read_lookup(kit, "meta")
     packed = lookup_index(kit, meta, "CG06")
     review_to_decline = meta["categories"].index("MANUAL_REVIEW") * 4 + meta["categories"].index("DECLINE")
@@ -106,7 +112,8 @@ def verify_rounding(kit):
     require(example["request"] == "17067.92" and example["minimum"] == "8533.96" and
             example["original"] == "8500.00" and example["alternative"] == "8700.00" and
             "APP-00001308" in recovered, "CG06 featured application does not support the described test")
-    return {"affected": len(traces), "lost_to_original_rounding": len(crossed_floor),
+    return {"affected": len(traces), "below_minimum_before_rounding": failed_before_rounding,
+            "request_at_product_minimum": at_product_minimum, "lost_to_original_rounding": len(crossed_floor),
             "meet_amount_conditions_at_100": len(recovered), "recovered_binding_limits": dict(binding),
             "aggregate_feasible_amount":f"{principal:.2f}","modeled_loss_sum_then_round":f"{loss:.2f}",
             "example": example}
@@ -153,9 +160,20 @@ def verify_policy_evidence(kit):
     require(cg20_pattern_n == 2667, "CG20 exact pattern membership differs")
     example = read(kit / "reproduction/cg20_interaction_case.json")
     options = {frozenset(s["challenger_families"]): s for s in example["substitutions"]}
-    require(options[frozenset(["expanded counteroffer eligibility"])]["approved_cents"] == 2000000
-            and max(example["substitutions"],key=lambda s:len(s["challenger_families"]))["approved_cents"] == 1750000,
+    all_families = frozenset().union(*options)
+    eligibility = options[frozenset(["expanded counteroffer eligibility"])]
+    full = options[all_families]
+    require(example["group"] == "CG20" and example["application"] == "APP-00000001"
+            and len(options) == len(example["substitutions"])
+            and eligibility["final_path"] == full["final_path"] == "COUNTEROFFER_FEASIBLE"
+            and eligibility["approved_cents"] == 2000000 and full["approved_cents"] == 1750000,
             "CG20 archived offer amounts differ")
+    portfolio_deltas = {}
+    for group in ("CG18", "CG19", "CG20"):
+        comparison = comparisons[group]
+        delta = Decimal(comparison["challenger_amount"]) - Decimal(comparison["baseline_amount"])
+        require(delta == Decimal(comparison["delta_amount"]), f"{group} principal endpoints disagree with delta")
+        portfolio_deltas[group] = str(delta)
     source = reason["source_checks"]
     require(len(comparisons) == 20 and replay["paired_side_checks"] == 2*sum(g["matched"] for g in comparisons.values())
             == 2000000 and replay["endpoint_disagreements"] == 0,
@@ -180,7 +198,10 @@ def verify_policy_evidence(kit):
                     (app,position)==("APP-00010877","above") else "DECLINE"), f"CG02 cutoff changed for {app} {position}")
             if (app,position)==("APP-00007635","above"):
                 require(path == "HARD_POLICY_STOP", "Independent hard stop missing")
-    return {**dict(sums),"cg20_exact_pattern":cg20_pattern_n,"cg20_example_dollars":[20000,17500],
+    return {**dict(sums),"cg20_exact_pattern":cg20_pattern_n,
+            "cg20_example_dollars":[eligibility["approved_cents"] // 100, full["approved_cents"] // 100],
+            "cg20_eligibility_cents": eligibility["approved_cents"], "cg20_complete_cents": full["approved_cents"],
+            "portfolio_principal_deltas": portfolio_deltas,
             "matched_comparisons":sum(g["matched"] for g in comparisons.values()),
             "verified_endpoint_sides":replay["paired_side_checks"],"stratified_native_cases":native["stratified_applications"],
             "verified_reason_slots":source["paired_endpoint_slots_compared"],"cg02_reason_ranks":reason_ranks,
@@ -195,7 +216,8 @@ class QualitySection(HTMLParser):
         self.depth = 0
         self.words = []
         self.links = []
-        self.anchors = []
+        self.link_target = None
+        self.link_words = []
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
@@ -206,32 +228,41 @@ class QualitySection(HTMLParser):
                 self.depth = 1
                 self.sections += 1
         if self.depth and tag == "a":
-            self.links.append(attributes.get("href", ""))
-        if self.depth and attributes.get("id"):
-            self.anchors.append(attributes["id"])
+            require(self.link_target is None, "Nested link in decision-quality exhibit")
+            require(sum(key == "href" for key, _ in attrs) == 1, "Expected one destination per decision-quality link")
+            self.link_target = attributes.get("href") or ""
+            self.link_words = []
 
     def handle_endtag(self, tag):
+        if self.depth and tag == "a" and self.link_target is not None:
+            label = " ".join("".join(self.link_words).split())
+            self.links.append((label, self.link_target))
+            self.link_target = None
         if tag == "section" and self.depth:
             self.depth -= 1
 
     def handle_data(self, data):
         if self.depth:
             self.words.append(data)
+            if self.link_target is not None:
+                self.link_words.append(data)
 
 
 def section_html(document):
     parsed = QualitySection()
     parsed.feed(document)
-    require(parsed.sections == 1 and parsed.depth == 0, "Expected one complete section with id=engine-quality")
+    require(parsed.sections == 1 and parsed.depth == 0 and parsed.link_target is None,
+            "Expected one complete section with id=engine-quality")
     return " ".join(" ".join(parsed.words).split()), parsed.links
 
 
 def section_markdown(document):
-    match = re.search(rf"^## {re.escape(HEADING)}\s*$", document, re.M)
-    require(match, "Missing audit heading in Markdown")
-    section = re.split(r"^## ", document[match.end():], maxsplit=1, flags=re.M)[0]
-    links = re.findall(r"\[[^\]]+\]\(([^\s)]+)\)", section)
-    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", section).replace("**", "").replace("`", "")
+    headings = list(re.finditer(rf"^## {re.escape(HEADING)}[ \t]*$", document, re.M))
+    require(len(headings) == 1, "Expected one audit heading in Markdown")
+    section = re.split(r"^## ", document[headings[0].end():], maxsplit=1, flags=re.M)[0]
+    link_pattern = r"\[([^\]]+)\]\(([^\s)]+)\)"
+    links = re.findall(link_pattern, section)
+    text = re.sub(link_pattern, r"\1", section).replace("**", "").replace("`", "")
     return " ".join((HEADING + " " + text).split()), links
 
 
@@ -241,8 +272,91 @@ def require_number(text, value):
             f"Missing verified value in the decision-engine section: {value}")
 
 
+def dollars(value):
+    amount = Decimal(value)
+    return f"${amount:,.0f}" if amount == amount.to_integral() else f"${amount:,.2f}"
+
+
+def check_claim_roles(text, rounding, policy):
+    # A number elsewhere in the exhibit can be correct even when the reader is
+    # told the opposite. Give each observed result and each replay its own role.
+    app = rounding["example"]
+    disposition = {"APPROVE": "approved", "DECLINE": "declined"}[app["archived_challenger"]]
+    eligible_amount = dollars(Decimal(policy["cg20_eligibility_cents"]) / 100)
+    full_amount = dollars(Decimal(policy["cg20_complete_cents"]) / 100)
+    deltas = [Decimal(policy["portfolio_principal_deltas"][cg]) for cg in ("CG18", "CG19", "CG20")]
+    movements = ["fell" if d < 0 else "rose" for d in deltas]
+    require(all(d != 0 for d in deltas), "Direction of flat portfolio requires a separate label")
+    amounts = [f"${abs(d) / 1000000:,.2f} million" for d in deltas]
+    second = "" if movements[0] == movements[1] else movements[1] + " "
+    claims = {
+        "One applicant requested": f"{dollars(app['request'])} on a revolving line.",
+        "The modeled loss limit allowed about": f"{dollars(app['unrounded_ceiling'])}.",
+        "The product rounded down in": f"{dollars(app['increment'])} steps.",
+        "The archived challenger": f"{disposition} this application.",
+        dollars(app['alternative']) + " clears the minimum": "and stays below the ceiling.",
+        "Of the": (f"{rounding['affected']:,} failed cases, {rounding['below_minimum_before_rounding']:,} "
+                   "already fell below the minimum before rounding."),
+        "Another": f"{rounding['request_at_product_minimum']:,} requested exactly the product minimum,",
+        "That leaves": f"{rounding['lost_to_original_rounding']:,} cases where rounding erased a viable amount.",
+        "A second try at $100 increments": ("produced an amount inside all existing limits for "
+                                            f"{rounding['meet_amount_conditions_at_100']:,} of them."),
+        "Those": (f"{rounding['meet_amount_conditions_at_100']:,} simulated amounts total "
+                  f"{dollars(rounding['aggregate_feasible_amount'])}, with about "
+                  f"${Decimal(rounding['modeled_loss_sum_then_round']):,.0f} in modeled expected loss."),
+        "expanding eligibility alone gave one application": f"a {eligible_amount} counteroffer.",
+        "The complete challenger offered": f"{full_amount}.",
+        f"For {policy['cg20_exact_pattern']:,} CG20 applications,": "eligibility explained the move from review to counteroffer.",
+        "Total proposed lending": (f"{movements[0]} by {amounts[0]} in the reference portfolio and "
+                                  f"{second}by {amounts[1]} in the near-prime portfolio, and "
+                                  f"{movements[2]} by {amounts[2]} in the high-balance portfolio."),
+        "The remaining": f"{policy['cap_with_alternative']:,} had an alternative.",
+    }
+    for role, expected in claims.items():
+        require(text.count(role + " ") == 1 and role + " " + expected in text,
+                f"Decision-quality claim differs from its source or is repeated: {role}")
+    for label, key in (("After standard rounding", "original"), ("Minimum viable offer", "minimum"),
+                       ("With a $100 step", "alternative")):
+        value = re.escape(dollars(app[key]))
+        pattern = re.escape(label) + r"\s*\|?\s*" + value + r"(?=\s|\||$)"
+        require(text.count(label) == 1 and re.search(pattern, text),
+                f"Amount attached to the wrong role: {label}")
+
+
+def check_case_links(links, full_amount, text):
+    labels = {
+        "See the recorded decision for APP-00001308": ("CG06", "APP-00001308"),
+        f"Trace the {full_amount} counteroffer": ("CG20", "APP-00000001"),
+        "Inspect the two routes to review": ("CG04", "APP-00000677"),
+    }
+    matched_labels = Counter()
+    witnessed = set()
+    for label, target in links:
+        address = urlsplit(target)
+        if label not in labels and address.path != "campaign.html":
+            continue
+        require(not address.scheme and not address.netloc and address.path == "campaign.html" and not address.query,
+                f"Wrong local application route for {label}: {target}")
+        params = parse_qs(address.fragment, strict_parsing=True, keep_blank_values=True)
+        require(set(params) == {"group", "app"} and len(params["group"]) == len(params["app"]) == 1,
+                f"Ambiguous application route for {label}: {target}")
+        pair = params["group"][0], params["app"][0]
+        if label in labels:
+            require(pair == labels[label], f"Application link opens the wrong case for {label}: {target}")
+            matched_labels[label] += 1
+        else:
+            require(pair == ("CG02", "APP-00000636") and "APP-00000636" in text,
+                    f"Unexpected application link: {label}")
+        witnessed.add(pair)
+    require(matched_labels == Counter(labels.keys()), "Expected one labeled link for each worked application")
+    if "APP-00000636" in text:
+        require(("CG02", "APP-00000636") in witnessed, "Missing ranked-reason trace")
+    return witnessed
+
+
 def check_section(text, links, rounding, policy):
     require(HEADING in text, "Wrong audit title")
+    check_claim_roles(text, rounding, policy)
     for n in (rounding["affected"], rounding["lost_to_original_rounding"], rounding["meet_amount_conditions_at_100"],
               policy["cg20_exact_pattern"], policy["cap_sufficient"], policy["cap_exclusive"], policy["cap_with_alternative"]):
         require_number(text, f"{n:,}")
@@ -250,12 +364,6 @@ def check_section(text, links, rounding, policy):
     for key in ("request", "minimum", "original", "alternative"):
         n = Decimal(app[key])
         require_number(text, f"${n:,.2f}" if n % 1 else f"${n:,.0f}")
-    for label, key in (("After standard rounding","original"), ("Minimum viable offer","minimum"),
-                       ("With a $100 step","alternative")):
-        value = Decimal(app[key])
-        amount = f"${value:,.2f}" if value % 1 else f"${value:,.0f}"
-        require(re.search(re.escape(label) + r"\s*\|?\s*" + re.escape(amount), text),
-                f"Amount attached to the wrong role: {label}")
     require_number(text, f"${Decimal(rounding['aggregate_feasible_amount']):,.0f}")
     require_number(text, f"${Decimal(rounding['modeled_loss_sum_then_round']):,.0f}")
     require(re.search(r"cap reproduced " + f"{policy['cap_sufficient']:,} of the campaign.s {policy['changed']:,}",
@@ -266,21 +374,10 @@ def check_section(text, links, rounding, policy):
             "Scope of the offline test or unobserved customer outcomes is missing")
     for d in policy["cg20_example_dollars"]:
         require_number(text, f"${d:,.0f}")
-    witnessed = set()
-    for link in links:
-        u = urlsplit(unescape(link))
-        q = parse_qs(u.fragment)
-        if "app" in q:
-            require(u.path == "campaign.html" and not u.netloc and "group" in q and
-                    len(q["group"]) == len(q["app"]) == 1, f"Wrong application route: {link}")
-            group, application = q["group"][0], q["app"][0]
-            witnessed.add((group, application))
-    require(CASE_LINKS <= witnessed, f"Missing source application link(s): {sorted(CASE_LINKS - witnessed)}")
-    if "APP-00000636" in text:
-        require(("CG02","APP-00000636") in witnessed, "Missing ranked-reason trace")
+    witnessed = check_case_links(links, dollars(Decimal(policy["cg20_complete_cents"]) / 100), text)
     evidence_targets = {"reproduction/audit/cds_rounding_quality.json", "reproduction/audit/audit_cds_rounding.py",
                         "run-your-own.html#engine-audit-replay", "VALIDATION.md"}
-    require(evidence_targets <= set(links), "Missing engine quality reproduction or evidence link")
+    require(evidence_targets <= {target for _, target in links}, "Missing engine quality reproduction or evidence link")
     return witnessed
 
 
@@ -293,14 +390,33 @@ def verify(kit):
     mutations = []
     for form, (text, links) in formats.items():
         links_by_format[form] = sorted("/".join(pair) for pair in check_section(text, links, rounding, policy))
-        wrong_case = [link.replace("APP-00001308", "APP-00000039") for link in links]
+        recorded_label = "See the recorded decision for APP-00001308"
+        wrong_case = [(label, "campaign.html#group=CG06&app=APP-00000039" if label == recorded_label else target)
+                      for label, target in links]
+        wrong_group = [(label, "campaign.html#group=CG05&app=APP-00001308" if label == recorded_label else target)
+                       for label, target in links]
+        targets_by_label = dict(links)
+        offer_label, review_label = "Trace the $17,500 counteroffer", "Inspect the two routes to review"
+        exchanged = {offer_label: targets_by_label[review_label], review_label: targets_by_label[offer_label]}
+        swapped_links = [(label, exchanged.get(label, target)) for label, target in links]
         for name, corrupted, targets in (
             ("recovered count changed", re.sub(r"(?<![\d,.])65(?!\d|[,.]\d)", "64", text), links),
             ("counterfactual amount changed", text.replace("$8,700", "$8,800"), links),
             ("standard and alternative amounts reversed", text.replace("$8,500","@standard@").replace("$8,700","$8,500").replace("@standard@","$8,700"), links),
             ("exclusive and sufficient counts swapped", text.replace("50,150","@sufficient@").replace("50,023","50,150").replace("@sufficient@","50,023"), links),
             ("observed repayment claim substituted", text.replace("no observed acceptance","observed acceptance"), links),
-            ("different borrower in same portfolio", text, wrong_case)):
+            ("different borrower in same portfolio", text, wrong_case),
+            ("ordinary_amount_wrong", text.replace("$8,500", "$8,400", 1), links),
+            ("single_wrong_policy_link", text, wrong_group),
+            ("partition_labels_swapped", text.replace("2,055 already fell below", "89 already fell below")
+                                             .replace("Another 89 requested", "Another 2,055 requested"), links),
+            ("cg20_amount_roles_swapped", text.replace("a $20,000 counteroffer. The complete challenger offered $17,500",
+                                                       "a $17,500 counteroffer. The complete challenger offered $20,000"), links),
+            ("cg20_selected_alternative_link_exchange", text, swapped_links),
+            ("direction_of_proposed_principal", text.replace("and rose by $62.23 million", "and fell by $62.23 million"), links),
+            ("observed_applicant_disposition", text.replace("The archived challenger declined this application.",
+                                                           "The archived challenger approved this application."), links),
+            ("rounding_ceiling_one_cent", text.replace("allowed about $8,743.74", "allowed about $8,743.75"), links)):
             try:
                 check_section(corrupted, targets, rounding, policy)
             except ValueError:

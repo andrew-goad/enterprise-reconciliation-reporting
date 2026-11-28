@@ -1,5 +1,19 @@
 # Enterprise Reconciliation Reporting · Validation record
 
+## RC4 · Does the exhibit explain the right decision?
+
+The release check opens the complete campaign ZIP and reads the HTML exhibit and its Markdown counterpart. Each copy must give the right answer to each question below. An archive can have a valid checksum even when its contents give the wrong answer.
+
+| Check | What the reader should see |
+| --- | --- |
+| Why did ordinary counteroffer sizing fail? | The three counts belong to their stated reasons. Swapping 2,055 and 89 changes the explanation. |
+| What happened to APP-00001308 in CG06? | The archived challenger declined the application. Ordinary sizing produced $8,500. The proposed $8,700 fallback fits below the $8,743.74 ceiling. A one-cent ceiling change must fail. |
+| What did the two CG20 policies offer the worked applicant? | Changing eligibility alone produced $20,000. The full challenger produced $17,500. A checker must catch exchanged amounts even when both numbers still appear. |
+| In which direction did CG20 offered principal move? | The sign of the portfolio movement must agree with the archived comparison. |
+| Where does each worked borrower link go? | Match the visible application ID to its comparison and borrower in the explorer. Test one wrong comparison and two exchanged destinations. |
+
+To check downloaded assets from the repository root, run `python -B release/verify_release.py ../release-assets --output ../verified-release.json` with all six downloads and their checksum file in `../release-assets`. To check just the exhibit from an extracted complete kit, run `python -B reproduction/verify_engine_quality.py .` there. The checker keeps the previous controls and exercises the eight independent audit changes in each reading format. The owner validation record includes the separate HTML-only, Markdown-only and paired-copy tests.
+
 ## RC3 · CDS decision-engine quality audit
 
 Recomputed the rounding test on the 50,000 pinned CG06 applications and their original policy settings, and cross-checked the recorded outcomes against all 500 archived CDS shards. The original increments yielded no viable amount among the 2,219 failed cases. In 75 cases the ceiling cleared the minimum before rounding. A $100 fallback satisfied the original constraints for 65. The resulting amounts total $5,842,700.00 and imply $323,481.60 of modeled expected loss when summed before rounding. These are hypothetical amounts within the archived decision period. The comparison supplied no subsequent customer outcomes.

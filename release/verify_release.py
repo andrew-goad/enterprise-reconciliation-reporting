@@ -23,6 +23,8 @@ CUTOFF_CSV="Borderline_Narrative_Scorecard.csv"
 ARTIFACTS={CAMPAIGN,NATIVE,STARTER,PDF,CSV,CUTOFF_CSV}
 SHA="SHA256SUMS.txt"
 STARTER_SHA="STARTER_SHA256SUMS.txt"
+QUALITY_CHECK = "reproduction/verify_engine_quality.py"
+QUALITY_COPIES = ("campaign-insights.html", "CAMPAIGN_FINDINGS.md")
 
 def require(ok,reason):
     if not ok:raise ValueError(reason)
@@ -85,6 +87,31 @@ def verify_zip(raw,manifest):
                 require(b'.chatgpt.site' not in data and b'chatgpt.com/library?' not in data,f"Owner-only link in {name}")
     return checks
 
+def verify_downloaded_quality(full):
+    """Run this release's checker against the exhibit and evidence a reader extracts."""
+    checker = Path(__file__).resolve().parents[1] / "campaign" / QUALITY_CHECK
+    source = checker.read_bytes()
+    require(full.read(QUALITY_CHECK) == source, "Downloaded decision-quality verifier differs from release source")
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        # ZIP inventory and digests were checked above. Require ordinary portable
+        # member paths as well, before extracting anything from the download.
+        for name in full.namelist():
+            path = PurePosixPath(name)
+            require(path.as_posix() == name and not path.is_absolute() and '..' not in path.parts
+                    and not re.search(r'[<>:"|?*\\\x00-\x1f]', name)
+                    and not any(part.endswith((" ", ".")) for part in path.parts),
+                    f"Unsafe archive member: {name}")
+        full.extractall(root)
+        result = subprocess.run([sys.executable, "-I", "-B", str(checker), str(root)],
+                                cwd=checker.parent, capture_output=True, text=True)
+    require(result.returncode == 0, f"Downloaded decision-quality exhibit failed:\n{result.stderr.strip()}")
+    receipt = json.loads(result.stdout)
+    require(receipt["result"] == "pass" and set(receipt["application_links"]) == {"HTML", "Markdown"},
+            "Downloaded decision-quality check did not cover both reading copies")
+    return {"archive": CAMPAIGN, "reading_copies": list(QUALITY_COPIES), "verifier_sha256": digest(source),
+            "rejected_display_mutations": len(receipt["rejected_display_mutations"]), "result": "pass"}
+
 def check_release(assets,repo=None,site=None):
     blob={name:(assets/name).read_bytes() for name in ARTIFACTS}
     expected=parse_digests((assets/SHA).read_bytes())
@@ -96,11 +123,14 @@ def check_release(assets,repo=None,site=None):
         for filename in (NATIVE,STARTER,PDF,CSV,CUTOFF_CSV):
             require(full.read(filename)==blob[filename],f"Nested release copy differs: {filename}")
         require(CAMPAIGN not in full.namelist(),"Recursive release archive")
+        decision_quality = verify_downloaded_quality(full)
         cutoff_files = ('campaign.html', 'CUTOFF_CASES.md', 'reproduction/cutoff_cases.json', 'reproduction/borderline_membership.json')
         require(set(cutoff_files) <= set(full.namelist()), "Missing cutoff exhibit or underlying evidence")
         if site:
             for filename in cutoff_files:
                 require((site/filename).read_bytes() == full.read(filename), f"Published cutoff exhibit differs: {filename}")
+            for filename in QUALITY_COPIES:
+                require((site/filename).read_bytes() == full.read(filename), f"Published decision-quality exhibit differs: {filename}")
         if repo:
             root=repo/'campaign'
             tracked_names={p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() and
@@ -124,6 +154,7 @@ def check_release(assets,repo=None,site=None):
         for filename,data in (blob|{SHA:(assets/SHA).read_bytes()}).items():
             require((site/filename).read_bytes()==data,f"Pages asset differs from release: {filename}")
     return {'proposed_version':'1.1.0','release_assets':expected,'zip_members_excluding_manifests':{name:len(checks) for name,checks in inventories.items()},
+            'decision_quality': decision_quality,
             'complete_site': verify_pages_tree(repo, assets, site) if repo and site else None,
             'repo_copies_checked':repo is not None,'site_copies_checked':site is not None,'nested_assets_checked':6, 'result':'pass'}
 

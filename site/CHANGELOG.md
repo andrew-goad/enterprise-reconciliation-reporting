@@ -1,5 +1,9 @@
 # Enterprise Reconciliation Reporting · Change log
 
+## v1.1.0 RC4 · Verify what each decision claim means
+
+A correct dollar amount could appear beside the wrong policy and still pass the exhibit check. Release verification now opens the full download and checks the amount against its policy, the direction of the change, the archived borrower outcome, and the destination of each labeled case link. The same checks cover the website exhibit and the offline Markdown. The independent re-audit supplied eight altered examples to exercise these checks. The archived campaign and the exhibit retain their RC3 results.
+
 ## v1.1.0 RC3 · CDS decision-engine quality audit
 
 Added a linked engine-quality section to the tool homepage and campaign findings, with the same analysis in the offline reading copy. The CG06 review-to-decline result now leads to a bounded test of counteroffer rounding. Two further improvements follow from the CG20 sizing replay and overlapping CG04 reasons. Each worked example links to the archived application.
