@@ -24,7 +24,14 @@ ARTIFACTS={CAMPAIGN,NATIVE,STARTER,PDF,CSV,CUTOFF_CSV}
 SHA="SHA256SUMS.txt"
 STARTER_SHA="STARTER_SHA256SUMS.txt"
 QUALITY_CHECK = "reproduction/verify_engine_quality.py"
-QUALITY_COPIES = ("campaign-insights.html", "CAMPAIGN_FINDINGS.md")
+# The independent editorial audit approved these complete files for v1.1.0.
+# A change to either file requires a new editorial review. Release builders
+# regenerate package manifests and must never generate these approval values.
+APPROVED_READING_SHA256 = {
+    "campaign-insights.html": "12ea2869fe06227d75818d8a0987277e387fffca069eed014a239fe79fe1a035",
+    "CAMPAIGN_FINDINGS.md": "1449bd4f85af06f59fa8e61565886c55417a76ee83fc7e83fd4ddacfbc6996c8",
+}
+QUALITY_COPIES = tuple(APPROVED_READING_SHA256)
 
 def require(ok,reason):
     if not ok:raise ValueError(reason)
@@ -89,6 +96,14 @@ def verify_zip(raw,manifest):
 
 def verify_downloaded_quality(full):
     """Run this release's checker against the exhibit and evidence a reader extracts."""
+    # Identical repository, site and ZIP copies can repeat the same wrong claim.
+    # Read member bytes from the download even in an assets-only verification.
+    verified_readings = {name: digest(full.read(name)) for name in QUALITY_COPIES}
+    mismatches = [name for name, expected in APPROVED_READING_SHA256.items()
+                  if verified_readings[name] != expected]
+    require(not mismatches,
+            "Downloaded decision-quality exhibit failed: files differ from the independently approved "
+            f"v1.1.0 edition: {', '.join(mismatches)}. Restore the approved files or obtain editorial review.")
     checker = Path(__file__).resolve().parents[1] / "campaign" / QUALITY_CHECK
     source = checker.read_bytes()
     require(full.read(QUALITY_CHECK) == source, "Downloaded decision-quality verifier differs from release source")
@@ -110,6 +125,7 @@ def verify_downloaded_quality(full):
     require(receipt["result"] == "pass" and set(receipt["application_links"]) == {"HTML", "Markdown"},
             "Downloaded decision-quality check did not cover both reading copies")
     return {"archive": CAMPAIGN, "reading_copies": list(QUALITY_COPIES), "verifier_sha256": digest(source),
+            "approved_reading_sha256": verified_readings,
             "rejected_display_mutations": len(receipt["rejected_display_mutations"]), "result": "pass"}
 
 def check_release(assets,repo=None,site=None):

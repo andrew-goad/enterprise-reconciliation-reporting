@@ -28,7 +28,7 @@ Match two snapshots by a business key and follow a change from the portfolio to 
 - The portable reader now protects timestamp identity when matching records or comparing tracked values. The operator guide explains how to supply a precise time when a source representation cannot be compared exactly.
 - The scorecard validation checks all 3,751 published numeric values against an independent application-level reconstruction. The six release downloads include the corrected tool, evidence and reading paths.
 
-The release verifier opens the complete campaign ZIP and checks each worked decision against the archived evidence in both reading formats. This includes whether CG06 declined APP-00001308 and whether the $20,000 and $17,500 CG20 offers are assigned to the policies that produced them. The [validation record](campaign/VALIDATION.md) includes the commands for checking the download.
+The release verifier opens the complete campaign ZIP and checks each worked decision against the archived evidence in both reading formats. This includes whether CG06 declined APP-00001308 and whether the $20,000 and $17,500 CG20 offers are assigned to the policies that produced them. For v1.1.0 the release verifier also checks the exact independently approved HTML and Markdown inside the full ZIP. This protects the recorded Baseline manual review → challenger decline result and the scope of the fallback pilot. The [release verification guide](https://github.com/andrew-goad/enterprise-reconciliation-reporting/blob/v1.1.0/release/REBUILD_RELEASE.md#verify-the-approved-v110-exhibit) gives the approved digests, acceptance tests and procedure for an intentional future edit.
 
 ## Included in this release
 

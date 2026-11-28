@@ -17,7 +17,18 @@ The builder uses fixed ZIP metadata, deterministic member ordering, the candidat
 
 With both `--repo` and `--site`, the checker also assembles a fresh site and compares every relative filename and digest against both the staged and tracked sites. The receipt records the number of files and a SHA-256 digest of the sorted file manifest. The rewritten run guide uses explicit LF line endings on all platforms.
 
-The two regression commands use temporary copies. The first checks that altering, removing or adding a Pages file fails verification. The second reverses two CG20 offer amounts in HTML, changes a CG06 decline to an approval in Markdown and substitutes a different exhibit checker in three separate full downloads. It updates both layers of checksums for each edit. Each altered download must fail the ordinary release command, and the previous passing receipt must remain byte-for-byte intact.
+## Verify the approved v1.1.0 exhibit
+
+The ordinary release command reads the raw bytes of both campaign exhibits directly from the complete ZIP and compares their SHA-256 values with the independently approved edition recorded in `release/verify_release.py`. This applies even when you supply only the assets folder. The passing receipt records the approved digests. A mismatch names the affected reading file and leaves any prior passing receipt intact.
+
+| File inside the complete ZIP | Independently approved SHA-256 |
+| --- | --- |
+| `campaign-insights.html` | `12ea2869fe06227d75818d8a0987277e387fffca069eed014a239fe79fe1a035` |
+| `CAMPAIGN_FINDINGS.md` | `1449bd4f85af06f59fa8e61565886c55417a76ee83fc7e83fd4ddacfbc6996c8` |
+
+The build regenerates its ordinary checksum manifests. The editorial digests are maintained separately. Even a line-ending change creates a different edition. For an intended edit, review the rendered HTML and Markdown against the archived decisions, record approval for those exact bytes, then update the two reviewed digests and this table as appropriate. A routine rebuild must never replace the approved digests.
+
+The two regression commands use temporary copies. The first tests changes to the membership and content of Pages. The second exercises resealed downloads with changed borrower claims or a substituted checker. Its CG06 cases reverse which policy declined the 2,219 applications and broaden the $100 fallback to offers that already sized successfully. It tests each change in HTML alone, Markdown alone and both. Every altered download must fail the ordinary release check and preserve the last good receipt.
 
 Use `--sync-campaign` only when assembling a new reviewed candidate that changes the generated campaign manifests or nested ZIPs. Build into a new output directory. The Pages command above copies the downloads into the rebuilt site. To check the staged site already included in the repository, repeat the verification command with `--site site`. The outer campaign ZIP cannot contain itself. Its download from the extracted run guide points to the proposed hosted address, while all interactive campaign exhibits work from the extracted directory.
 
