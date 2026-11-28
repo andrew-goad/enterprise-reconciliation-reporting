@@ -69,7 +69,11 @@ def assemble(campaign,assets,output):
         source='The synthetic applications and policy decisions come from the <a href="https://andrew-goad.github.io/credit_decisioning_strategy/#portfolio">Credit Decisioning Strategy Simulator</a>.'
         text=home.read_text(encoding='utf-8')
         if text.count(intro)!=1: raise ValueError('Expected one CDS showcase introduction')
-        home.write_text(text.replace(intro,source),encoding='utf-8',newline='\n')
+        footer='<footer class="frame footer">Andrew Goad · Enterprise reconciliation tool</footer>'
+        if text.count(footer)!=1: raise ValueError('Expected one project footer')
+        history='<a href="https://github.com/andrew-goad/enterprise-reconciliation-reporting/blob/main/docs/AI_COLLABORATION_HISTORY.md">Development history</a>'
+        text=text.replace(intro,source).replace(footer,footer.removesuffix('</footer>')+' · '+history+'</footer>')
+        home.write_text(text,encoding='utf-8',newline='\n')
         (staging/'.nojekyll').touch()
         if output.exists(): output.rmdir()
         staging.rename(output)

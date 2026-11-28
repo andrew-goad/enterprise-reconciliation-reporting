@@ -12,7 +12,7 @@ def main() -> None:
     src = root / "src" / "enterprise_reconciliation_diagnostic.sas"
     original = root / "historical" / "native-v1" / src.name
     harness = root / "tests" / "native_candidate_acceptance.sas"
-    historical_digest = "a9d4c90d74fcc0cdeb924268a78f909330397ce47683a5ee1906a712a94ab49e"
+    historical_digest = "4c9609de066e40835c08d27b7e1e179477b422218ae0ef4c2f481ee5665c5f6f"
     code = re.sub(r"/\*.*?\*/", "", src.read_text(), flags=re.S).lower()
     spec = harness.read_text().lower()
     labels = set(re.findall(r"^\s*%(\w+):", code, re.M))

@@ -3,7 +3,7 @@
 Macro:             DATASET_RECONCILIATION_REPORT
 Version:           1.0
 SAS Version:       9.4 (Base SAS; runs in SAS EG; no Viya required)
-Author:		   Andrew R Goad (linkedin.com/in/andrewrgoad ; ar.goad@yahoo.com)
+Author:		   Andrew R Goad
 
 PURPOSE: Compares two SAS datasets (A and B) using specified keys and produces a comprehensive reconciliation package.
          A single macro run produces a clear, teaching-friendly reconciliation report, summaries, and optional

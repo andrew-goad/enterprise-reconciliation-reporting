@@ -57,5 +57,5 @@ To verify the exact release bytes, use the supplied source ZIP or Git bundle. Af
 - [Business requirements](campaign/BUSINESS_REQUIREMENTS.md) connect the inputs, matching rules and outputs to the use cases.
 - [Validation record](campaign/VALIDATION.md) distinguishes the portable comparison checks, policy replay and historical native tests.
 - [Campaign reproduction instructions](campaign/START_HERE.md) identify the upstream data revision, required software, commands and expected counts.
-- [Code change log](campaign/CHANGELOG.md) covers the application lookup, policy explanations and mixed-format operator.
+- [Code change log](campaign/CHANGELOG.md) covers the application lookup, policy explanations and mixed-format operator. [Development history](docs/AI_COLLABORATION_HISTORY.md) records selected design decisions and their sources.
 - [Historical SAS project description](SAS_README_ARCHIVE.md) preserves the original design and dashboard. [Native candidate notes](NATIVE_SAS_CANDIDATE.md) track the successor's source corrections and licensed SAS qualification.
