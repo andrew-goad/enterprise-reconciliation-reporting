@@ -6,6 +6,7 @@
 - **[Run your own reconciliation](run-your-own.html).** Download the starter, try the included examples and map your own columns. The mixed-source example pairs an Excel worksheet with a SQLite table. The [run procedures](RUN_PROCEDURES.md) include setup, commands and output guidance.
 - **[Read the sample report](sample-report/report.html).** Five records match across the two sample datasets. Inspect A-003 to see a counteroffer whose amount changed while the decision stayed the same.
 - **[Explore the CDS showcase](campaign.html#group=CG02).** Start with the two CG02 borrowers at 60.01% debt to income. When the Baseline decline floor moves from 60.00% to 60.02%, only one leaves decline. [Follow the two one-rule replays](campaign-insights.html#opening-probes). It applies the tool to archived synthetic applications and lets you explore 320 baseline-to-challenger decision groups.
+- **[Audit the CDS decision engine](campaign-insights.html#engine-quality).** Follow the campaign evidence from a policy change to its effect on borrowers, then see how a future CDS version could test a better decision.
 - **[Investigate decisions near a cutoff](campaign.html#group=CG02&filter=borderline).** Use the Borderline decisions filter in the application explorer. See where a matched record sits relative to a rule and examine a one-setting sensitivity test. [Study guide](CUTOFF_CASES.md)
 - **[Open the project documentation](documentation.html)** for [business requirements](BUSINESS_REQUIREMENTS.md), [validation](VALIDATION.md) and the [change log](CHANGELOG.md).
 

@@ -16,6 +16,7 @@ INPUT_SCOPE.md RUN_PROCEDURES.md START_HERE.md VALIDATION.md
 campaign-insights.html campaign.html comparison-preview.html documentation.html drill.js index.html
 policy_mechanisms.js policy_mechanisms.json run-your-own.html
 reproduction/all_policy_drivers.json reproduction/audit/GATE_RECOVERY.md
+reproduction/audit/cds_rounding_quality.json reproduction/audit/audit_cds_rounding.py
 reproduction/audit/application_policy_validation.json reproduction/audit/gate_recovery_full_native.json
 reproduction/audit/gate_recovery_native.json reproduction/audit/gate_recovery_original_controls.json
 reproduction/audit/guardrail_id_comparison.json reproduction/audit/native_policy_label_validation.json

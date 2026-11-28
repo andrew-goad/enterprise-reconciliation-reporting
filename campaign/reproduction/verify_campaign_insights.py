@@ -67,6 +67,13 @@ def verify_attribution_copy(text, counts):
         require(clause in text, 'Visible product-cap explanation differs from application memberships: '+clause)
 
 
+def follow_engine_quality_link(page, link):
+    link.click()
+    require(page.url.endswith('campaign-insights.html#engine-quality'), 'Wrong decision-engine audit route')
+    require(page.locator('main section:target > h2').count() == 1, 'Decision-engine audit heading missing')
+    page.wait_for_function("Math.abs(document.querySelector('main section:target').getBoundingClientRect().top) < innerHeight / 2")
+
+
 def verify(kit,chrome):
     proof=read(kit/'reproduction/campaign_insights.json')
     original={x['id']:x for x in read(kit/'campaign.json')['groups']}
@@ -124,6 +131,14 @@ def verify(kit,chrome):
             require('3,853 Baseline counteroffers cited elevated risk' in page.locator('#family-2').text_content() and
                     '779 of those 989' in page.locator('#family-2').text_content(), 'Growth caption denominator')
             require(page.evaluate('document.documentElement.scrollWidth<=innerWidth'),'Campaign page exceeds viewport')
+            page.locator('header summary').click()
+            follow_engine_quality_link(page, page.locator('header nav a[href="#engine-quality"]'))
+            amounts = page.locator('#engine-quality .quality-amounts')
+            require(amounts.locator('dt').count() == amounts.locator('dd').count() == 3, 'Missing worked amounts')
+            require(amounts.evaluate('el => el.scrollWidth <= el.clientWidth'), 'Worked amounts exceed their container')
+            evidence = page.locator('#engine-quality details')
+            evidence.locator('summary').click()
+            require(evidence.locator('a[href="VALIDATION.md"]').is_visible(), 'Audit evidence did not open')
             for node in page.locator('.family').all():
                 if not node.evaluate('el=>el.open'):node.locator('summary').click()
                 require(node.locator('table').is_visible(),'Family details did not expand')
@@ -143,11 +158,17 @@ def verify(kit,chrome):
                 page.goto((kit/file).resolve().as_uri())
                 verify_opening(kit, page.locator('#opening-probes').inner_text())
                 require(page.locator('#opening-probes a').count() == 2, 'Expected two cutoff applicant links')
+                if file == 'index.html':
+                    audit_link = page.locator('#showcase a[href="campaign-insights.html#engine-quality"]')
+                else:
+                    page.locator('#menu summary').click()
+                    audit_link = page.locator('#menu a[href="campaign-insights.html#engine-quality"]')
+                follow_engine_quality_link(page, audit_link)
             require(not errors,'Browser errors')
             widths.append(width);ctx.close()
         browser.close()
     return {'cap_counts': {'campaign_sufficient':sum(x['sufficient'] for x in counts.values()),'campaign_unique':sum(x['unique'] for x in counts.values()),'CG14':counts['CG14']},
-            'first_case_native_rows_checked':6,'CG04_two_independent_singletons':sets,'portfolios':20,'policy_families':7,'exact_portfolio_principal_bridges':20,'reader_widths':widths,'download_hash_at_every_width':'verified', 'verified_downloads':['Campaign_Insights.csv','Borderline_Narrative_Scorecard.csv'],'high_balance_setting_combinations':len(traces),'high_balance_path_changes_checked':3,'residual_case':'CG02 / APP-00000636'}
+            'first_case_native_rows_checked':6,'CG04_two_independent_singletons':sets,'portfolios':20,'policy_families':7,'exact_portfolio_principal_bridges':20,'reader_widths':widths,'engine_quality_entry_points_per_width':['showcase link','explorer Contents','Findings Contents'],'download_hash_at_every_width':'verified', 'verified_downloads':['Campaign_Insights.csv','Borderline_Narrative_Scorecard.csv'],'high_balance_setting_combinations':len(traces),'high_balance_path_changes_checked':3,'residual_case':'CG02 / APP-00000636'}
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('kit',type=Path);ap.add_argument('--chromium',type=Path);ap.add_argument('--output',type=Path,required=True);args=ap.parse_args()
     receipt=verify(args.kit,args.chromium);args.output.write_text(json.dumps(receipt,indent=2)+'\n');print(receipt)

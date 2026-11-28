@@ -315,3 +315,15 @@ To revisit the historical CDS study, use the full campaign kit. Its instructions
 ## Examine cases near a cutoff
 
 In the complete campaign kit, open `campaign.html`, choose a strategy comparison and select **Borderline decisions** in the application explorer. The filter works offline. Follow a qualifying application to its recorded values and the named decision rule. The study guide explains the search population, precision, alternative decisions and commands for reproducing the results. The guide is in `CUTOFF_CASES.md` in the complete kit.
+
+## Reproduce the CDS engine quality audit
+
+Extract `CDS_Campaign_Reconciliation.zip`. Open PowerShell in the extracted top-level folder. Use Python 3.10 or newer and the [pinned CDS checkout](START_HERE.md) at revision `ebd2b8e57f26d5ecc879690c1f513e347ce013dc`. The example assumes that checkout is a sibling folder named `cds-source`. This particular test uses Python’s standard library and reads the archived inputs.
+
+```powershell
+python -B reproduction/audit/audit_cds_rounding.py ../cds-source --verify
+```
+
+The original product increments yielded zero feasible amounts among the 2,219 failed counteroffers. A $100 fallback yielded 65 within the original limits. Omit `--verify` to print the receipt, which includes the input hashes, affected-ID digest, simulated principal, modeled expected loss and a worked application. In a repository checkout, run the same command from `campaign/` and supply the path to your CDS checkout.
+
+[Read the decision-engine audit](campaign-insights.html#engine-quality) · [Inspect the saved evidence](reproduction/audit/cds_rounding_quality.json).

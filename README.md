@@ -2,7 +2,7 @@
 
 Which records changed between two versions, and what explains the difference? I built this framework to match SAS datasets by a shared business key, trace differences to individual records, and give reviewers a way to check the decision behind each change.
 
-[Run your own reconciliation](campaign/RUN_PROCEDURES.md) · [Read the campaign findings](campaign/CAMPAIGN_FINDINGS.md) · [Open the website after GitHub Pages publication](https://andrew-goad.github.io/enterprise-reconciliation-reporting/)
+[Run your own reconciliation](campaign/RUN_PROCEDURES.md) · [Read the campaign findings](campaign/CAMPAIGN_FINDINGS.md) · [Audit the CDS decision engine](https://andrew-goad.github.io/enterprise-reconciliation-reporting/campaign-insights.html#engine-quality) · [Open the website after GitHub Pages publication](https://andrew-goad.github.io/enterprise-reconciliation-reporting/)
 
 ## Bring two datasets
 
@@ -44,7 +44,7 @@ Module 1 produced the applications that Module 2 evaluated. Matching IDs alone a
 
 Counteroffer expansion gave more applicants an offer on each of three tested portfolios. The total amount offered fell by **$187.54 million** on the reference portfolio and **$220.06 million** on the near-prime portfolio. It rose by **$62.23 million** on the high-balance portfolio. The findings reconcile each result to new offers, lost offers and changes for applicants who kept an offer.
 
-The complete showcase covers seven policy families and 20 comparisons. Its one million observations count an application once within each comparison. Runs reuse application IDs. Offered amounts and losses are simulated. [Campaign findings](campaign/CAMPAIGN_FINDINGS.md) · [20-portfolio comparison](campaign/Campaign_Insights.csv)
+The complete showcase covers seven policy families and 20 comparisons. Its one million observations count an application once within each comparison. Runs reuse application IDs. Offered amounts and losses are simulated. [Campaign findings](campaign/CAMPAIGN_FINDINGS.md) · [Evidence and next tests for CDS](campaign/CAMPAIGN_FINDINGS.md#engine-quality) · [20-portfolio comparison](campaign/Campaign_Insights.csv)
 
 Across all 20 comparisons, **27,157 of 237,319** near-cutoff application comparisons changed decision under the challenger. The remaining 210,162 kept their decision. The paired totals and individual decision-group rows show where the changes occurred. [Cutoff results by portfolio and decision group](campaign/Borderline_Narrative_Scorecard.csv)
 

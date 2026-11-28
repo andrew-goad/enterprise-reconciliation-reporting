@@ -1,5 +1,13 @@
 # Enterprise Reconciliation Reporting · Validation record
 
+## RC3 · CDS decision-engine quality audit
+
+Recomputed the rounding test on the 50,000 pinned CG06 applications and their original policy settings, and cross-checked the recorded outcomes against all 500 archived CDS shards. The original increments yielded no viable amount among the 2,219 failed cases. In 75 cases the ceiling cleared the minimum before rounding. A $100 fallback satisfied the original constraints for 65. The resulting amounts total $5,842,700.00 and imply $323,481.60 of modeled expected loss when summed before rounding. These are hypothetical amounts within the archived decision period. The comparison supplied no subsequent customer outcomes.
+
+Two independent calculations matched the affected application IDs and dollar totals. The $100 result’s ordered-ID SHA-256 is `81da0b4290e74d88fbb33df803b492882b225ad58018280ec9efa944094f40c7`. In the worked revolving-line application APP-00001308, a one-cent boundary check accepts the $8,533.96 minimum and rejects $8,533.95. The modeled-loss limit accepts $8,743.74 and rejects $8,743.75. The $8,700 proposal lies within that interval. The CG20 eligibility-versus-amount and CG04 multiple-explanation checks use retained policy substitutions. The prior engine behavior and release-level qualifications are documented below.
+
+[Open the engine-quality section](campaign-insights.html#engine-quality) · [Reproduce the source calculation](RUN_PROCEDURES.md#reproduce-the-cds-engine-quality-audit) · [Inspect the receipt](reproduction/audit/cds_rounding_quality.json).
+
 ## v1.1.0 corrective build for owner review
 
 | Question | Evidence and acceptance rule |

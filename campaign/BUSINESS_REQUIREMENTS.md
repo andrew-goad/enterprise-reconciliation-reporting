@@ -1,5 +1,13 @@
 # Enterprise Reconciliation Reporting · Business requirements
 
+## Use a reconciled decision to design a challenger
+
+A reviewer must be able to distinguish the recorded decision, the reason the policy produced it, and a candidate decision that a future CDS version could test. The engine-quality section opens from the homepage and campaign findings, links each worked application to its observed decision group, and retains the original result in the explorer.
+
+In the CG06 experiment, change only the downward rounding increment on previously failed, counteroffer-eligible cases. Respect the original maximum amount, loss and affordability ceilings, minimum viable offer, maximum reduction and requirement for a counteroffer below the request. Count each application once. Report the affected population, the proposed amounts, and modeled exposure separately from observed offers. A future portfolio test must preserve hard stops and decisions outside the eligible group. A source check must reproduce the affected IDs from pinned inputs before an analyst can use these counts.
+
+The next-version recommendations must give the business reason, the testable change and a measure of success. The portfolio must support separate tests for offer eligibility and offer size, and decision logs that distinguish a sufficient rule from an exclusive explanation. Observed take-up, repayment and loss require subsequent outcome evidence.
+
 **Decision to support.** An analyst has two datasets with a shared record key and a decision or status field. Which records match, what business values changed and which records account for the result? The analyst chooses each source independently, specifies the key and fields, and can compare data held in different supported formats.
 
 **Product and showcase.** Andrew used the original macro with SAS datasets. The primary route on the tool homepage starts with a native SAS worked example, then offers the portable operator for local or mixed-format inputs. The included example report demonstrates the output before any installation. CDS is the worked credit-policy showcase. Its twenty archived comparisons illustrate the workflow at scale and support independently tested rule examples. An operator can use the local comparison tool without downloading the CDS source.

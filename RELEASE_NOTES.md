@@ -4,6 +4,10 @@
 
 Match two snapshots by a business key and follow a change from the portfolio to the individual record. The original workflow compares named SAS datasets. The portable operator can pair different source formats, including an Excel worksheet with a SQLite table. The campaign exhibit shows what an auditor can learn by testing the policy behind a recorded decision.
 
+## What the campaign suggests improving in CDS
+
+[Open the CDS decision-engine quality audit](https://andrew-goad.github.io/enterprise-reconciliation-reporting/campaign-insights.html#engine-quality). Follow a failed counteroffer from its $8,500 rounded amount to a possible $8,700 offer inside the original bounds. See why 65 cases fit the proposed rule and why outcome data would still be needed. The full offline kit includes the source-based calculation and its evidence. Open `campaign-insights.html#engine-quality` in that kit or follow the link from its homepage.
+
 ## Choose your download
 
 | Asset | What it contains | Start here |

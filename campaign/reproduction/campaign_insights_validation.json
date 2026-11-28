@@ -25,6 +25,11 @@
     390,
     1440
   ],
+  "engine_quality_entry_points_per_width": [
+    "showcase link",
+    "explorer Contents",
+    "Findings Contents"
+  ],
   "download_hash_at_every_width": "verified",
   "verified_downloads": [
     "Campaign_Insights.csv",

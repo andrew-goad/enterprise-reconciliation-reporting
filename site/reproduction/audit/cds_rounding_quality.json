@@ -1,0 +1,95 @@
+{
+  "cds_commit": "ebd2b8e57f26d5ecc879690c1f513e347ce013dc",
+  "source_sha256": {
+    "Module_1_Synthetic_Application_&_Risk_Modeling_Engine/v2.0/outputs/module1_synthetic_application_risk_engine_v2.0_OUTPUT_synthetic_applications.csv": "acb9ff4dc23d5d9b034c419b6545a517dc7879051eb64e5321518f4918d486ce",
+    "Module_2_Credit_Policy_Strategy_&_Decision_Outcome_Simulation_Engine/v1.0/outputs/module2_credit_policy_strategy_decision_outcome_simulation_engine_v1.0_OUTPUT_strategy_run_parameter_snapshot.csv": "7805e3388b5618e3e43a7225de3bdd95068574d3cab4499ec0fa16c4f645dafa",
+    "Module_2_Credit_Policy_Strategy_&_Decision_Outcome_Simulation_Engine/v1.0/src/module2_credit_policy_strategy_decision_outcome_simulation_engine_v1.0.sql": "5620d2e6b309c06000364b95a8c20cb2b141853b9cfc61faf29c9d741a83cf07",
+    "site/data/full/manifest.json": "f75d8c848d1a285844d796d293eb7ae3b44bcbd8442d0d3282329332d07dc934"
+  },
+  "comparison": "CG06",
+  "observed": {
+    "baseline_manual_reviews": 7535,
+    "challenger_manual_reviews": 5316,
+    "baseline_offers": 29762,
+    "challenger_offers": 29762,
+    "standard_feasible_counteroffers": 19067,
+    "failed_counteroffers": 2219,
+    "applications": 50000,
+    "outside_fallback_scope": 47781
+  },
+  "mechanism": {
+    "ceiling_below_minimum_before_rounding": 2055,
+    "rounding_below_otherwise_viable_minimum": 75,
+    "request_equals_product_minimum": 89,
+    "rounding_gap_by_binding_constraint": {
+      "expected loss cap": 60,
+      "payment target": 15
+    }
+  },
+  "sensitivity": {
+    "original": {
+      "feasible_applications": 0,
+      "hypothetical_principal": "0.00",
+      "modeled_expected_loss": "0.00",
+      "by_product": {},
+      "request_equals_product_minimum_overlap": 0,
+      "sha256_ordered_feasible_ids": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "100": {
+      "feasible_applications": 65,
+      "hypothetical_principal": "5842700.00",
+      "modeled_expected_loss": "323481.60",
+      "by_product": {
+        "AUTO_LOAN": 6,
+        "HELOC": 1,
+        "MORTGAGE": 24,
+        "REVOLVING_LINE": 17,
+        "UNSECURED_PERSONAL_LOAN": 17
+      },
+      "request_equals_product_minimum_overlap": 0,
+      "sha256_ordered_feasible_ids": "81da0b4290e74d88fbb33df803b492882b225ad58018280ec9efa944094f40c7"
+    },
+    "1": {
+      "feasible_applications": 75,
+      "hypothetical_principal": "5973521.00",
+      "modeled_expected_loss": "344033.79",
+      "by_product": {
+        "AUTO_LOAN": 7,
+        "HELOC": 1,
+        "MORTGAGE": 24,
+        "REVOLVING_LINE": 24,
+        "UNSECURED_PERSONAL_LOAN": 19
+      },
+      "request_equals_product_minimum_overlap": 0,
+      "sha256_ordered_feasible_ids": "0ebc7334e0b203e4b1a1eb16f8900f3646a17bc4fa2f919eac174a5f56f112b8"
+    }
+  },
+  "worked_application": {
+    "application_id": "APP-00001308",
+    "product": "REVOLVING_LINE",
+    "recorded_baseline": "MANUAL_REVIEW",
+    "recorded_challenger": "DECLINE",
+    "request": "17067.92",
+    "minimum_viable": "8533.96000000",
+    "raw_ceiling": "8743.742759088027630227118718",
+    "binding_limit": [
+      "expected loss cap"
+    ],
+    "original_increment": "500.00",
+    "amount_tests": {
+      "original": {
+        "amount": "8500.00",
+        "passes_amount_constraints": false
+      },
+      "100": {
+        "amount": "8700.00",
+        "passes_amount_constraints": true
+      },
+      "1": {
+        "amount": "8743.00",
+        "passes_amount_constraints": true
+      }
+    }
+  },
+  "scope": "Conditional amount feasibility among the archived failed counteroffers. Each candidate must pass the original product, payment, exposure reduction and modeled loss tests. Aggregate modeled loss uses offered principal \u00d7 simulated PD \u00d7 LGD, summed before rounding to cents. Acceptance, funding and repayment were unobserved."
+}

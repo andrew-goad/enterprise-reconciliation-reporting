@@ -1,5 +1,11 @@
 # Enterprise Reconciliation Reporting · Change log
 
+## v1.1.0 RC3 · CDS decision-engine quality audit
+
+Added a linked engine-quality section to the tool homepage and campaign findings, with the same analysis in the offline reading copy. The CG06 review-to-decline result now leads to a bounded test of counteroffer rounding. Two further improvements follow from the CG20 sizing replay and overlapping CG04 reasons. Each worked example links to the archived application.
+
+The full release kit includes the source-based rounding calculation, saved evidence, verification and run instructions. Releases preserve the prior campaign decisions and reports for comparison. This change introduces no CDS production policy or new lending campaign.
+
 ## v1.1.0 audit corrections · RC2
 
 The full CG14 application membership also corrects the independent report. The cap was the sole minimal explanation of 7,406 exact outcomes. It reproduced 7,409 when alternatives are included. One wording accounts for 6,944. Another 462 had another way to match the label, but only the cap reproduced the full route and amount.

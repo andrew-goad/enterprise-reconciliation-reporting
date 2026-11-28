@@ -6,6 +6,54 @@ Two applicants each owed 60.01% of monthly income in debt payments. The recorded
 
 [Open both one-rule replays](campaign-insights.html#opening-probes).
 
+<a id="engine-quality"></a>
+
+## How well did the CDS decision engine work?
+
+The tested decisions followed the written rules. A review of the same 50,000 simulated applications under two policies shows where one of those rules deserves a second look. In CG06, both policies produced 29,762 offers. The challenger sent 2,219 failed counteroffers directly to decline. The baseline would have sent those same applications to a reviewer.
+
+### First change to test — a smaller rounding step
+
+One applicant requested $17,067.92 on a revolving line. The modeled loss limit allowed about $8,743.74. The product rounded down in $500 steps. That last step put the offer below the smallest amount the policy allowed.
+
+| Amount for this application | Dollars |
+| --- | ---: |
+| After standard rounding | $8,500 |
+| Minimum viable offer | $8,533.96 |
+| With a $100 step | $8,700 |
+
+$8,700 clears the minimum and stays below the ceiling. The archived challenger declined this application. The smaller step is a proposed test.
+
+[See the recorded decision for APP-00001308](campaign.html#group=CG06&app=APP-00001308)
+
+Of the 2,219 failed cases, 2,055 already fell below the minimum before rounding. Another 89 requested exactly the product minimum, leaving no room for a smaller counteroffer. That leaves 75 cases where rounding erased a viable amount. A second try at $100 increments produced an amount inside all existing limits for 65 of them.
+
+Those 65 simulated amounts total $5,842,700, with about $323,482 in modeled expected loss. For the next CDS version, try the smaller step only after ordinary sizing fails. Check that hard stops still hold, every new amount passes the original limits, and every application outside that group keeps its decision and terms.
+
+### Judge a counteroffer by its amount, too
+
+In the high-balance portfolio, expanding eligibility alone gave one application a $20,000 counteroffer. The complete challenger offered $17,500. For 2,667 CG20 applications, eligibility explained the move from review to counteroffer. Matching the actual offer also required the product cap and sizing rules.
+
+More offers can still mean fewer dollars. Expansion added offers in all three portfolios tested. Total proposed lending fell by $187.54 million in the reference portfolio and by $220.06 million in the near-prime portfolio, and rose by $62.23 million in the high-balance portfolio. Before promoting a challenger, compare new offers, lost offers and resized offers in each portfolio, alongside modeled loss.
+
+[Trace the $17,500 counteroffer](campaign.html#group=CG20&app=APP-00000001)
+
+### Show which rules can explain the same decision
+
+Changing only the product cap reproduced 50,150 of the campaign’s 104,492 changed decisions, including route and amount. In 50,023 the cap was the only minimal explanation. The remaining 127 had an alternative. For CG04 application 677, either the cap or the requested-payment limits independently moved a $665,360.71 approval to manual review. A future decision log should show both explanations and the observed route. A reviewer can then test which setting to change.
+
+[Inspect the two routes to review](campaign.html#group=CG04&app=APP-00000677)
+
+### What the audit establishes and how to repeat it
+
+The archived replay checked the decision, route, resolution and offer amount for 2,000,000 policy-side observations across 20 comparisons. Applications recur across comparisons. The smaller-step experiment covers the failed CG06 counteroffers only. Its exposure and expected loss are modeled. It supplies no observed acceptance, repayment or profit.
+
+To evaluate the business outcome, record which offers customers accept, which loans fund, and repayment and net loss over a common follow-up period. Record how reviewers resolve referred applications. Funded-loan performance alone cannot tell us how declined applicants would have repaid.
+
+To repeat the rounding test, extract the complete campaign kit and use the pinned CDS checkout in the run guide. The calculation reads the archived inputs and writes its result to standard output. The verification option compares it with the supplied evidence.
+
+[Read the reproduction instructions](run-your-own.html#engine-audit-replay) · [Read the rounding evidence](reproduction/audit/cds_rounding_quality.json) · [Read the calculation source](reproduction/audit/audit_cds_rounding.py) · [Validation and scope](VALIDATION.md)
+
 ## Counteroffer expansion changed the direction of proposed lending
 
 The same counteroffer rules added 589 offers on the reference portfolio and 566 on the near-prime portfolio. Total proposed lending fell by $187.54m and $220.06m, respectively. On the high-balance portfolio the same rules added 5,651 offers and raised proposed lending by $62.23m.

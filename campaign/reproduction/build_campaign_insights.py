@@ -11,6 +11,7 @@ import io
 import json
 from pathlib import Path
 
+from engine_quality import render_engine_quality
 from opening_case import opening_case, opening_html, opening_text
 from audit.check_cg06_rule import SNAP, PIN, checked_source, require
 from audit.summarize_campaign_settings import go as summarize_settings
@@ -192,14 +193,15 @@ def report(data,kit):
         delta=Decimal(r['delta_amount']);extent=max(abs(Decimal(q['delta_amount'])) for q in expansion); width=48*abs(delta)/extent
         bar=f'<i class="bar {"pos" if delta>0 else "neg"}" style="width:{width:.3f}%"></i>'
         values.append(f'<li><a href="campaign.html#group={r["pair"]}">{r["pair"]} · {r["scenario"]}</a><div class="plot" aria-hidden="true">{bar}</div><b>{millions(delta)}</b></li>')
+    quality_html, quality_markdown = render_engine_quality(kit, data)
     template=(kit/'reproduction/campaign_insights_template.html').read_text()
-    replacements={'OPENING':opening_html(data['opening_case']), 'CAP_EXAMPLE':cap_example + ' <a href="campaign.html#group=CG04&amp;app=APP-00000677">Trace the two policy changes for this applicant</a>.','REVERSAL':flip,'BRIDGE':bridge,'CAUSE':cause,'CHART':''.join(values),'CAP':cap_story,'GUARD':guard_story,'REPEATED':same,'GUARD_LINK':app_url('CG14',guard['leading_mechanism_example']),'AUDIT':audit,'HIDDEN':hidden_story,'FAMILIES':''.join(sections),
+    replacements={'ENGINE_QUALITY': quality_html, 'OPENING':opening_html(data['opening_case']), 'CAP_EXAMPLE':cap_example + ' <a href="campaign.html#group=CG04&amp;app=APP-00000677">Trace the two policy changes for this applicant</a>.','REVERSAL':flip,'BRIDGE':bridge,'CAUSE':cause,'CHART':''.join(values),'CAP':cap_story,'GUARD':guard_story,'REPEATED':same,'GUARD_LINK':app_url('CG14',guard['leading_mechanism_example']),'AUDIT':audit,'HIDDEN':hidden_story,'FAMILIES':''.join(sections),
                   'EXAMPLE':citation(data['examples']['expansion'],'Follow a high-balance application'),
                   'REASONS':citation(data['examples']['reasons'],'See why the third reason changed on a $220,000 counteroffer'),
                   'QUEUE':citation(data['examples']['queue'],'Inspect the $80,000 request behind the review rule')}
     for key,value in replacements.items():template=template.replace('@@'+key+'@@',value)
     require('@@' not in template,'Missing insight page field');(kit/'campaign-insights.html').write_text(template,encoding='utf-8')
-    header=['# What did the full credit strategy campaign teach us?', '## Two applicants at the same cutoff. Who moves?', opening_text(data['opening_case']), '[Open both one-rule replays](campaign-insights.html#opening-probes).','## Counteroffer expansion changed the direction of proposed lending',flip,bridge,cause,
+    header=['# What did the full credit strategy campaign teach us?', '## Two applicants at the same cutoff. Who moves?', opening_text(data['opening_case']), '[Open both one-rule replays](campaign-insights.html#opening-probes).', quality_markdown, '## Counteroffer expansion changed the direction of proposed lending',flip,bridge,cause,
             '[Trace the high-balance case](campaign.html#group=CG20&app=APP-00000001).','## Which policy settings most often explained a decision?',cap_story,cap_example + " [Open the CG04 application](campaign.html#group=CG04&app=APP-00000677).",guard_story,same,'## Reproducing a decision and reproducing its dollars',audit,hidden_story,
             '## The seven policy families']
     lines=[]
