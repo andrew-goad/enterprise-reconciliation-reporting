@@ -1,8 +1,8 @@
 """Read supported local tables into the reconciliation operator's common field contract."""
 from contextlib import closing, contextmanager
 import csv
-from datetime import date, datetime, time
-from decimal import Decimal
+from datetime import date, time
+from decimal import Decimal, InvalidOperation
 import hashlib
 import io
 import math
@@ -10,6 +10,8 @@ from pathlib import Path
 import sqlite3
 from zipfile import BadZipFile
 from xml.etree.ElementTree import ParseError
+
+from temporal_values import iso_excel_text, raw_sheet_rows, temporal_text
 
 
 EXTENSIONS = {
@@ -111,7 +113,7 @@ def number_text(value):
     return format(Decimal(str(value)), "f")
 
 
-def excel_value(cell, is_key, date_kind):
+def excel_value(cell, is_key):
     value = cell.value
     if value is None:
         return ""
@@ -119,12 +121,6 @@ def excel_value(cell, is_key, date_kind):
         raise InputError(f"Formula or Excel error at {cell.coordinate}; supply verified values in this field.")
     if isinstance(value, str):
         return value
-    if isinstance(value, datetime):
-        if date_kind(cell.number_format) == "date" and value.time() == time.min:
-            return value.date().isoformat()
-        return value.isoformat()
-    if isinstance(value,(date,time)):
-        return value.isoformat()
     if isinstance(value, bool):
         if is_key:
             raise InputError(f"Boolean key at {cell.coordinate}; supply the intended identifier as text.")
@@ -165,7 +161,8 @@ def workbook(path, selector, needed, keys, scratch, cache):
         if any(c.data_type in ("f","e") for c in first[:len(header)]):
             raise InputError("XLSX requires literal text headers, not a formula or error")
         positions=[(i,h in keys) for i,h in enumerate(header) if h in needed]
-        def rows():
+        def rows(raw_rows):
+            raw_number, raw_cells = 0, {}
             for n,cells in enumerate(records,2):
                 if not any(c.value is not None for c in cells):
                     continue
@@ -173,11 +170,36 @@ def workbook(path, selector, needed, keys, scratch, cache):
                     raise InputError(f"XLSX row {n} contains values past the last named header")
                 result=[""]*len(header)
                 for i,key in positions:
-                    if i<len(cells):
-                        result[i]=excel_value(cells[i],key,is_datetime)
+                    if i >= len(cells):
+                        continue
+                    cell = cells[i]
+                    if not isinstance(cell.value, (date, time)):
+                        try:
+                            result[i] = excel_value(cell, key)
+                        except InputError as error:
+                            raise InputError(f"Excel sheet {title!r}, field {header[i]!r}: {error}") from error
+                        continue
+                    # openpyxl rounds numeric times to milliseconds. Read this cell's stored value.
+                    while raw_number < n:
+                        raw_number, raw_cells = next(raw_rows, (n, {}))
+                    try:
+                        storage_type, raw = raw_cells[i + 1]
+                        if raw is None or raw_number != n:
+                            raise ValueError("Missing stored timestamp")
+                        if storage_type == "d":
+                            result[i] = iso_excel_text(raw)
+                        elif storage_type == "n":
+                            kind = is_datetime(cell.number_format) or "datetime"
+                            result[i] = temporal_text(raw, kind, book.epoch.date(), "days", excel=True)
+                        else:
+                            raise ValueError("Unrecognized storage type for a timestamp")
+                    except (ValueError, KeyError, InvalidOperation, OverflowError) as error:
+                        raise InputError(f"Excel sheet {title!r}, field {header[i]!r}, cell {cell.coordinate}: {error}. Supply a verified ISO timestamp as text.") from error
                 yield n,result
-        yield header, rows(), {"format":"xlsx","sheet":title,"sha256":checksum,"hash_scope":"source_file_bytes",
-                               "reader":"openpyxl "+openpyxl.__version__}
+        # Open the second stream lazily, only if a selected column contains an Excel temporal.
+        with closing(raw_sheet_rows(snapshot, ws._worksheet_path, {i + 1 for i,_ in positions})) as raw:
+            yield header, rows(raw), {"format":"xlsx","sheet":title,"sha256":checksum,"hash_scope":"source_file_bytes",
+                                     "reader":"openpyxl "+openpyxl.__version__}
     except (BadZipFile, InvalidFileException, KeyError, ParseError) as error:
         raise InputError(f"Unable to read Excel workbook {path.name}: {error}") from error
     finally:

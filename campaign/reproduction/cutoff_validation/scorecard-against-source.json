@@ -5,5 +5,11 @@
     "decision group": 320,
     "campaign": 1
   },
-  "check": "Every in-band count, split by decision changed or retained, and every original decision-cell denominator reconciled to separately recounted CDS evidence."
+  "numeric_metrics_per_row": 11,
+  "numeric_values_checked": 3751,
+  "source_shards": 500,
+  "source_commit": "ebd2b8e57f26d5ecc879690c1f513e347ce013dc",
+  "source_manifest_sha256": "f75d8c848d1a285844d796d293eb7ae3b44bcbd8442d0d3282329332d07dc934",
+  "policy_snapshot_sha256": "7805e3388b5618e3e43a7225de3bdd95068574d3cab4499ec0fa16c4f645dafa",
+  "check": "Every measure in each decision pair and its portfolio and campaign totals reconciled to the pinned original application records and policy parameters."
 }

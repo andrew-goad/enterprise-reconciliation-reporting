@@ -8,6 +8,7 @@ from decimal import Decimal
 import json
 from pathlib import Path
 from urllib.parse import urlencode
+from opening_case import IDS, opening_case, opening_url
 from decision_groups.build_decision_groups import csv_rows
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import letter
@@ -107,7 +108,7 @@ with (dest / 'Decision_Group_Scorecard.csv').open('w', newline='', encoding='utf
     writer.writerows(cell_records)
 
 ink='#17363D'; grey='#46616A'; teal='#006E64'; pale='#EDF5F1'; rust='#95552C'; rule='#CFDCD9'; white='#FFFFFF'
-c=Canvas(str(dest/'CDS_Campaign_Scorecard.pdf'),pagesize=letter)
+c=Canvas(str(dest/'CDS_Campaign_Scorecard.pdf'),pagesize=letter,invariant=1)
 c.setTitle('Enterprise reconciliation tool | CDS campaign scorecard')
 c.setAuthor('Andrew Goad portfolio')
 def text(x,y,s,size=10,font='Helvetica',color=ink,right=False):
@@ -129,10 +130,12 @@ def header(page,title,kicker):
     line(38);text(40,23,'Credit Decisioning Strategy Simulator  /  Synthetic campaign',8,'Helvetica',grey);text(572,23,f'{page} / 4',8,'Helvetica',grey,True)
 def readable(n):return f'{n:,}'
 def dollars_m(amount):return f'{Decimal(amount)/Decimal(1000000):+,.2f}M'
-def pair_url(group, app=None):
+def pair_url(group, app=None, baseline=None, challenger=None):
     query = {'group': group}
     if app:
-        query['app'] = app
+        if not all_cells[group][baseline][challenger]['count']:
+            raise ValueError(f'No recorded decisions for {group} {baseline} to {challenger}')
+        query.update(app=app, filter='transition', **{'from': baseline, 'to': challenger})
     return 'https://andrew-goad.github.io/enterprise-reconciliation-reporting/#' + urlencode(query)
 def link(x,y,label,url):
     text(x,y,label,9,'Helvetica-Bold',teal)
@@ -153,24 +156,27 @@ stable = cells['COUNTEROFFER']
 cg02 = groups['CG02']
 root_url = 'https://andrew-goad.github.io/enterprise-reconciliation-reporting/'
 header(1,'Enterprise reconciliation tool','CDS SHOWCASE   /   CG02 BASELINE VS. GROWTH')
-block("Andrew used this tool to compare SAS datasets by a shared key. Follow a change from the portfolio to one application, then check the policy rule that produced it.",40,655,530)
-text(40,613,'Who gained an offer, and who lost one?',14,'Times-Bold')
-block(f"The baseline and growth policies evaluated the same {cg02['matched']:,} synthetic applications.",40,595,530,size=9.5)
-c.setFillColor(HexColor(pale));c.roundRect(40,538,532,54,4,fill=1,stroke=0)
-for x,n,label in [(53,cg02['gained'],'gained an offer'),(237,cg02['lost'],'lost an offer'),(420,cg02['net'],'net additional offers')]:
-    text(x,565,readable(n),22,'Times-Bold',teal);text(x,547,label,9,'Helvetica')
+block("Use this tool to compare two SAS datasets by a shared key. In this example, the key is the application ID. The bank wants to know who a policy change would actually move.",40,654,530,size=10,leading=14)
+case = opening_case(source_dir)
+text(40,607,'Two applicants at the same cutoff. Who moves?',18,'Times-Bold')
+y=block(f"Both applicants had debt payments equal to {case['dti']} of income. The Baseline decline floor was {case['floor']}. Raising it to {case['dti']} still declined both because equality triggered the rule. At {case['above']}, one application went to manual review. The other stayed declined because a higher-priority rule still applied.",40,585,530,size=10.5,leading=14)
+link(40,y-1, f'{IDS[0]} / moved to review',root_url+opening_url(IDS[0]))
+link(300,y-1, f'{IDS[1]} / remained declined',root_url+opening_url(IDS[1]))
 text(40,502,'Why did 1,410 counteroffers become full approvals?',19,'Times-Bold')
-y=block(f"Growth raised the maximum modeled default risk for a full approval from {risk_limits[0]} to {risk_limits[1]}. Of the {risk_total:,} counteroffers labeled elevated risk, {risk_alone:,} became eligible from that change alone. The other {risk_total-risk_alone:,} also needed a higher limit on debt relative to income, the loan amount, or both.",40,477,530,size=10.5,leading=15)
+risk_baseline = sum(pattern['count'] for cell in cells.values() for pattern in cell['reason_patterns']
+                    if pattern['baseline'] == 'COUNTEROFFER_ELEVATED_SYNTHETIC_RISK')
+y=block(f"Of the {risk_baseline:,} Baseline counteroffers citing elevated risk, {risk_total:,} became full approvals. Raising the approval risk ceiling from {risk_limits[0]} to {risk_limits[1]} was enough for {risk_alone:,} of these {risk_total:,}. The other {risk_total-risk_alone:,} also needed a higher limit on debt relative to income, the loan amount, or both.",40,477,530,size=10.5,leading=15)
 y=block(f"One auto applicant requested {usd(risk_example['requested_amount'],2)}. The same {Decimal(risk_example['estimated_default_probability']):.4%} risk estimate exceeded the old cutoff and passed the new one. The baseline rounded the counteroffer down to {usd(risk_example['baseline_offer'])}. Growth approved the request in full.",40,y-5,530,size=10.5,leading=15)
-link(40,y-5,'Inspect the loan and both policies',pair_url('CG02',upgrades['example_id']))
+link(40,y-5,'Inspect the loan and both policies',pair_url('CG02',upgrades['example_id'],'COUNTEROFFER','APPROVE'))
 line(354)
 text(40,331,'What happened to the other baseline counteroffers?',15,'Times-Bold')
 y=block(f"Of {review['baseline_count']:,} original counteroffers, {review['count']:,} moved to manual review, removing {usd(Decimal(review['baseline_cents']) / 100)} in proposed offers. Another {stable['count']:,} kept their counteroffer decision. Within that group {stable['principal_increased']:,} received more, adding {usd(Decimal(stable['delta_cents'])/100)} in principal.",40,310,530,size=10.4)
-link(40,y-4,'Inspect a move to review',pair_url('CG02',review['leading_reason']['app_id']))
-link(263,y-4,'Inspect a larger counteroffer',pair_url('CG02',stable['example_id']))
-line(218)
-text(40,190,'Run your own reconciliation',16,'Times-Bold')
-block('Start with two named SAS datasets, such as two monthly snapshots. The portable runner can also compare different source formats, such as an Excel worksheet and a SQLite table. The run guide includes examples and setup.',40,167,530,size=10.5)
+link(40,y-4,'Inspect a move to review',pair_url('CG02',review['leading_reason']['app_id'],'COUNTEROFFER','MANUAL_REVIEW'))
+link(263,y-4,'Inspect a larger counteroffer',pair_url('CG02',stable['example_id'],'COUNTEROFFER','COUNTEROFFER'))
+line(235)
+block(f"Across all {cg02['matched']:,} applications, {cg02['gained']:,} gained an offer and {cg02['lost']:,} lost one. Growth made {cg02['net']:,} more offers overall.",40,216,530,size=10,leading=14)
+text(40,176,'Run your own reconciliation',16,'Times-Bold')
+block('Start with two named SAS datasets, such as two monthly snapshots. The portable runner can also compare different source formats, such as an Excel worksheet and a SQLite table. The run guide includes examples and setup.',40,155,530,size=10,leading=14)
 link(40,104,'Open the run guide',root_url+'run-your-own.html')
 link(260,104,'Business requirements and validation',root_url+'documentation.html')
 link(40,80,'What did the 20 comparisons teach us?',root_url+'campaign-insights.html')
@@ -193,7 +199,7 @@ row = routing['examples']['expected_change']
 test = row['test']
 block(f"The rule changed what happened after a counteroffer failed. Recomputing eligibility from the original inputs identified {readable(expected)} applications before the outcomes were examined. The other {readable(counts['expected_no_change'])} were expected to keep their decision.",40,454,530)
 block(f"For one {usd(test['request'])} auto-loan request, the largest amount the risk limit supported was {usd(test['rounded_ceiling'])}. The policy required at least {usd(test['minimum_viable'])}. Both policies ruled out an offer. The baseline sent the case to review, and the challenger declined it.",40,394,530)
-link(40,340,'Inspect the auto-loan decision',pair_url('CG06',row['application_id']))
+link(40,340,'Inspect the auto-loan decision',pair_url('CG06',row['application_id'],row['observed_baseline'],row['observed_challenger']))
 line(324)
 featured = sizing['featured']
 old, new = featured['baseline'], featured['challenger']
@@ -212,7 +218,7 @@ for y,side,label,result in [(170,old,'Baseline','Review'),(148,new,'Challenger',
 line(138)
 cohort = sizing['totals']
 block(f"The minimum fell from {Decimal(old['floor_pct']):.0f}% to {Decimal(new['floor_pct']):.0f}% of the request. This offer cleared it by {usd(new['margin'],2)}. Across the portfolio, {cohort['gained_offer_both_tested']:,} of {cohort['gained_offer']:,} new offers went to applicants tested for a counteroffer under both policies. All {cohort['gain_new_offer_below_former_floor']:,} offers fell below the former minimum.",40,117,530,size=10,leading=15)
-link(40,68,'Inspect the personal-loan decision',pair_url('CG18',featured['application']))
+link(40,68,'Inspect the personal-loan decision',pair_url('CG18',featured['application'],old['observed_decision'],new['observed_decision']))
 c.showPage()
 
 short=['Baseline / tighter risk','Baseline / growth','Baseline / tighter affordability','Baseline / selective counteroffers','Baseline / product guardrails','Baseline / review reduction','Rates +200 bp / tighter affordability','Rates +300 bp / tighter affordability','Rates -200 bp / growth','Near-prime / tighter risk','Near-prime / selective counteroffers','Credit stress / tighter risk','Unsecured growth / product guardrails','Revolving expansion / product guardrails','High balance / selective counteroffers','Unsecured severity / product guardrails','Broad LGD stress / product guardrails','Baseline / counteroffer expansion','Near-prime / counteroffer expansion','High balance / counteroffer expansion']

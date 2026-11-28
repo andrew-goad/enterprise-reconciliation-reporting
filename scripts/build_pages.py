@@ -59,7 +59,9 @@ def assemble(campaign,assets,output):
         if text.count(portable_link)!=1: raise ValueError('Expected the detached guide to link to the full distribution')
         text=text.replace(portable_link,f'{anchor} href="{whole_kit}"')
         pos=text.index('</a>',text.index(anchor))+len('</a>')
-        guide.write_text(text[:pos]+' · <a href="SHA256SUMS.txt">Verify downloads (SHA-256)</a>'+text[pos:],encoding='utf-8')
+        # The published guide must have the same bytes on Windows and POSIX.
+        guide.write_text(text[:pos]+' · <a href="SHA256SUMS.txt">Verify downloads (SHA-256)</a>'+text[pos:],
+                         encoding='utf-8',newline='\n')
         (staging/'.nojekyll').touch()
         if output.exists(): output.rmdir()
         staging.rename(output)

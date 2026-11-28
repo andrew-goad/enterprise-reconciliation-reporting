@@ -9,6 +9,9 @@ import io
 import json
 from pathlib import Path, PurePosixPath
 import re
+import subprocess
+import sys
+import tempfile
 import zipfile
 
 NATIVE="native-sas-review.zip"
@@ -26,6 +29,36 @@ def require(ok,reason):
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
+
+def site_inventory(root):
+    """Include every published file, including .nojekyll and the rewritten guide."""
+    require(root.is_dir() and not root.is_symlink(), f"Expected a Pages directory: {root}")
+    result = {}
+    for path in root.rglob("*"):
+        name = path.relative_to(root).as_posix()
+        require(not path.is_symlink(), f"Unexpected link in Pages: {name}")
+        if path.is_dir():
+            continue
+        require(path.is_file(), f"Unexpected non-file in Pages: {name}")
+        result[name] = digest(path.read_bytes())
+    return result
+
+def verify_pages_tree(repo, assets, site):
+    with tempfile.TemporaryDirectory() as tmp:
+        assembled = Path(tmp) / "site"
+        subprocess.run([sys.executable, "-B", str(repo / "scripts/build_pages.py"),
+                        "--campaign", str(repo / "campaign"), "--assets", str(assets),
+                        "--output", str(assembled)], capture_output=True, text=True, check=True)
+        expected = site_inventory(assembled)
+    # The artifact a visitor opens and the tracked Pages snapshot must both
+    # reproduce from the campaign and sealed downloads.
+    for root in dict.fromkeys([(repo / "site").resolve(), site.resolve()]):
+        actual = site_inventory(root)
+        differences = sorted(name for name in actual.keys() | expected.keys()
+                             if actual.get(name) != expected.get(name))
+        require(not differences, f"Pages tree differs at {root}: {', '.join(differences)}")
+    manifest = "".join(f"{expected[name]}  {name}\n" for name in sorted(expected))
+    return {"files": len(expected), "sha256": digest(manifest.encode("utf-8"))}
 
 def parse_digests(raw):
     result={}
@@ -91,6 +124,7 @@ def check_release(assets,repo=None,site=None):
         for filename,data in (blob|{SHA:(assets/SHA).read_bytes()}).items():
             require((site/filename).read_bytes()==data,f"Pages asset differs from release: {filename}")
     return {'proposed_version':'1.1.0','release_assets':expected,'zip_members_excluding_manifests':{name:len(checks) for name,checks in inventories.items()},
+            'complete_site': verify_pages_tree(repo, assets, site) if repo and site else None,
             'repo_copies_checked':repo is not None,'site_copies_checked':site is not None,'nested_assets_checked':6, 'result':'pass'}
 
 if __name__=='__main__':

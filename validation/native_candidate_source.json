@@ -1,8 +1,8 @@
 {
   "kind": "source structure only; SAS was not executed",
   "historical_sha256": "a9d4c90d74fcc0cdeb924268a78f909330397ce47683a5ee1906a712a94ab49e",
-  "candidate_sha256": "bdb406e20a80fcbc05b5995304f5d2d09d8789aa07d33458eb54aa1dbadfe59c",
-  "fixture_sha256": "a4e54409414094b9c68308c44f183753913b8a58191b103fc4e2a1f09b408ef6",
+  "candidate_sha256": "04b878cfe5bef026ba44abb62dab3b09beec09c0177f79cd5722872d9a5a4b48",
+  "fixture_sha256": "31d1ff3be42e07440fe5e4e29de035073f3d2ba17ce78342a6edb2f3e0510f3f",
   "checks": {
     "pinned_source_sha256": true,
     "public_entry_point": true,
@@ -17,6 +17,9 @@
     "explicit_missing_comparison": true,
     "full_char_comparison_precedes_display": true,
     "full_denominator_from_both_keys": true,
+    "all_four_value_stacks_have_explicit_col_prefix": true,
+    "licensed_fixture_checks_name_payload_and_schema": true,
+    "licensed_fixture_reopens_filed_sample": true,
     "paired_wide_prefixes": true,
     "unique_policy_and_key_guards": true,
     "fresh_default_lib_and_dedicated_lib_in_harness": true,

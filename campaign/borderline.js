@@ -40,10 +40,13 @@
         .map(g=>({side,run,gate:g,measure:pair.gates.find(x=>x.side===side&&x.parameter===g.parameter)}));
     });
   }
+  function qualifies(gate,seq,outcome,selected){
+    return (selected==="all"||outcome===selected)&&bit(gate,seq);
+  }
   function matcher(group,options){
     const opts={...defaults,...options};const gates=entries(group,opts);
     return (_mask,before,after,seq)=>gates.some(({side,gate})=>
-      (opts.outcome==="all"||opts.outcome===(side==="baseline"?before:after))&&bit(gate,seq));
+      qualifies(gate,seq,side==="baseline"?before:after,opts.outcome));
   }
   const metricCases=g=>[...Object.values(g.neighbors),...g.demonstrations].filter(Boolean);
   function navButton(label,handler){
@@ -94,15 +97,20 @@
         ["Decline · exact cutoff","inside","decline_min_dti","DECLINE","APP-00010660","challenger"],
         ["Decline · hard stop","inside","decline_min_dti","DECLINE","APP-00007635"]];
       for(const [label,scope,rule,outcome,id,side="baseline"] of demos)row.append(navButton(label,()=>chosenScope({scope},side,rule,outcome,id)));
-      box.append(lab,row);
+      box.append(lab,text("p","Each worked example opens its own policy, cutoff and outcome."),row);
     } else {
       const row=text("div",null,"border-examples");const added=new Set();
-      const accept=matcher(group,opts);
-      for(const {side,measure} of entries(group,opts)){
+      // A case can qualify under both policies. Offer a replay only for the same
+      // policy and cutoff that supplied the original outcome and the actual probe.
+      for(const {side,gate,measure} of entries(group,opts)){
         for(const item of metricCases(measure)){
           const outcome=item[side+"_decision"],seq=Number(item.id.slice(4));
-          if(!added.has(outcome)&&item.decision_changes_across_gate&&accept(null,item.baseline_decision,item.challenger_decision,seq)){
-            added.add(outcome);row.append(navButton(labels[outcome]+" · "+item.id,()=>onRecord(item.id)));
+          if(!added.has(outcome)&&item.decision_changes_across_gate&&qualifies(gate,seq,outcome,opts.outcome)){
+            added.add(outcome);
+            const button=navButton(labels[outcome]+" · "+item.id,()=>onRecord(item.id));
+            button.dataset.side=side;button.dataset.rule=gate.parameter;
+            button.title=sides[side]+" · "+names[gate.parameter];
+            row.append(button);
           }
         }
       }
@@ -144,7 +152,7 @@
     const opts=options(),pair=pairs.get(group),id=record.applicationId,seq=Number(id.slice(4)),cleared=opts.scope==="cleared";
     const original={baseline:record.baseline.outcome,challenger:record.challenger.outcome};
     const all=entries(group,opts);
-    const matches=all.filter(({side,gate})=>bit(gate,seq)&&(opts.outcome==="all"||opts.outcome===original[side]));
+    const matches=all.filter(({side,gate})=>qualifies(gate,seq,original[side],opts.outcome));
     const matched=matches.length>0;
     $("border-record-summary").textContent=matched?
       `${id} meets this selection on ${matches.length} policy ${matches.length===1?"cutoff":"cutoffs"}. The recorded decisions were ${labels[original.baseline].toLowerCase()} under baseline and ${labels[original.challenger].toLowerCase()} under challenger.`:

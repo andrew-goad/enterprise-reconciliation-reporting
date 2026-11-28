@@ -1,11 +1,12 @@
 {
   "pass": true,
   "numbers": {
+    "numeric_values_checked": 3751,
     "checked_portfolios": 20,
     "checked_decision_cells": 320,
     "scorecard_rows": 341,
     "direct_source_comparisons": 1000000,
-    "original_source_gate_counts_sha256": "73ead89d5457eb9dbe2322e1ce41c0244c0478d274ca2abd633931d6568568fc",
+    "original_source_gate_counts_sha256": "428bc091183b091aa53353703ae23644d02f5c22c3a03ca29a7c4703e3fcefc9",
     "actual_decision_reason_control_groups": [
       "CG01",
       "CG03",
@@ -30,6 +31,7 @@
     }
   },
   "visitor_walkthrough": {
+    "rendered_in_band_side_splits": 131,
     "viewport": [
       390,
       844

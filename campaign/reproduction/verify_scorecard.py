@@ -18,10 +18,30 @@ def main():
     for label in ["Enterprise reconciliation tool", "CG02", "SAS datasets", "1,410", "989", "779", "210", "8% to 10%", "9.2388%", "$40,245.87", "$40,000", "1,476", "19,067", "$81,625,000", "16,181", "8,808","$65,916,500", "Run your own reconciliation"]:
         if label not in cover:
             raise ValueError(f"Missing cover content: {label}")
+    flat = " ".join(cover.split())
+    for phrase in ("Two applicants at the same cutoff", "Baseline decline floor was 60.00%",
+                   "60.01% still declined both because equality", "At 60.02%, one application went to manual review",
+                   "APP-00010877 / moved to review", "APP-00007635 / remained declined",
+                   "3,853 Baseline counteroffers citing elevated risk, 989 became full approvals",
+                   "was enough for 779 of these 989"):
+        if phrase not in flat:
+            raise ValueError(f"Missing or inaccurate opening evidence in PDF: {phrase}")
+    if flat.index("Two applicants") > flat.index("Why did 1,410"):
+        raise ValueError("The two-applicant decision should open the scorecard")
     def links(page):
         return [str(r.get_object()["/A"]["/URI"]) for r in page.get("/Annots",[]) if "/A" in r.get_object() and "/URI" in r.get_object()["/A"]]
     study="https://andrew-goad.github.io/enterprise-reconciliation-reporting/"
-    expected_cover={study+"#group=CG02&app=APP-00000011",study+"#group=CG02&app=APP-00000034",study+"#group=CG02&app=APP-00000001",study+"run-your-own.html",study+"documentation.html",study+"campaign-insights.html"}
+    expected_cover={study+"run-your-own.html",study+"documentation.html",study+"campaign-insights.html"}
+    for app in ('APP-00010877', 'APP-00007635'):
+        expected_cover.add(f'{study}#group=CG02&filter=borderline&side=baseline&rule=decline_min_dti&scope=inside&app={app}')
+    for app,outcome in [('APP-00000011','APPROVE'),('APP-00000034','MANUAL_REVIEW'),('APP-00000001','COUNTEROFFER')]:
+        expected_cover.add(f'{study}#group=CG02&app={app}&filter=transition&from=COUNTEROFFER&to={outcome}')
+    expected_audit={
+        study+"#group=CG06&app=APP-00000039&filter=transition&from=MANUAL_REVIEW&to=DECLINE",
+        study+"#group=CG18&app=APP-00040465&filter=transition&from=MANUAL_REVIEW&to=COUNTEROFFER",
+    }
+    if set(links(pdf.pages[1]))!=expected_audit:
+        raise ValueError("Audit borrower links differ from their recorded transitions")
     if set(links(pdf.pages[0]))!=expected_cover:
         raise ValueError("Scorecard cover links changed")
     rows=json.loads((kit/"campaign.json").read_text())["groups"]

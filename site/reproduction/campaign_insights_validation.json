@@ -1,4 +1,22 @@
 {
+  "cap_counts": {
+    "campaign_sufficient": 50150,
+    "campaign_unique": 50023,
+    "CG14": {
+      "sufficient": 7409,
+      "unique": 7406,
+      "unique_exact_with_label_alternative": 462
+    }
+  },
+  "first_case_native_rows_checked": 6,
+  "CG04_two_independent_singletons": [
+    [
+      "requested payment limits"
+    ],
+    [
+      "product amount limit"
+    ]
+  ],
   "portfolios": 20,
   "policy_families": 7,
   "exact_portfolio_principal_bridges": 20,
@@ -8,6 +26,10 @@
     1440
   ],
   "download_hash_at_every_width": "verified",
+  "verified_downloads": [
+    "Campaign_Insights.csv",
+    "Borderline_Narrative_Scorecard.csv"
+  ],
   "high_balance_setting_combinations": 32,
   "high_balance_path_changes_checked": 3,
   "residual_case": "CG02 / APP-00000636"

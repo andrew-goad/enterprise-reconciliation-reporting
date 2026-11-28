@@ -16,7 +16,15 @@ Match two snapshots by a business key and follow a change from the portfolio to 
 | `Borderline_Narrative_Scorecard.csv` | Cutoff results and recorded movements for all 320 decision groups, 20 strategy comparisons and the campaign | Filter by reporting level before summing. Use the comparison-level counts for each policy pair. |
 | `SHA256SUMS.txt` | SHA-256 for each of the six assets above | From the download folder, run `Get-FileHash -Algorithm SHA256 .\CDS_Campaign_Reconciliation.zip` and match its digest to the entry for that name. |
 
-## What changed
+## What changed in the corrective candidate
+
+- The lead CG02 example follows two applications at 60.01% debt-to-income. The actual Baseline decline floor was 60.00%. Both declined at the equality test of 60.01%. At 60.02%, the application with the separate hard stop still declined and the other entered manual review.
+- The campaign findings now distinguish two product-cap counts. Changing only the cap reproduced the exact route and offer for 50,150 changed decisions. For 50,023 it was the only minimal explanation. The remaining 127 also had another sufficient explanation.
+- The cutoff explorer ties each suggested replay to the selected comparison, policy, measured rule and decision. Borrower-only links open the observed decision group. Qualification of the native SAS source still requires a licensed run.
+- The portable reader now protects timestamp identity when matching records or comparing tracked values. The operator guide explains how to supply a precise time when a source representation cannot be compared exactly.
+- The scorecard validation checks all 3,751 published numeric values against an independent application-level reconstruction. The six release downloads include the corrected tool, evidence and reading paths.
+
+## Included in this release
 
 - Select **Borderline decisions** in the application explorer to find records near an approval or decline rule. See how close the original input came to that policy’s limit and follow the controlled examples to see when changing a threshold moves a decision. In CG02, 3,589 of the 15,341 qualifying applications received different final decisions. The full offline kit includes the cases, a separate view of approvals that just cleared a review band, the campaign scorecard and the source controls.
 

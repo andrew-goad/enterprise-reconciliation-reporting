@@ -1,50 +1,76 @@
-"""Independently check the published cutoff scorecard against the original-shard recount."""
+"""Check every published numeric cell against the independently recounted CDS source."""
 import argparse
 import csv
 import json
+from collections import Counter
 from pathlib import Path
 
-def main():
-    cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("scorecard",type=Path)
-    cli.add_argument("raw_counts",type=Path)
-    cli.add_argument("campaign_summary",type=Path)
-    args=cli.parse_args()
-    counts=json.loads(args.raw_counts.read_bytes())
-    original=json.loads(args.campaign_summary.read_bytes())
-    groups={g["id"]:g for g in original["groups"]}
-    expected=counts["borderline_by_decision_transition"]
-    visited=set()
-    levels={}
-    with args.scorecard.open(encoding="utf-8-sig",newline="") as f:
-        for r in csv.DictReader(f):
-            def qty(*keys):
-                return int(next(r[key] for key in keys if key in r))
-            group=r["comparison"]
-            level=r["level"]
-            levels[level]=levels.get(level,0)+1
-            cell=(level, group,r["baseline"],r["challenger"])
-            if cell in visited: raise ValueError(f"Repeated level/case {cell}")
-            visited.add(cell)
-            if level=="decision group":
-                a,b=r["baseline"],r["challenger"]
-                total=expected[group][a+" -> "+b]
-                moved=total if a!=b else 0
-            elif level=="portfolio":
-                total=sum(expected[group].values())
-                moved=sum(n for k,n in expected[group].items() if len(set(k.split(' -> ')))>1)
-            elif level=="campaign":
-                total=sum(sum(v.values()) for v in expected.values())
-                moved=sum(n for v in expected.values() for k,n in v.items() if len(set(k.split(' -> ')))>1)
-            else: raise ValueError(f"Unexpected scorecard level {level}")
-            observed=(qty("in_tracked_band","in_band","affected"),qty("in_band_decision_changed","in_tracked_band_decision_changed","affected_moved"),qty("in_band_decision_held","in_band_decision_unchanged","affected_same"))
-            if observed!=(total,moved,total-moved):
-                raise ValueError(f"{cell} expected {(total,moved,total-moved)}, found {observed}")
-            if level=="decision group":
-                native=groups[group]["transitions"][a][b]
-                if qty("matched_application_comparisons","population")!=native:
-                    raise ValueError(f"Wrong original matrix denominator in {cell}")
-    if levels!={"portfolio":20,"decision group":320,"campaign":1}:
-        raise ValueError(levels)
-    print(json.dumps({"result":"pass","scorecard_rows":levels,"check":"Every in-band count, split by decision changed or retained, and every original decision-cell denominator reconciled to separately recounted CDS evidence."},indent=2))
-if __name__=="__main__": main()
+from verify_cutoff_membership import OUTCOMES, SCORECARD_COLUMNS
+
+ROW_KEY = ("level", "comparison", "baseline", "challenger")
+
+
+def validate_scorecard(scorecard, source, campaign):
+    """A balanced swap can preserve every margin, so compare each field in its own cell."""
+    source_cells = source["scorecard_by_decision_transition"]
+    groups = {g["id"]: g for g in campaign["groups"]}
+    if len(groups) != 20 or source_cells.keys() != groups.keys():
+        raise ValueError("Comparison identities differ between archived source and campaign")
+
+    expected = {}
+    grand = Counter()
+    for group, cells in source_cells.items():
+        portfolio = Counter()
+        if len(cells) != len(OUTCOMES) ** 2:
+            raise ValueError(f"{group} has incomplete source decision pairs")
+        for baseline in OUTCOMES:
+            for challenger in OUTCOMES:
+                values = cells[f"{baseline} -> {challenger}"]
+                if set(values) != set(SCORECARD_COLUMNS):
+                    raise ValueError(f"Incomplete source metrics for {group} {baseline} -> {challenger}")
+                if values["matched_application_comparisons"] != groups[group]["transitions"][baseline][challenger]:
+                    raise ValueError(f"Original matrix disagrees with source records for {group} {baseline} -> {challenger}")
+                expected["decision group", group, baseline, challenger] = values
+                portfolio.update(values)
+        expected["portfolio", group, "", ""] = portfolio
+        grand.update(portfolio)
+    expected["campaign", "all 20 comparisons", "", ""] = grand
+
+    levels = Counter()
+    visited = set()
+    with scorecard.open(encoding="utf-8-sig", newline="") as handle:
+        rows = csv.DictReader(handle)
+        if tuple(rows.fieldnames or ()) != (*ROW_KEY, *SCORECARD_COLUMNS):
+            raise ValueError("Unexpected scorecard header")
+        for row in rows:
+            key = tuple(row[name] for name in ROW_KEY)
+            if key not in expected or key in visited or None in row:
+                raise ValueError(f"Unexpected, repeated or malformed row {key}")
+            for name in SCORECARD_COLUMNS:
+                value = int(row[name])
+                if value != expected[key][name]:
+                    raise ValueError(f"{key} {name}: source={expected[key][name]}, scorecard={value}")
+            visited.add(key)
+            levels[key[0]] += 1
+    if visited != expected.keys():
+        raise ValueError(f"Missing scorecard row(s): {sorted(expected.keys() - visited)}")
+    return {
+        "result": "pass", "scorecard_rows": dict(levels),
+        "numeric_metrics_per_row": len(SCORECARD_COLUMNS),
+        "numeric_values_checked": len(visited) * len(SCORECARD_COLUMNS),
+        "source_shards": source["shards"], "source_commit": source["cds_commit"],
+        "source_manifest_sha256": source["source_manifest_sha256"],
+        "policy_snapshot_sha256": source["policy_snapshot_sha256"],
+        "check": "Every measure in each decision pair and its portfolio and campaign totals reconciled to the pinned original application records and policy parameters."
+    }
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("scorecard", type=Path)
+    cli.add_argument("raw_counts", type=Path)
+    cli.add_argument("campaign_summary", type=Path)
+    args = cli.parse_args()
+    result = validate_scorecard(args.scorecard, json.loads(args.raw_counts.read_bytes()),
+                                json.loads(args.campaign_summary.read_bytes()))
+    print(json.dumps(result, indent=2))

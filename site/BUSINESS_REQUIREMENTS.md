@@ -26,6 +26,17 @@
 | BR-16 · Investigate an application near a policy cutoff | Identify the comparison, policy side, rule, unit and eligible search population. Count a matching application once in its comparison when any selected threshold meets its archived policy band. Test membership with unrounded values and filter by the decision from the same policy side. Preserve ties, indicate equality and show the recorded decision. Hold the application and other settings fixed when changing one cutoff. Record the outcome even when another rule keeps the decision in place. | the **Borderline decisions** filter in `campaign.html`, `reproduction/cutoff_cases.json` and the source-replay and control procedures in `CUTOFF_CASES.md`. |
 | BR-17 · Explain nearness at each reporting level | Identify the application’s policy side, rule and evidence. Carry the count of qualifying records and their observed decision changes into each decision group, comparison and the campaign. Count a pair once per level. Track approvals just outside their previous review bands separately, retain overlaps, include empty cells, and reserve policy attribution for individually tested rule changes. | `Borderline_Narrative_Scorecard.csv` has 320 decision groups, 20 comparison totals and one campaign total. Use the interactive application and campaign findings, then confirm the archived totals as described in `CUTOFF_CASES.md`. |
 
+## Corrective acceptance criteria
+
+| Requirement | Acceptance |
+| --- | --- |
+| Preserve a time used as business data or as part of a key | When a stored timestamp differs, the tracked value must change or the two composite keys must remain distinct. Where the comparison cannot preserve exact identity, report the field and stop before installing output. |
+| Link each borrower to the relevant evidence | A suggested controlled replay must match every selected policy dimension. Opening a borrower by ID alone selects its actual transition. An explicit, intentional filter remains available. |
+| Identify the policy and what the replay established | Cite the recorded threshold separately from tested alternatives. Distinguish a setting that suffices alone from the only minimal sufficient setting and name the denominator of each count. |
+| Check the whole scorecard | All eleven counts on all 341 rows must match independent application-level evidence. A balanced change between policy sides must fail validation. |
+| Qualify the native SAS producer | Input fields named `_NAME_` must preserve the ordinary value comparisons. The driver must accept only producer success and a single corresponding installed receipt for the intended invocation. |
+| Provide the same exhibits in GitHub Pages and the offline kit | GitHub calls to action point to the Pages routes. The extracted copy keeps local files and navigation. |
+
 ## Counting contracts
 
 - **Campaign unit.** One application under one registered baseline/challenger comparison. The twenty 50,000-application comparisons represent one million paired observations. An application can appear in several experiments.

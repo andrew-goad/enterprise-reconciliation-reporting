@@ -2,11 +2,13 @@
 
 [What did the 20 comparisons teach us?](campaign-insights.html) Compare the portfolio dollar changes and the application-level policy explanations side by side.
 
-Start with [the 1,410 counteroffers that became full approvals under CG02](campaign.html#group=CG02&cell=COUNTEROFFER%2FAPPROVE). The two strategies evaluated the same borrowers. Growth changed how much modeled risk it would accept on a full request, raised its debt-to-income limit, and raised its maximum loan sizes. Those settings affected different applicants in different combinations.
+Two CG02 applicants each had debt payments equal to 60.01% of income. The recorded Baseline decline floor was 60.00%. At a floor of 60.01%, equality still declined both. Moving only that floor to 60.02% sent APP-00010877 to manual review. APP-00007635 remained declined under a higher-priority rule. [Compare the two applicant replays](campaign-insights.html#opening-probes).
+
+Next, inspect [the 1,410 counteroffers that became full approvals under CG02](campaign.html#group=CG02&cell=COUNTEROFFER%2FAPPROVE). The two strategies evaluated the same borrowers. Growth changed how much modeled risk it would accept on a full request, raised its debt-to-income limit, and raised its maximum loan sizes. Those settings affected different applicants in different combinations.
 
 For [one auto-loan applicant](campaign.html#group=CG02&app=APP-00000011), the default-risk estimate was 9.2388%. It exceeded the baseline's 8% limit and qualified under growth's 10% limit. The baseline sent the request through counteroffer sizing, which rounded $40,245.87 down to $40,000. Growth approved the full $40,245.87. The applicant's modeled risk and income stayed the same.
 
-Of 989 baseline counteroffers labeled “elevated risk,” **779 qualified when only the risk limit changed**. Of the other 210, **180** also needed the higher debt-to-income limit (43% to 46%), **28** also needed the higher product amount limit, and **two** needed all three. These counts include the policy's review bands around each limit. An applicant close enough to a cutoff could still be sent to review. [Check the inputs and rule replay](reproduction/cg02_drivers.json).
+Of the 3,853 Baseline counteroffers citing elevated risk, 989 became full approvals. **For 779 of those 989, changing only the risk limit was enough.** Of the other 210, **180** also needed the higher debt-to-income limit (43% to 46%), **28** also needed the higher product amount limit, and **two** needed all three. These counts include the policy's review bands around each limit. An applicant close enough to a cutoff could still be sent to review. [Check the inputs and rule replay](reproduction/cg02_drivers.json).
 
 In the same portfolio, 1,476 of 19,067 baseline counteroffers moved to review and lost $81,625,000 in simulated offers. Another 16,181 remained counteroffers, yet 8,808 received a larger amount. Select either cell to see the underlying policy settings, recorded reasons and applications.
 

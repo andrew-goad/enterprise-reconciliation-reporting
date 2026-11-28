@@ -29,6 +29,18 @@ if ($verified.Count -ne $expectedPairs.Count -or (Compare-Object $expectedPairs 
 
 Substitute the actual candidate source and SAS executable paths. Keep the generated directory and normal SAS WORK on volumes with enough free space for the full execution. For a bounded first run, create a separate output directory with `--group CG02`. The script accepts a repeated `--group` option and never overwrites an existing prep directory.
 
-Preparation verifies the pinned manifest digest, every compressed shard, sequential complete application IDs, registered pairings, common source identity and exported field schema. It emits one typed CSV per selected run, one sparse expected change-bitmask file per pair, execution provenance, and a pair-specific output directory. The SAS program checks 50,000 consecutively keyed rows per side and submits the ten native columns to the supplied macro. It verifies each emitted before/after value against the corresponding input, rejects duplicate reported cells and compares the complete set of differing application-field pairs with the independent expected masks. The masks also cover the negative case in which no output fields changed. The native macro's own output datasets remain in each pair's results folder.
+Preparation verifies the pinned manifest digest, every compressed shard, sequential complete application IDs, registered pairings, common source identity and exported field schema. It emits one typed CSV per selected run, one sparse expected change-bitmask file per pair, execution provenance, and a pair-specific output directory. The SAS program checks 50,000 consecutively keyed rows per side and submits the ten native columns to the supplied macro. It verifies each emitted before/after value against the corresponding input, rejects duplicate reported cells and compares the complete set of differing application-field pairs with the independent expected masks. The masks also cover the negative case in which no output fields changed. Before issuing a pair verification, the driver now requires the producer's final `SUCCESS`, a fresh nonblank return token and exactly one installed receipt. It matches the token, source tables, business key, both input counts, matched count and actual number of discrepancy rows. Reusing an earlier pair's token stops the batch. A verified log line includes the installed run ID. The native macro's own output datasets remain in each pair's results folder.
 
 All twenty pair preparations were exercised in this review. A licensed native SAS runtime was unavailable. Reading the full database schema or validating source fields outside the public full lookup requires the appropriate exported data and a deliberately extended field contract.
+
+
+## Check how a failed publication is handled
+
+From this adapter's directory, point to the unmodified candidate macro and use a new output directory. The controls use synthetic 50,000-row files with one known changed cell. They leave all campaign data untouched.
+
+```powershell
+py -3.12 .\qualification_receipt_controls.py $env:ERR_MACRO_FILE .\receipt-controls --sas 'C:\Program Files\SASHome\SASFoundation\9.4\sas.exe'
+if ($LASTEXITCODE -ne 0) { throw 'Inspect receipt-controls and its native logs.' }
+```
+
+The genuine producer must verify its pair. Seven altered producer copies test a rejected final status, a blank return token, a missing receipt, a mismatched token, an extra receipt row, incorrect counts and a token reused across two pairs. Each altered copy must halt at the expected check. Save the eight batch logs and `results.json`. Omitting `--sas` prepares the control inputs and modified copies only. Use a new output directory for licensed execution.

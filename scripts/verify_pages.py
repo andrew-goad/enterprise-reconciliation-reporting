@@ -58,7 +58,12 @@ def static_test(root):
            for annot in page.get('/Annots',[]) if annot.get_object().get('/A',{}).get('/URI')]
     for url in links:
         check(url.startswith(BASE),url);local_path(BASE,url,root)
-    check(len(links)==len(set(links))==28,'PDF destinations')
+    check(len(links)==len(set(links))==30,'PDF destinations')
+    cutoffs = [urlsplit(url).fragment for url in links if 'filter=borderline' in url and '&app=' in url]
+    expected_cutoff_apps = {'APP-00010877', 'APP-00007635'}
+    check(len(cutoffs) == len(expected_cutoff_apps) and
+          {parse_qs(fragment).get('app', [''])[0] for fragment in cutoffs} == expected_cutoff_apps,
+          'PDF cutoff examples')
     def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
     manifest={}
     for line in (root/'SHA256SUMS.txt').read_text(encoding='utf-8').splitlines():

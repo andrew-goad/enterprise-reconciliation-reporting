@@ -9,6 +9,8 @@ import gzip
 from hashlib import sha256
 import json
 from struct import iter_unpack
+
+from opening_case import opening_case, opening_html
 from pathlib import Path
 
 parser = argparse.ArgumentParser(description=__doc__)
@@ -198,6 +200,7 @@ if template.count("__DATA__") != 1:
     raise ValueError("Missing or repeated data placeholder")
 if template.count("__POLICY_EXPLAINER__") != 1:
     raise ValueError("Missing or repeated policy explanation script.")
+template = template.replace("__OPENING_CASE__", opening_html(opening_case(build)))
 page = template.replace("__POLICY_EXPLAINER__", explainer).replace("__DATA__", payload_json)
 # Keep saved campaign URLs working alongside the tool's main entry point.
 for name in ("index.html", "campaign.html"):

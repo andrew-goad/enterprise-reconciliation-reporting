@@ -18,6 +18,9 @@ def main() -> None:
     labels = set(re.findall(r"^\s*%(\w+):", code, re.M))
     gotos = set(re.findall(r"%goto\s+(\w+)", code))
     outputs = sorted(set(re.findall(r"\b(recon_[a-z][a-z0-9_]+)", code)))
+    ordinary = re.findall(r"proc transpose data=&_stage\.\._([ab]_(?:num|char))_keep[^;]*;", code)
+    fixed = re.findall(r"proc transpose data=&_stage\.\._([ab]_(?:num|char))_keep\s+"
+                       r"out=&_stage\.\._\1_long\s+name=name\s+prefix=col;", code)
     checks = {
         "pinned_source_sha256": hashlib.sha256(original.read_bytes()).hexdigest() == historical_digest,
         "public_entry_point": "%macro dataset_reconciliation_report(" in code,
@@ -32,6 +35,15 @@ def main() -> None:
         "explicit_missing_comparison": code.index("if missing(valuea) or missing(valueb)") < code.index("_absdiff=abs(valuea-valueb)"),
         "full_char_comparison_precedes_display": code.index("if _a ne _b then do;") < code.index("valuea_c=substrn(raw_a"),
         "full_denominator_from_both_keys": "if ina and inb;" in code and "as n_matched_keys" in code,
+        "all_four_value_stacks_have_explicit_col_prefix": len(fixed) == len(ordinary) == 4
+            and set(fixed) == {"a_num", "b_num", "a_char", "b_char"},
+        "licensed_fixture_checks_name_payload_and_schema": all(label in spec for label in (
+            "one-sided _name_ schema", "one-sided _name_ preserves known-to-missing amount",
+            "one-sided _name_ preserves character change", "common _name_ retained as payload",
+            "common _name_ preserves numeric change", "common _name_ preserves character change",
+            "real col1 retained as payload")),
+        "licensed_fixture_reopens_filed_sample": "proc import datafile=" in spec
+            and "filed detail identifies a genuine reported cell" in spec,
         "paired_wide_prefixes": "prefix=a_" in code and "prefix=b_" in code,
         "unique_policy_and_key_guards": "count(*)-count(distinct upcase_name)" in code and "nodupkey dupout=" in code,
         "fresh_default_lib_and_dedicated_lib_in_harness": "da=work.a,db=work.b,keys=loan_id customer_id" in spec and "outlib=errqa" in spec,

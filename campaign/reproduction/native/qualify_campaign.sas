@@ -57,18 +57,49 @@ options errorabend source source2;
     %end;
 %mend;
 
+/* Every verified pair must have its own producer-issued token in this session. */
+data work.campaign_verified_receipts;
+    length group_id $4 run_id $32;
+    stop;
+run;
+
 %macro qualify_pair(group, baseline, challenger);
-    %local i name numeric invalid expected_diff;
+    %local i name numeric invalid expected_diff receipt_rows receipt_matches reused detail_rows;
     /* Each pair has its own new output folder and hence its own output libref. */
     libname cgout "&root/results/&group";
-    %if %sysfunc(exist(cgout.recon_final_report)) %then %stop_run(&group has prior native outputs);
+    %if %sysfunc(exist(cgout.recon_final_report)) or %sysfunc(exist(cgout.recon_run_metadata)) %then %stop_run(&group has prior native outputs);
     %read_side(&baseline, left);
     %read_side(&challenger, right);
+    /* Clear the prior return values so a producer that forgets to set either
+       cannot inherit success from another pair. */
+    %global DRR_STATUS DRR_RUN_ID;
+    %let DRR_STATUS=;
+    %let DRR_RUN_ID=;
     %dataset_reconciliation_report(dA=work.cds_left, dB=work.cds_right,
         keys=application_id, outlib=cgout, check_keys_unique=YES, add_wide_view=NO,
         add_numeric_deltas=NO, longvals_enable=NO, export_csv=NO);
+    %if %superq(DRR_STATUS) ne SUCCESS %then %stop_run(&group producer did not return SUCCESS);
+    %if not %length(%superq(DRR_RUN_ID)) %then %stop_run(&group producer returned no run ID);
+    %if not %sysfunc(exist(cgout.recon_run_metadata)) %then %stop_run(&group installed receipt is missing);
     %if &syscc>4 or not %sysfunc(exist(cgout.recon_final_report)) %then
         %stop_run(&group native macro output unavailable);
+    /* A correct detail table alone cannot establish that publication finished.
+       Require one installed row for this invocation and these two input tables. */
+    proc sql noprint;
+        select count(*) into :detail_rows trimmed from cgout.recon_final_report;
+        select count(*),
+               count(case when run_id=symget('DRR_RUN_ID')
+                               and upcase(dA)='WORK.CDS_LEFT' and upcase(dB)='WORK.CDS_RIGHT'
+                               and upcase(strip(keys))='APPLICATION_ID'
+                               and rows_A=50000 and rows_B=50000 and matched_keys=50000
+                               and discrepancy_rows=&detail_rows then 1 end)
+            into :receipt_rows trimmed, :receipt_matches trimmed from cgout.recon_run_metadata;
+        select count(*) into :reused trimmed from work.campaign_verified_receipts
+            where upcase(run_id)=upcase(symget('DRR_RUN_ID'));
+    quit;
+    %if &syscc>4 or &sqlrc ne 0 %then %stop_run(&group receipt could not be verified);
+    %if &receipt_rows ne 1 or &receipt_matches ne 1 %then %stop_run(&group installed receipt disagrees);
+    %if &reused ne 0 %then %stop_run(&group run ID already verified for a prior pair);
     /* Confirm the field list and the reported A and B values on *every* native
        result. A blank amount for review and a zero amount for decline differ. */
     proc sql noprint;
@@ -118,7 +149,12 @@ options errorabend source source2;
     run;
     %let expected_diff=&sysinfo;
     %if &expected_diff ne 0 or &syscc>4 %then %stop_run(&group native result differs from cell controls);
-    %put NOTE: CAMPAIGN PAIR VERIFIED &group &baseline &challenger;
+    proc sql;
+        insert into work.campaign_verified_receipts
+            select "&group", run_id from cgout.recon_run_metadata;
+    quit;
+    %if &syscc>4 or &sqlrc ne 0 %then %stop_run(&group could not record verified run ID);
+    %put NOTE: CAMPAIGN PAIR VERIFIED &group &baseline &challenger run_id=&DRR_RUN_ID;
     libname cgout clear;
 %mend;
 %include "&root/pairs.sas";

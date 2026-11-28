@@ -121,6 +121,20 @@ Open mixed-results/report.html. The group totals reproduce the CSV sample. In pa
 
 For a tab-delimited baseline, replace the workbook path with operator/example/baseline.tsv and remove --baseline-sheet Applications. Keep the SQLite table selection. Choose a fresh output folder, such as ./tsv-results. This comparison uses standard Python.
 
+### Compare records identified by a timestamp
+
+If the account and timestamp together identify a transaction, put both fields in `keys`. Two distinct times then produce one record on each side. If a stable transaction ID identifies the record and the time can change, put the ID in `keys` and the timestamp in `fields`. The same pair then produces one matched record with a field change.
+
+For example, a SAS transaction at `12:00:00.250000` and another at `12:00:00.750000` may both display as noon. The operator reads the underlying seconds for recognized SAS date, time and datetime formats. For an XPORT timestamp it also checks that the numeric reader retained the stored precision. An unsupported timestamp stops the run and identifies the affected field.
+
+Excel numeric dates use the workbook’s calendar and the day fraction saved in the worksheet. A displayed time of noon can retain a fraction shorter than a millisecond. For example, the stored serial `45554.50000000116` becomes `2024-09-19T12:00:00.000100224`. A literal text value stays exactly as supplied. When two systems store different precisions, agree on the intended unit before preparing the inputs. If your source system defines the authoritative event time, export its ISO text directly on both sides. Retain both source files and record any agreed rounding in the run evidence.
+
+To repeat the timestamp checks in the extracted kit, install the Excel and SAS readers above and run this command from the directory containing `operator`.
+
+```powershell
+py -3.12 -m unittest discover -s operator -p test_temporal_precision.py -v
+```
+
 ### Try the SAS transport example
 
 Once pyreadstat is installed, compare the included SAS transport member with the challenger CSV. The baseline is a genuine single-member version 8 transport. The member check verifies that you opened the intended table. The same field map applies to both sides.

@@ -68,6 +68,22 @@ options errorcheck=strict mprint;
         %str(variable='AMOUNT' and n_keys_differ=3 and abs(diff_rate-.30)<1e-10),1,Amount rate uses all ten eligible pairs);
     %require_rows(errqa.recon_final_summary_by_variable,
         %str(variable='NOTE' and n_keys_differ=1 and abs(diff_rate-.10)<1e-10),1,Note rate independent of one-row CSV cap);
+    /* Reopen the delivered file before the second run replaces it. The fixture
+       has no embedded line breaks, and the three summaries use the full input. */
+    proc import datafile="&audit_folder/recon_final_report.csv"
+        out=work.filed_sample dbms=csv replace;
+        getnames=yes; guessingrows=max;
+    run;
+    %require_rows(work.filed_sample,,1,Filed detail respects the one-row cap);
+    proc sql;
+        create table work.filed_sample_match as
+        select s.id from work.filed_sample as s inner join errqa.recon_final_report as d
+            on s.id=d.id and s.category=d.category and s.item=d.item;
+    quit;
+    %require_rows(work.filed_sample_match,,1,Filed detail identifies a genuine reported cell);
+    %require_rows(errqa.recon_run_metadata,
+        %str(csv_scope='SAMPLE' and discrepancy_rows=4 and matched_keys=10),
+        1,Sampling receipt retains full denominators);
     /* Output dictionary promises fields with A_ and B_ prefixes. */
     %require_rows(errqa.recon_final_wide_by_key,
         %str(id=5 and strip(A_AMOUNT)='100' and strip(B_AMOUNT)='125'),1,Wide output preserves each side);
@@ -159,6 +175,41 @@ options errorcheck=strict mprint;
     %require_rows(errqa.recon_char_long_values,%str(id=1 and substr(raw_b,206,1)='Z'),1,Complete character evidence survives);
     %require_rows(errqa.recon_wide_columns,%str(item='X'),1,Top-ranked field retained);
     %require_rows(errqa.recon_wide_columns,,1,Wide cap respected);
+    /* RC2: _NAME_ is a valid payload and can be one-sided. Its values must
+       neither name generated columns nor hide independent changed cells. */
+    data work.name_left;
+        length id amount 8 _NAME_ $8 note $8;
+        id=1; amount=100; _NAME_='SALES'; note='OPEN'; output;
+    run;
+    data work.name_right;
+        length id amount 8 note $8;
+        id=1; amount=.; note='HELD'; output;
+    run;
+    %DATASET_RECONCILIATION_REPORT(dA=work.name_left,dB=work.name_right,keys=id,outlib=errqa,add_wide_view=NO);
+    %if &DRR_STATUS ne SUCCESS %then %fail(One-sided _NAME_ payload rejected);
+    %require_rows(errqa.recon_vars_only_in_one,%str(name='_NAME_' and side='A_ONLY'),1,One-sided _NAME_ schema);
+    %require_rows(errqa.recon_final_report,
+        %str(id=1 and category='VALUE_DIFF' and item='AMOUNT' and strip(valueA)='100' and strip(valueB)='.'),
+        1,One-sided _NAME_ preserves known-to-missing amount);
+    %require_rows(errqa.recon_final_report,
+        %str(id=1 and category='VALUE_DIFF' and item='NOTE' and strip(valueA)='OPEN' and strip(valueB)='HELD'),
+        1,One-sided _NAME_ preserves character change);
+    data work.name_common_a;
+        set work.name_left;
+        length col1 $8;
+        _NAME_='COL1'; col1='ORIGINAL';
+    run;
+    data work.name_common_b;
+        set work.name_common_a;
+        amount=125; note='HELD'; _NAME_='NAME'; col1='REVISED';
+    run;
+    %DATASET_RECONCILIATION_REPORT(dA=work.name_common_a,dB=work.name_common_b,keys=id,outlib=errqa,add_wide_view=NO);
+    %if &DRR_STATUS ne SUCCESS %then %fail(Common _NAME_ payload rejected);
+    %require_rows(errqa.recon_final_report,%str(category='VALUE_DIFF'),4,Common _NAME_ full changed-cell count);
+    %require_rows(errqa.recon_final_report,%str(item='_NAME_' and strip(valueA)='COL1' and strip(valueB)='NAME'),1,Common _NAME_ retained as payload);
+    %require_rows(errqa.recon_final_report,%str(item='COL1' and strip(valueA)='ORIGINAL' and strip(valueB)='REVISED'),1,Real COL1 retained as payload);
+    %require_rows(errqa.recon_final_report,%str(item='NOTE' and strip(valueA)='OPEN' and strip(valueB)='HELD'),1,Common _NAME_ preserves character change);
+    %require_rows(errqa.recon_final_report,%str(item='AMOUNT' and strip(valueA)='100' and strip(valueB)='125'),1,Common _NAME_ preserves numeric change);
     data work.empty; set work.edge_a(obs=0); run;
     %DATASET_RECONCILIATION_REPORT(dA=work.empty,dB=work.edge_b,keys=id,outlib=errqa,add_wide_view=NO);
     %if &DRR_STATUS ne SUCCESS %then %fail(Empty A input rejected);

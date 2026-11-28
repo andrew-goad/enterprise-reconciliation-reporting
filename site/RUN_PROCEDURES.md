@@ -4,6 +4,8 @@ Andrew built this tool to compare SAS datasets. Match the same record in two ver
 
 The starter ZIP contains the operator and sample. In the full campaign kit, open run-your-own.html for the illustrated walkthrough. [Download the starter kit](https://andrew-goad.github.io/enterprise-reconciliation-reporting/reconciliation-starter.zip) · [See the sample report](https://andrew-goad.github.io/enterprise-reconciliation-reporting/sample-report/report.html).
 
+When transaction time distinguishes records, include the time in your business key. When you want to see which timestamps changed for an existing record, match on a stable ID and track the time as a value. For the portable operator, the [input guide](operator/OPERATOR.md) explains SAS and Excel precision and how an unsupported time is reported. In the native SAS report, time labels may display whole seconds. Inspect the numeric difference when auditing smaller intervals.
+
 ## Start with two SAS datasets
 
 Andrew used the original reconciliation macro with SAS datasets. In SAS, a table has a library and member name, such as WORK.A. You can pass two existing tables directly to the macro.

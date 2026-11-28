@@ -1,5 +1,17 @@
 # Enterprise Reconciliation Reporting · Validation record
 
+## v1.1.0 corrective build for owner review
+
+| Question | Evidence and acceptance rule |
+| --- | --- |
+| Could two transactions a fraction of a second apart merge? | The portable regressions exercise real SAS7BDAT and XPORT files and numeric Excel cells. Two records sharing a stable ID must produce a changed time. If that time is part of the composite key, the two sides must appear separately. Equal inputs still match. See the [portable operator guide](operator/OPERATOR.md) and its timestamp tests. |
+| Can a suggested replay answer a different policy question? | The explorer checks the comparison, policy side, tested rule and original decision before suggesting an application. The browser regression opens every rendered non-CG02 suggestion, the six featured CG02 examples and the borrower routes from the PDF. A direct borrower link selects the borrower’s actual cell. |
+| Can a right total hide a wrong explanation? | Both scorecard checks now compare each of the 3,751 numeric entries with independently reconstructed original membership. A balanced swap between cells and a changed label on the page each have their own negative control. The genuine CSV retained its digest. See the [recount and regression procedure](reproduction/cutoff_validation/NARRATIVE_REVIEW.md). |
+| Where do the cutoff and attribution numbers come from? | The opening uses the archived 60.00% floor and the retained PostgreSQL results at 60.01% and 60.02%. For the cap count, an application qualifies if the cap by itself reproduces the exact challenger route, decision and principal. Other settings can also work for that application. Counting only cases with one minimal explanation produces a separate total. |
+| How is the native SAS correction qualified? | Source checks cover the four transposes and the new output receipt. The licensed procedure includes a real input column named `_NAME_`, a second column named `COL1`, a valid producer and seven faulty completion controls. The licensed results remain open. See the [native review instructions](reproduction/native/NATIVE_SAS.md). |
+
+The corrective handoff includes separate receipts for tests run on Linux and a checklist for the licensed SAS host. Campaign decision outputs, their portfolio bridges and the historical Power BI evidence are retained from the pinned study.
+
 ## Decision cutoff evidence
 
 The application explorer selects matched records near three named thresholds using each policy’s own review-buffer setting. The supporting study separately examines the closest recorded values and runs controlled policy tests. Its source-level tests check the baseline and challenger separately, including the search denominator, equality at the limit, nearest recorded values and the effect of changing one rule. A separate exact-decimal read of all 500 original shards confirms the 93 in-band and 62 just-cleared application lists. PostgreSQL 16.2 independently checked 281,057 legal settings for the study’s local probes. CG02 has 15,341 original in-band records and 14 just-cleared records. Four CG02 applications appear in both sets across the named rules or policy sides. The cutoff scorecard identifies these overlaps and reconciles all 320 decision cells to 20 comparison totals and one campaign total. The dedicated guide gives the evidence and commands. [Cutoff validation and reproduction](CUTOFF_CASES.md)

@@ -63,6 +63,8 @@ A variable's difference rate counts matched keys with a changed value divided by
 
 | Finding in original source | Candidate change | Native acceptance evidence requested |
 |---|---|---|
+| A payload named `_NAME_` could hide a real change | RC2 sets `PREFIX=COL` on both numeric and both character stacks. `NAME=NAME` keeps the compared field’s name, and the value occupies `COL1`. The wide report keeps `A_` and `B_`. | An amount changing from 100 to missing and a text change remain visible with a one-sided `_NAME_`. A second fixture compares shared `_NAME_` and `COL1` payloads and verifies each before/after value. |
+| A sampled CSV was checked only through its generating summaries | RC2 reopens the actual one-row detail CSV before the next run and matches its cell to full detail. | Check one filed row, four changed cells, ten matched keys and the sample receipt. |
 | Missing macro exit label and one-level output names | Added a macro exit target, isolated staging library, valid two-level member names and an installed receipt check. | Compile in a fresh session and inspect both default WORK and a separate physical output library. |
 | Ambiguous grain or bad field policy could enter a join | Validate input identity, every key, storage compatibility, uniqueness, completeness, policy columns, types, values and duplicates before publishing. | Composite-key positive control and invalid-input retries preserving the prior receipt and amount. |
 | Numeric missing transitions disappeared and a size-dependent epsilon relaxed an exact rule | Compare missing codes directly, then apply configured thresholds to known numbers. | Missing ↔ present, special codes, 100-billion amount with a small true change. |
@@ -71,6 +73,8 @@ A variable's difference rate counts matched keys with a changed value divided by
 | Variable rates used exception or sample keys | Calculate from matched full inputs and refresh all summaries independently of display/export settings. | Ten eligible pairs, three changed amounts and one changed note, even with a one-row detail CSV. |
 | Fixed WORK scratch tables and field-config mistakes could contaminate reruns | Use a private temporary library, validate settings and snapshot effective policy and row counts, publish receipt last. | Rejected follow-ups preserve the prior successful decision; honest CSV scope; zero matches means missing rate. |
 | Schema drift and advertised options lacked coverage | Compare length with type/format, trace actual sidecar/delta/wide settings, surface schema-only changes separately. | Inspect outputs and broaden native operator tests with production-like schemas before sign-off. |
+
+The naming rule matters even when the source field is absent from the transpose's `VAR` list. SAS documents when an input `_NAME_` supplies the generated names and when `NAME=` renames the source-variable identifier. [SAS PROC TRANSPOSE results](https://support.sas.com/documentation/cdl/en/proc/61895/HTML/default/a000063675.htm)
 
 The historical macro is preserved byte for byte under `historical/native-v1/`. Its original repository UAT includes deliberate duplicate keys and historical expected values. Use `tests/native_candidate_acceptance.sas` for this candidate. Running `python tests/verify_native_candidate_source.py` reproduces the static evidence in `validation/native_candidate_source.json`. It checks source structure and identity only. No SAS interpreter, licensed compile, native performance benchmark, operating-system interruption test or production dataset was available for this build.
 

@@ -1,6 +1,10 @@
 # What did the full credit strategy campaign teach us?
 
-Expanding counteroffers gave more applicants an offer in all three simulations. Only the high-balance portfolio grew in total dollars offered.
+## Two applicants at the same cutoff. Who moves?
+
+Two applicants each owed 60.01% of monthly income in debt payments. The recorded Baseline policy declined both. Its decline floor was 60.00%. Moving that one floor to 60.01% still declined both because equality triggered the rule. At 60.02%, APP-00010877 went to manual review. APP-00007635 stayed declined because a higher-priority rule still blocked the application.
+
+[Open both one-rule replays](campaign-insights.html#opening-probes).
 
 ## Counteroffer expansion changed the direction of proposed lending
 
@@ -14,9 +18,11 @@ For 2,667 high-balance applicants moving from review to a counteroffer, widening
 
 ## Which policy settings most often explained a decision?
 
-Changing only the product's maximum loan amount reproduced the challenger's decision, route and offer amount in 50,023 of 104,492 changed decisions (47.9%). The modeled default-risk limits alone explained 22,564. These frequencies reflect the particular strategies tested.
+Changing only the maximum loan amount for the product reproduced the challenger’s decision, route and offer amount in 50,150 of 104,492 changed decisions. In 50,023 cases it was the only minimal explanation. In the other 127, a different set of policy changes could independently produce the same result.
 
-In the revolving-credit portfolio, guardrails removed 6,536 offers and added 773, a net loss of 5,763 and $146.16m in proposed lending. The product amount limit alone reproduced 6,944 of its 8,221 decision changes.
+CG04 application APP-00000677 shows why this matters. The Baseline approved $665,360.71. Lowering the product cap alone sent the application to manual review. Changing only the requested-payment limits also sent it to the same review route, with no offer. Crediting the cap as the sole cause would miss that second path. [Open the CG04 application](campaign.html#group=CG04&app=APP-00000677).
+
+In the revolving-credit portfolio (CG14), guardrails removed 6,536 offers and added 773, a net loss of 5,763 offers and $146.16m in proposed lending. The cap alone reproduced 7,409 of its 8,221 changed decisions. It was the only minimal explanation in 7,406. The largest single pattern accounts for 6,944 of these. Another 462 had a second way to match the decision label, but only the cap reproduced the route and amount as well.
 
 The unsecured and broad loss-severity scenarios each lost 4,024 net offers and $106.67m in principal under the same guardrails. Their starting decisions differed for 1,290 application IDs. Checking all 50,000 IDs showed the same change in offer membership and the same change in principal on every ID. Here, identical portfolio deltas really did reflect the same intervention on two different starting portfolios.
 
@@ -38,21 +44,21 @@ The three expansion runs added offers. The newly offered high-balance requests w
 | [CG19](campaign.html#group=CG19) | Near-prime mix | +566 | −$220.06m | −$5.87m |
 | [CG20](campaign.html#group=CG20) | High balances | +5,651 | +$62.23m | +$0.66m |
 
-- Of 2,790 applications whose final decision changed, product amount limit alone reproduced the recorded result for 1,514. [Inspect CG18](campaign.html#group=CG18&app=APP-00000014).
-- Of 2,350 applications whose final decision changed, product amount limit alone reproduced the recorded result for 1,161. [Inspect CG19](campaign.html#group=CG19&app=APP-00000014).
-- Of 7,573 applications whose final decision changed, product amount limit, counteroffer sizing rules and expanded counteroffer eligibility together reproduced the recorded result for 2,667. [Inspect CG20](campaign.html#group=CG20&app=APP-00000001).
+- Of 2,790 applications whose final decision changed, 1,514 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was product amount limit. [Inspect CG18](campaign.html#group=CG18&app=APP-00000014).
+- Of 2,350 applications whose final decision changed, 1,161 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was product amount limit. [Inspect CG19](campaign.html#group=CG19&app=APP-00000014).
+- Of 7,573 applications whose final decision changed, 2,667 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was product amount limit, counteroffer sizing rules and expanded counteroffer eligibility. [Inspect CG20](campaign.html#group=CG20&app=APP-00000001).
 
 ### Growth
 
-Growth added offers and increased modeled expected loss in both tested settings. In CG02, raising the default-risk limit alone explains 779 of 989 counteroffers labeled elevated risk.
+Growth added offers and increased modeled expected loss in both settings. In CG02, 3,853 Baseline counteroffers cited elevated risk. Of the 1,410 counteroffers that became full approvals, 989 had that reason. Raising the approval risk ceiling from 8% to 10% was enough for 779 of those 989.
 
 | Comparison | Scenario | Net offers | Offered principal Δ | Modeled loss Δ |
 |---|---|---:|---:|---:|
 | [CG02](campaign.html#group=CG02) | Reference portfolio | +1,363 | +$238.42m | +$8.68m |
 | [CG09](campaign.html#group=CG09) | Rates down 2 points | +1,450 | +$284.61m | +$9.28m |
 
-- Of 6,884 applications whose final decision changed, modeled default-risk limits alone reproduced the recorded result for 3,313. [Inspect CG02](campaign.html#group=CG02&app=APP-00000011).
-- Of 7,229 applications whose final decision changed, modeled default-risk limits alone reproduced the recorded result for 3,378. [Inspect CG09](campaign.html#group=CG09&app=APP-00000011).
+- Of 6,884 applications whose final decision changed, 3,313 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was modeled default-risk limits. [Inspect CG02](campaign.html#group=CG02&app=APP-00000011).
+- Of 7,229 applications whose final decision changed, 3,378 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was modeled default-risk limits. [Inspect CG09](campaign.html#group=CG09&app=APP-00000011).
 
 ### Tighter risk
 
@@ -64,9 +70,9 @@ The same tighter default-risk limits explain every final-decision change in thes
 | [CG10](campaign.html#group=CG10) | Near-prime mix | −1,607 | −$218.15m | −$9.53m |
 | [CG12](campaign.html#group=CG12) | Credit stress | −1,506 | −$179.68m | −$9.37m |
 
-- Of 4,510 applications whose final decision changed, modeled default-risk limits alone reproduced the recorded result for 4,510. [Inspect CG01](campaign.html#group=CG01&app=APP-00000284).
-- Of 5,706 applications whose final decision changed, modeled default-risk limits alone reproduced the recorded result for 5,706. [Inspect CG10](campaign.html#group=CG10&app=APP-00000188).
-- Of 5,657 applications whose final decision changed, modeled default-risk limits alone reproduced the recorded result for 5,657. [Inspect CG12](campaign.html#group=CG12&app=APP-00000188).
+- Of 4,510 applications whose final decision changed, 4,510 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was modeled default-risk limits. [Inspect CG01](campaign.html#group=CG01&app=APP-00000284).
+- Of 5,706 applications whose final decision changed, 5,706 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was modeled default-risk limits. [Inspect CG10](campaign.html#group=CG10&app=APP-00000188).
+- Of 5,657 applications whose final decision changed, 5,657 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was modeled default-risk limits. [Inspect CG12](campaign.html#group=CG12&app=APP-00000188).
 
 ### Tighter affordability
 
@@ -78,9 +84,9 @@ Tighter affordability reduced offers in all three runs. Higher-rate portfolios l
 | [CG07](campaign.html#group=CG07) | Rates up 2 points | −1,539 | −$282.63m | −$3.83m |
 | [CG08](campaign.html#group=CG08) | Rates up 3 points | −1,569 | −$283.65m | −$3.86m |
 
-- Of 3,240 applications whose final decision changed, debt-to-income limits alone reproduced the recorded result for 1,929. [Inspect CG03](campaign.html#group=CG03&app=APP-00000102).
-- Of 2,912 applications whose final decision changed, debt-to-income limits alone reproduced the recorded result for 1,879. [Inspect CG07](campaign.html#group=CG07&app=APP-00000102).
-- Of 2,952 applications whose final decision changed, debt-to-income limits alone reproduced the recorded result for 1,859. [Inspect CG08](campaign.html#group=CG08&app=APP-00000102).
+- Of 3,240 applications whose final decision changed, 1,929 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was debt-to-income limits. [Inspect CG03](campaign.html#group=CG03&app=APP-00000102).
+- Of 2,912 applications whose final decision changed, 1,879 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was debt-to-income limits. [Inspect CG07](campaign.html#group=CG07&app=APP-00000102).
+- Of 2,952 applications whose final decision changed, 1,859 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was debt-to-income limits. [Inspect CG08](campaign.html#group=CG08&app=APP-00000102).
 
 ### Selective counteroffers
 
@@ -92,9 +98,9 @@ Selective counteroffers reduced total proposed lending across all three scenario
 | [CG11](campaign.html#group=CG11) | Near-prime mix | −3,125 | −$377.59m | −$10.19m |
 | [CG15](campaign.html#group=CG15) | High balances | −1,424 | −$323.39m | −$6.35m |
 
-- Of 6,810 applications whose final decision changed, product amount limit alone reproduced the recorded result for 5,554. [Inspect CG04](campaign.html#group=CG04&app=APP-00000014).
-- Of 6,001 applications whose final decision changed, product amount limit alone reproduced the recorded result for 4,832. [Inspect CG11](campaign.html#group=CG11&app=APP-00000014).
-- Of 4,318 applications whose final decision changed, product amount limit alone reproduced the recorded result for 3,130. [Inspect CG15](campaign.html#group=CG15&app=APP-00000032).
+- Of 6,810 applications whose final decision changed, 5,554 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was product amount limit. [Inspect CG04](campaign.html#group=CG04&app=APP-00000014).
+- Of 6,001 applications whose final decision changed, 4,832 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was product amount limit. [Inspect CG11](campaign.html#group=CG11&app=APP-00000014).
+- Of 4,318 applications whose final decision changed, 3,130 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was product amount limit. [Inspect CG15](campaign.html#group=CG15&app=APP-00000032).
 
 ### Product guardrails
 
@@ -108,11 +114,11 @@ Product guardrails removed the most offers in the revolving-credit mix. The larg
 | [CG16](campaign.html#group=CG16) | Unsecured loss-severity stress | −4,024 | −$106.67m | −$4.50m |
 | [CG17](campaign.html#group=CG17) | Broad loss-severity stress | −4,024 | −$106.67m | −$4.50m |
 
-- Of 5,862 applications whose final decision changed, product amount limit alone reproduced the recorded result for 4,930. [Inspect CG05](campaign.html#group=CG05&app=APP-00000134).
-- Of 7,802 applications whose final decision changed, product amount limit alone reproduced the recorded result for 6,501. [Inspect CG13](campaign.html#group=CG13&app=APP-00000012).
-- Of 8,221 applications whose final decision changed, product amount limit alone reproduced the recorded result for 6,944. [Inspect CG14](campaign.html#group=CG14&app=APP-00000012).
-- Of 5,728 applications whose final decision changed, product amount limit alone reproduced the recorded result for 4,666. [Inspect CG16](campaign.html#group=CG16&app=APP-00000134).
-- Of 5,728 applications whose final decision changed, product amount limit alone reproduced the recorded result for 4,666. [Inspect CG17](campaign.html#group=CG17&app=APP-00000134).
+- Of 5,862 applications whose final decision changed, 4,930 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was product amount limit. [Inspect CG05](campaign.html#group=CG05&app=APP-00000134).
+- Of 7,802 applications whose final decision changed, 6,501 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was product amount limit. [Inspect CG13](campaign.html#group=CG13&app=APP-00000012).
+- Of 8,221 applications whose final decision changed, 6,944 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was product amount limit. [Inspect CG14](campaign.html#group=CG14&app=APP-00000012).
+- Of 5,728 applications whose final decision changed, 4,666 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was product amount limit. [Inspect CG16](campaign.html#group=CG16&app=APP-00000134).
+- Of 5,728 applications whose final decision changed, 4,666 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was product amount limit. [Inspect CG17](campaign.html#group=CG17&app=APP-00000134).
 
 ### Review reduction
 
@@ -122,7 +128,7 @@ The baseline sent failed counteroffers to review. The challenger declined them. 
 |---|---|---:|---:|---:|
 | [CG06](campaign.html#group=CG06) | Reference portfolio | 0 | $0 | $0 |
 
-- Of 2,219 applications whose final decision changed, failed-offer destination alone reproduced the recorded result for 2,219. [Inspect CG06](campaign.html#group=CG06&app=APP-00000039).
+- Of 2,219 applications whose final decision changed, 2,219 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was failed-offer destination. [Inspect CG06](campaign.html#group=CG06&app=APP-00000039).
 
 ## Reading the results
 
@@ -132,4 +138,4 @@ Each pair holds its 50,000 synthetic applications fixed. Counts across compariso
 
 27,157 of 237,319 near-cutoff application comparisons changed decision. 210,162 kept their original decision. The denominator counts each application once per comparison across three tracked review bands on both sides. Of the 104,492 total changed decisions, 26.0% were in those bands. An application can appear in several comparisons. The separately measured approval-edge window contained 201 application comparisons. It uses actual approvals and looks up to 0.01 percentage point below an approval review band. Of these, 30 also qualified for an in-band count on either side, including 4 in CG02.
 
-[Read the two 60.01% cases and download the scorecard](campaign-insights.html#borderline-insights).
+[Read the two 60.01% cases](campaign-insights.html#opening-probes) · [Download the near-cutoff scorecard](Borderline_Narrative_Scorecard.csv).

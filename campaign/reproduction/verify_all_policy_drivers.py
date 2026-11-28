@@ -180,10 +180,9 @@ def summaries(rule_ids, rules, subset):
                       f"the same challenger result under the tested settings.")
             detail=('The smallest sufficient combinations for this group were '+expression+'.')
         else:
-            singular=len(alternatives[0])==1
-            phrase=expression+(' alone' if singular else ' together')
-            headline=(f"Of {count:,} applications whose {target}, {phrase} reproduced the recorded result "
-                      f"for {top['count']:,}.")
+            headline=(f"Of {count:,} applications whose {target}, {top['count']:,} shared the most frequent "
+                      f"pattern. For those applications the only minimal set of tested changes that reproduced "
+                      f"the recorded result was {expression}.")
             detail='The replay matched the final route and offer amount as well as the decision.'
         if prefer=='decision' and rule['decision_only_minimal_setting_sets']!=alternatives:
             simpler=' or '.join(words(s) for s in rule['decision_only_minimal_setting_sets'])

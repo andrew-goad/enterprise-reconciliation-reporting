@@ -16,7 +16,13 @@ Use two snapshots of the same accounts, two versions of a program's output, or t
 
 The local Python runner performs the documented keyed comparisons and emits an offline report with record, field and decision-group downloads. Its field map controls comparison types, missing values and exclusions. The original SAS framework also has controls for tolerances and normalization. Use the guide for the implementation you run. [Input scope](campaign/INPUT_SCOPE.md)
 
-## Start with a growth decision
+## Two applications at the same decline threshold
+
+In CG02, APP-00010877 and APP-00007635 both had **60.01% debt-to-income**. The recorded Baseline policy declined both at its **60.00%** floor. Changing only the floor to 60.01% still declined both because the rule includes equality. At 60.02%, the first application went to manual review. The second still declined under a higher-priority hard stop. The applicant data stayed fixed throughout the replay.
+
+[Inspect the two decisions in the explorer](https://andrew-goad.github.io/enterprise-reconciliation-reporting/campaign.html#group=CG02&filter=borderline&side=baseline&rule=decline_min_dti&outcome=DECLINE&app=APP-00010877)
+
+### How Growth changed a counteroffer
 
 In CG02, two credit policies evaluated the same 50,000 synthetic applications. A borrower requested an auto loan of **$40,245.87**. Its modeled default risk was **9.2388%** under both policies. The baseline's 8% limit sent the request to counteroffer sizing, which rounded the amount to $40,000. Growth raised the limit to 10% and approved the original request.
 
@@ -26,13 +32,13 @@ Of the 989 counteroffers whose recorded reason cited elevated risk and that beca
 
 ### What happened to applications close to a policy limit?
 
-Select **Borderline decisions** to see the 15,341 CG02 applications inside a modeled default-risk or debt-to-income band under either policy. The policies flagged 9,892 and 8,960 respectively. The filter counts the 3,511 applications that qualified under both policies once. Select an application to see which rule put it on the list. Worked examples move one threshold and rerun the decision with the applicant and the other rules held fixed. [Open CG02 with the borderline filter selected](site/index.html#group=CG02&filter=borderline) · [Reproduce the cutoff study](campaign/CUTOFF_CASES.md)
+Select **Borderline decisions** to see the 15,341 CG02 applications inside a modeled default-risk or debt-to-income band under either policy. The policies flagged 9,892 and 8,960 respectively. The filter counts the 3,511 applications that qualified under both policies once. Select an application to see which rule put it on the list. Worked examples move one threshold and rerun the decision with the applicant and the other rules held fixed. [Open CG02 with the borderline filter selected](https://andrew-goad.github.io/enterprise-reconciliation-reporting/index.html#group=CG02&filter=borderline) · [Reproduce the cutoff study](campaign/CUTOFF_CASES.md)
 
-Fourteen CG02 applications received approval just outside the review band, within **0.01 percentage point** of the risk or debt-to-income boundary on the side that approved them. For one such approval, APP-00029058, modeled risk was **7.5995%**, just below the baseline’s **7.6000%** review boundary. Starting from the baseline’s 8% approval ceiling, five steps of 0.0001 percentage point brought it to 7.9995% and preserved the approval. The sixth step, to 7.9994%, moved the review boundary below the applicant’s risk and sent the same request to manual review. [Explore all 14 approvals](site/index.html#group=CG02&filter=borderline&scope=cleared) · [Inspect the tested application](site/index.html#group=CG02&filter=borderline&scope=cleared&side=baseline&rule=approve_max_estimated_pd_proxy&outcome=APPROVE&app=APP-00029058)
+Fourteen CG02 applications received approval just outside the review band, within **0.01 percentage point** of the risk or debt-to-income boundary on the side that approved them. For one such approval, APP-00029058, modeled risk was **7.5995%**, just below the baseline’s **7.6000%** review boundary. Starting from the baseline’s 8% approval ceiling, five steps of 0.0001 percentage point brought it to 7.9995% and preserved the approval. The sixth step, to 7.9994%, moved the review boundary below the applicant’s risk and sent the same request to manual review. [Explore all 14 approvals](https://andrew-goad.github.io/enterprise-reconciliation-reporting/index.html#group=CG02&filter=borderline&scope=cleared) · [Inspect the tested application](https://andrew-goad.github.io/enterprise-reconciliation-reporting/index.html#group=CG02&filter=borderline&scope=cleared&side=baseline&rule=approve_max_estimated_pd_proxy&outcome=APPROVE&app=APP-00029058)
 
 ## Check which source version reached the decision engine
 
-Module 1 produced the applications that Module 2 evaluated. Matching IDs alone accepted both the old and revised inputs. Checking 11 applicant and risk fields against the 50,000 Module 2 baseline decisions exposed 54,006 differences with the old version and zero with the revised version. Follow the $8.07 change in one mortgage request from its source release through both policies in the [version and handoff exhibit](site/comparison-preview.html).
+Module 1 produced the applications that Module 2 evaluated. Matching IDs alone accepted both the old and revised inputs. Checking 11 applicant and risk fields against the 50,000 Module 2 baseline decisions exposed 54,006 differences with the old version and zero with the revised version. Follow the $8.07 change in one mortgage request from its source release through both policies in the [version and handoff exhibit](https://andrew-goad.github.io/enterprise-reconciliation-reporting/comparison-preview.html).
 
 ## See the effect across portfolios
 
@@ -44,7 +50,7 @@ Across all 20 comparisons, **27,157 of 237,319** near-cutoff application compari
 
 ## Reproduce and review
 
-Download or clone the repository. Open `site/index.html` locally for the website, `site/run-your-own.html` for the operator walkthrough, or `site/campaign-insights.html` for the synthesis. Keep the website directory together so the explorer can open its application data. The [release notes](RELEASE_NOTES.md) identify the release assets, file checks and review status.
+Download or clone the repository. Open `site/index.html` locally for the website, `site/run-your-own.html` for the operator walkthrough, or `site/campaign-insights.html` for the synthesis. Open `site/comparison-preview.html` for the version handoff. In the offline explorer, choose CG02 and **Borderline decisions** for the worked cutoff replays. Keep the website directory together so the explorer can open its application data. The [release notes](RELEASE_NOTES.md) identify the release assets, file checks and review status.
 
 To verify the exact release bytes, use the supplied source ZIP or Git bundle. After publication, clone the reviewed tag with `git -c core.autocrlf=false clone --branch v1.1.0 https://github.com/andrew-goad/enterprise-reconciliation-reporting.git`. The [release rebuild procedure](release/REBUILD_RELEASE.md) reconstructs the downloads and website in fresh directories and checks the expected hashes. To exercise the navigation on phone and desktop widths, install Python's `playwright` and `pypdf` packages, run `python -m playwright install chromium`, then run `python scripts/verify_pages.py site --receipt ../pages-validation.json`.
 

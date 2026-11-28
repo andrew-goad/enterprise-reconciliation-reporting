@@ -93,7 +93,7 @@
       "leading_decision_mechanism": "Product amount limit alone reproduced the decision",
       "leading_mechanism_count": 1514,
       "leading_mechanism_example": "APP-00000014",
-      "portfolio_narrative": "Of 2,790 applications whose final decision changed, product amount limit alone reproduced the recorded result for 1,514."
+      "portfolio_narrative": "Of 2,790 applications whose final decision changed, 1,514 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was product amount limit."
     },
     {
       "family": "Counteroffer expansion",
@@ -122,7 +122,7 @@
       "leading_decision_mechanism": "Product amount limit alone reproduced the decision",
       "leading_mechanism_count": 1161,
       "leading_mechanism_example": "APP-00000014",
-      "portfolio_narrative": "Of 2,350 applications whose final decision changed, product amount limit alone reproduced the recorded result for 1,161."
+      "portfolio_narrative": "Of 2,350 applications whose final decision changed, 1,161 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was product amount limit."
     },
     {
       "family": "Counteroffer expansion",
@@ -151,7 +151,7 @@
       "leading_decision_mechanism": "Product amount limit, counteroffer sizing rules and expanded counteroffer eligibility reproduced the decision (decision alone: expanded counteroffer eligibility)",
       "leading_mechanism_count": 2667,
       "leading_mechanism_example": "APP-00000001",
-      "portfolio_narrative": "Of 7,573 applications whose final decision changed, product amount limit, counteroffer sizing rules and expanded counteroffer eligibility together reproduced the recorded result for 2,667."
+      "portfolio_narrative": "Of 7,573 applications whose final decision changed, 2,667 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was product amount limit, counteroffer sizing rules and expanded counteroffer eligibility."
     },
     {
       "family": "Growth",
@@ -180,7 +180,7 @@
       "leading_decision_mechanism": "Modeled default-risk limits alone reproduced the decision",
       "leading_mechanism_count": 3313,
       "leading_mechanism_example": "APP-00000011",
-      "portfolio_narrative": "Of 6,884 applications whose final decision changed, modeled default-risk limits alone reproduced the recorded result for 3,313."
+      "portfolio_narrative": "Of 6,884 applications whose final decision changed, 3,313 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was modeled default-risk limits."
     },
     {
       "family": "Growth",
@@ -209,7 +209,7 @@
       "leading_decision_mechanism": "Modeled default-risk limits alone reproduced the decision",
       "leading_mechanism_count": 3378,
       "leading_mechanism_example": "APP-00000011",
-      "portfolio_narrative": "Of 7,229 applications whose final decision changed, modeled default-risk limits alone reproduced the recorded result for 3,378."
+      "portfolio_narrative": "Of 7,229 applications whose final decision changed, 3,378 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was modeled default-risk limits."
     },
     {
       "family": "Tighter risk",
@@ -238,7 +238,7 @@
       "leading_decision_mechanism": "Modeled default-risk limits alone reproduced the decision",
       "leading_mechanism_count": 4510,
       "leading_mechanism_example": "APP-00000284",
-      "portfolio_narrative": "Of 4,510 applications whose final decision changed, modeled default-risk limits alone reproduced the recorded result for 4,510."
+      "portfolio_narrative": "Of 4,510 applications whose final decision changed, 4,510 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was modeled default-risk limits."
     },
     {
       "family": "Tighter risk",
@@ -267,7 +267,7 @@
       "leading_decision_mechanism": "Modeled default-risk limits alone reproduced the decision",
       "leading_mechanism_count": 5706,
       "leading_mechanism_example": "APP-00000188",
-      "portfolio_narrative": "Of 5,706 applications whose final decision changed, modeled default-risk limits alone reproduced the recorded result for 5,706."
+      "portfolio_narrative": "Of 5,706 applications whose final decision changed, 5,706 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was modeled default-risk limits."
     },
     {
       "family": "Tighter risk",
@@ -296,7 +296,7 @@
       "leading_decision_mechanism": "Modeled default-risk limits alone reproduced the decision",
       "leading_mechanism_count": 5657,
       "leading_mechanism_example": "APP-00000188",
-      "portfolio_narrative": "Of 5,657 applications whose final decision changed, modeled default-risk limits alone reproduced the recorded result for 5,657."
+      "portfolio_narrative": "Of 5,657 applications whose final decision changed, 5,657 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was modeled default-risk limits."
     },
     {
       "family": "Tighter affordability",
@@ -325,7 +325,7 @@
       "leading_decision_mechanism": "Debt-to-income limits alone reproduced the decision",
       "leading_mechanism_count": 1929,
       "leading_mechanism_example": "APP-00000102",
-      "portfolio_narrative": "Of 3,240 applications whose final decision changed, debt-to-income limits alone reproduced the recorded result for 1,929."
+      "portfolio_narrative": "Of 3,240 applications whose final decision changed, 1,929 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was debt-to-income limits."
     },
     {
       "family": "Tighter affordability",
@@ -354,7 +354,7 @@
       "leading_decision_mechanism": "Debt-to-income limits alone reproduced the decision",
       "leading_mechanism_count": 1879,
       "leading_mechanism_example": "APP-00000102",
-      "portfolio_narrative": "Of 2,912 applications whose final decision changed, debt-to-income limits alone reproduced the recorded result for 1,879."
+      "portfolio_narrative": "Of 2,912 applications whose final decision changed, 1,879 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was debt-to-income limits."
     },
     {
       "family": "Tighter affordability",
@@ -383,7 +383,7 @@
       "leading_decision_mechanism": "Debt-to-income limits alone reproduced the decision",
       "leading_mechanism_count": 1859,
       "leading_mechanism_example": "APP-00000102",
-      "portfolio_narrative": "Of 2,952 applications whose final decision changed, debt-to-income limits alone reproduced the recorded result for 1,859."
+      "portfolio_narrative": "Of 2,952 applications whose final decision changed, 1,859 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was debt-to-income limits."
     },
     {
       "family": "Selective counteroffers",
@@ -412,7 +412,7 @@
       "leading_decision_mechanism": "Product amount limit alone reproduced the decision",
       "leading_mechanism_count": 5554,
       "leading_mechanism_example": "APP-00000014",
-      "portfolio_narrative": "Of 6,810 applications whose final decision changed, product amount limit alone reproduced the recorded result for 5,554."
+      "portfolio_narrative": "Of 6,810 applications whose final decision changed, 5,554 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was product amount limit."
     },
     {
       "family": "Selective counteroffers",
@@ -441,7 +441,7 @@
       "leading_decision_mechanism": "Product amount limit alone reproduced the decision",
       "leading_mechanism_count": 4832,
       "leading_mechanism_example": "APP-00000014",
-      "portfolio_narrative": "Of 6,001 applications whose final decision changed, product amount limit alone reproduced the recorded result for 4,832."
+      "portfolio_narrative": "Of 6,001 applications whose final decision changed, 4,832 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was product amount limit."
     },
     {
       "family": "Selective counteroffers",
@@ -470,7 +470,7 @@
       "leading_decision_mechanism": "Product amount limit alone reproduced the decision",
       "leading_mechanism_count": 3130,
       "leading_mechanism_example": "APP-00000032",
-      "portfolio_narrative": "Of 4,318 applications whose final decision changed, product amount limit alone reproduced the recorded result for 3,130."
+      "portfolio_narrative": "Of 4,318 applications whose final decision changed, 3,130 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was product amount limit."
     },
     {
       "family": "Product guardrails",
@@ -499,7 +499,7 @@
       "leading_decision_mechanism": "Product amount limit alone reproduced the decision",
       "leading_mechanism_count": 4930,
       "leading_mechanism_example": "APP-00000134",
-      "portfolio_narrative": "Of 5,862 applications whose final decision changed, product amount limit alone reproduced the recorded result for 4,930."
+      "portfolio_narrative": "Of 5,862 applications whose final decision changed, 4,930 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was product amount limit."
     },
     {
       "family": "Product guardrails",
@@ -528,7 +528,7 @@
       "leading_decision_mechanism": "Product amount limit alone reproduced the decision",
       "leading_mechanism_count": 6501,
       "leading_mechanism_example": "APP-00000012",
-      "portfolio_narrative": "Of 7,802 applications whose final decision changed, product amount limit alone reproduced the recorded result for 6,501."
+      "portfolio_narrative": "Of 7,802 applications whose final decision changed, 6,501 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was product amount limit."
     },
     {
       "family": "Product guardrails",
@@ -557,7 +557,7 @@
       "leading_decision_mechanism": "Product amount limit alone reproduced the decision",
       "leading_mechanism_count": 6944,
       "leading_mechanism_example": "APP-00000012",
-      "portfolio_narrative": "Of 8,221 applications whose final decision changed, product amount limit alone reproduced the recorded result for 6,944."
+      "portfolio_narrative": "Of 8,221 applications whose final decision changed, 6,944 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was product amount limit."
     },
     {
       "family": "Product guardrails",
@@ -586,7 +586,7 @@
       "leading_decision_mechanism": "Product amount limit alone reproduced the decision",
       "leading_mechanism_count": 4666,
       "leading_mechanism_example": "APP-00000134",
-      "portfolio_narrative": "Of 5,728 applications whose final decision changed, product amount limit alone reproduced the recorded result for 4,666."
+      "portfolio_narrative": "Of 5,728 applications whose final decision changed, 4,666 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was product amount limit."
     },
     {
       "family": "Product guardrails",
@@ -615,7 +615,7 @@
       "leading_decision_mechanism": "Product amount limit alone reproduced the decision",
       "leading_mechanism_count": 4666,
       "leading_mechanism_example": "APP-00000134",
-      "portfolio_narrative": "Of 5,728 applications whose final decision changed, product amount limit alone reproduced the recorded result for 4,666."
+      "portfolio_narrative": "Of 5,728 applications whose final decision changed, 4,666 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was product amount limit."
     },
     {
       "family": "Review reduction",
@@ -644,7 +644,7 @@
       "leading_decision_mechanism": "Failed-offer destination alone reproduced the decision",
       "leading_mechanism_count": 2219,
       "leading_mechanism_example": "APP-00000039",
-      "portfolio_narrative": "Of 2,219 applications whose final decision changed, failed-offer destination alone reproduced the recorded result for 2,219."
+      "portfolio_narrative": "Of 2,219 applications whose final decision changed, 2,219 shared the most frequent pattern. For those applications the only minimal set of tested changes that reproduced the recorded result was failed-offer destination."
     }
   ],
   "partitions": {
@@ -652,6 +652,119 @@
     "same_decision_amount_changed": 132047,
     "decision_changed": 104492,
     "same_decision_and_amount_other_fields_changed": 50530
+  },
+  "cap_by_pair": {
+    "CG18": {
+      "sufficient": 1541,
+      "unique": 1517,
+      "unique_exact_with_label_alternative": 3
+    },
+    "CG19": {
+      "sufficient": 1180,
+      "unique": 1163,
+      "unique_exact_with_label_alternative": 2
+    },
+    "CG20": {
+      "sufficient": 1234,
+      "unique": 1220,
+      "unique_exact_with_label_alternative": 0
+    },
+    "CG02": {
+      "sufficient": 1253,
+      "unique": 1253,
+      "unique_exact_with_label_alternative": 0
+    },
+    "CG09": {
+      "sufficient": 1407,
+      "unique": 1407,
+      "unique_exact_with_label_alternative": 0
+    },
+    "CG01": {
+      "sufficient": 0,
+      "unique": 0,
+      "unique_exact_with_label_alternative": 0
+    },
+    "CG10": {
+      "sufficient": 0,
+      "unique": 0,
+      "unique_exact_with_label_alternative": 0
+    },
+    "CG12": {
+      "sufficient": 0,
+      "unique": 0,
+      "unique_exact_with_label_alternative": 0
+    },
+    "CG03": {
+      "sufficient": 0,
+      "unique": 0,
+      "unique_exact_with_label_alternative": 0
+    },
+    "CG07": {
+      "sufficient": 0,
+      "unique": 0,
+      "unique_exact_with_label_alternative": 0
+    },
+    "CG08": {
+      "sufficient": 0,
+      "unique": 0,
+      "unique_exact_with_label_alternative": 0
+    },
+    "CG04": {
+      "sufficient": 5595,
+      "unique": 5571,
+      "unique_exact_with_label_alternative": 17
+    },
+    "CG11": {
+      "sufficient": 4868,
+      "unique": 4851,
+      "unique_exact_with_label_alternative": 19
+    },
+    "CG15": {
+      "sufficient": 3177,
+      "unique": 3163,
+      "unique_exact_with_label_alternative": 33
+    },
+    "CG05": {
+      "sufficient": 5270,
+      "unique": 5267,
+      "unique_exact_with_label_alternative": 337
+    },
+    "CG13": {
+      "sufficient": 6968,
+      "unique": 6963,
+      "unique_exact_with_label_alternative": 462
+    },
+    "CG14": {
+      "sufficient": 7409,
+      "unique": 7406,
+      "unique_exact_with_label_alternative": 462
+    },
+    "CG16": {
+      "sufficient": 5124,
+      "unique": 5121,
+      "unique_exact_with_label_alternative": 455
+    },
+    "CG17": {
+      "sufficient": 5124,
+      "unique": 5121,
+      "unique_exact_with_label_alternative": 455
+    },
+    "CG06": {
+      "sufficient": 0,
+      "unique": 0,
+      "unique_exact_with_label_alternative": 0
+    }
+  },
+  "growth_risk_scope": {
+    "baseline_risk": 3853,
+    "full_approvals": 1410,
+    "risk_approvals": 989,
+    "risk_only": 779
+  },
+  "opening_case": {
+    "floor": "60.00%",
+    "dti": "60.01%",
+    "above": "60.02%"
   },
   "mechanism_target": {
     "different_explanations": 16166,

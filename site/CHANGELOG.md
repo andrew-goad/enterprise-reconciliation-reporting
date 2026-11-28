@@ -1,5 +1,20 @@
 # Enterprise Reconciliation Reporting · Change log
 
+## v1.1.0 audit corrections · RC2
+
+The full CG14 application membership also corrects the independent report. The cap was the sole minimal explanation of 7,406 exact outcomes. It reproduced 7,409 when alternatives are included. One wording accounts for 6,944. Another 462 had another way to match the label, but only the cap reproduced the full route and amount.
+
+| Change | Why it matters |
+| --- | --- |
+| Protect the stored precision of SAS and Excel temporal values before forming a key or comparing a field. | Two transactions half a second apart can belong on opposite sides of a reconciliation. |
+| Select controlled replays using the active strategy, policy side, gate and recorded outcome. Match borrower-only links to the actual decision group. | A reader can follow a named application from its original outcome to the evidence for that same case. |
+| Bind the lead cutoff story to the original 60.00% Baseline setting. Distinguish sole from alternative explanations and state the population behind the Growth count. | The equality test, recorded policy, and isolated policy change answer different questions. |
+| Verify all eleven numeric scorecard fields at the campaign, portfolio and decision-group levels against original application membership. | Moving cases between policy sides can leave portfolio and decision totals intact. |
+| Correct native transposed value-column naming and check producer completion plus the receipt for the current invocation. | A valid SAS variable name can affect the comparison, and an earlier successful run cannot qualify a later one. |
+| Direct GitHub README exhibit links to Pages, preserve offline paths and control the generated guide's line endings. | GitHub visitors reach interactive content and operators can rebuild a portable site. |
+
+The release uses the retained synthetic lending campaign. See [validation](VALIDATION.md) for executed checks and open platform qualifications.
+
 ## Explain decisions near a policy cutoff
 
 An audit can start with an applicant who landed just inside or outside a rule. The **Borderline decisions** filter in the application explorer traces those recorded applications back to the decision and tests what happens when the analyst changes one named policy setting. Keeping the applicant and the remaining settings fixed makes it possible to see another rule continue to control the decision. The complete campaign kit now includes the filter, the separate just-cleared approval selection, reconciled cutoff narratives for each portfolio and decision group, application evidence, a campaign scorecard, and rebuild instructions. The source strategy runs, portable operator and campaign scorecards retain their prior results. [Read the cutoff study](CUTOFF_CASES.md)

@@ -466,17 +466,17 @@ quit;
 /* - EPS guard keeps comparisons stable near zero                           */
 /*==========================================================================*/
 %if %length(&_num_list)>0 and &_n_matched>0 %then %do;
-  /* keep only keys and common numeric vars, sorted by keys for stable transpose */
+  /* RC2: fix the generated value column at COL1. A legal source _NAME_ can otherwise supply output names, even if it is absent from VAR. */
   proc sort data=&_dsA out=&_stage.._A_num_keep;
   by &_keys_clean; run;
   proc sort data=&_dsB out=&_stage.._B_num_keep; by &_keys_clean; run;
 
-  proc transpose data=&_stage.._A_num_keep out=&_stage.._A_num_long name=name;
+  proc transpose data=&_stage.._A_num_keep out=&_stage.._A_num_long name=name prefix=COL;
     by &_keys_clean;
     var &_num_list;
     format &_keys_clean &_num_list;
   run;
-  proc transpose data=&_stage.._B_num_keep out=&_stage.._B_num_long name=name;
+  proc transpose data=&_stage.._B_num_keep out=&_stage.._B_num_long name=name prefix=COL;
     by &_keys_clean;
     var &_num_list;
     format &_keys_clean &_num_list;
@@ -588,13 +588,14 @@ quit;
     proc sort data=&_dsA out=&_stage.._A_char_keep; by &_keys_clean; run;
     proc sort data=&_dsB out=&_stage.._B_char_keep; by &_keys_clean; run;
 
-    proc transpose data=&_stage.._A_char_keep out=&_stage.._A_char_long name=name;
+    /* Same explicit value-column contract as the numeric path. */
+    proc transpose data=&_stage.._A_char_keep out=&_stage.._A_char_long name=name prefix=COL;
         by &_keys_clean;
         var &_char_list;
         format &_keys_clean &_char_list;
     run;
 
-    proc transpose data=&_stage.._B_char_keep out=&_stage.._B_char_long name=name;
+    proc transpose data=&_stage.._B_char_keep out=&_stage.._B_char_long name=name prefix=COL;
         by &_keys_clean;
         var &_char_list;
         format &_keys_clean &_char_list;
@@ -845,7 +846,7 @@ proc sql noprint; select count(*) into :_effective_count trimmed from &_stage..R
 data &_stage..RECON_RUN_METADATA;
     length macro_version $32 run_id $32 run_dttm 8 dA dB var_config $41 keys $1024 options $1000 csv_scope $8;
     format run_dttm datetime19.;
-    macro_version='native-review-1'; run_id="&_runtoken"; run_dttm=datetime();
+    macro_version='native-review-2'; run_id="&_runtoken"; run_dttm=datetime();
     dA=symget('_dsA'); dB=symget('_dsB'); var_config=symget('var_config'); keys=symget('_keys_clean');
     options=catx(' ',cats('wide=',symget('add_wide_view')),cats('wide_max=',symget('wide_max_items')),
         cats('wide_rank=',symget('wide_rank_metric')),cats('exclude=',symget('respect_exclusions_tests12')),

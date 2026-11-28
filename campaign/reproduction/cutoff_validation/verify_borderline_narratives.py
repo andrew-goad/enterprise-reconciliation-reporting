@@ -12,6 +12,9 @@ from pathlib import Path
 from urllib.parse import urlencode
 from playwright.sync_api import sync_playwright
 
+from check_narrative_scorecard import validate_scorecard
+from verify_cutoff_membership import SCORECARD_COLUMNS
+
 CATS=('APPROVE','COUNTEROFFER','MANUAL_REVIEW','DECLINE')
 def must(value,message):
     if not value: raise ValueError(message)
@@ -22,11 +25,13 @@ def integer(dic,name):
 
 def verify_data(root):
     proof=load(root/'reproduction/cutoff_validation/original-source-membership.json')
+    scorecard = root/'Borderline_Narrative_Scorecard.csv'
+    source_check = validate_scorecard(scorecard, proof, load(root/'campaign.json'))
     groups=load(root/'decision_groups.json')
     ledger=load(root/'reproduction/all_policy_drivers.json')
     identity=load(root/'reproduction/cutoff_validation/membership-identity.json')
     rows=list(csv.DictReader((root/'Borderline_Narrative_Scorecard.csv').open(encoding='utf8',newline='')))
-    ensure_keys=['matched_application_comparisons','in_tracked_band','decision_changed','in_band_decision_changed','in_band_decision_held','in_band_any_compared_output_changed','in_band_baseline_only','in_band_challenger_only','in_band_both_policies','just_cleared_approval','just_cleared_also_in_tracked_band']
+    ensure_keys = SCORECARD_COLUMNS
     must(set(ensure_keys)<=rows[0].keys() and 'affected' not in rows[0],'Public columns')
     keyed={(r['level'],r['comparison'],r['baseline'],r['challenger']):r for r in rows}
     must(len(rows)==len(keyed)==341,'Expected a full campaign scorecard')
@@ -56,7 +61,7 @@ def verify_data(root):
         pat=ledger['groups'][gid]['cells']['APPROVE']['MANUAL_REVIEW']
         must(all(any(phrase in z['label'].lower() for phrase in ['debt-to-income','requested payment limits']) for z in pat['patterns']),gid+' affordability attribution')
     must(sum(x['count'] for key in ('MANUAL_REVIEW','DECLINE') for dest,x in groups['CG20'][key].items() if dest in ('APPROVE','COUNTEROFFER'))==groups['CG20']['MANUAL_REVIEW']['COUNTEROFFER']['count'],'CG20 newly offered headline')
-    return {'checked_portfolios':len(groups),'checked_decision_cells':16*len(groups),'scorecard_rows':len(rows),
+    return {'numeric_values_checked':source_check['numeric_values_checked'],'checked_portfolios':len(groups),'checked_decision_cells':16*len(groups),'scorecard_rows':len(rows),
             'direct_source_comparisons':sum(integer(r,'matched_application_comparisons') for r in allpairs),
             'original_source_gate_counts_sha256':hashlib.sha256((root/'reproduction/cutoff_validation/original-source-membership.json').read_bytes()).hexdigest(),
             'actual_decision_reason_control_groups':['CG01','CG03','CG07','CG08','CG10','CG12','CG20'],
@@ -64,6 +69,7 @@ def verify_data(root):
 
 def verify_browser(root, executable):
     applications=[]; errors=[]
+    rendered_side_splits = 0
     with sync_playwright() as pw:
         with pw.chromium.launch(executable_path=executable,args=['--no-sandbox']) as browser:
             p=browser.new_page(viewport={'width':390,'height':844})
@@ -93,6 +99,14 @@ def verify_browser(root, executable):
                 txt=row['portfolio'] if r['level']=='portfolio' else row['cells'][r['baseline']+'|'+r['challenger']]
                 must((f'{h:,} of {n:,}' in txt) if n else ('No archived application' in txt),str(r))
                 must(not re.search(r'affected|caused by proximity|proved by proximity',txt,re.I),'Unjustified causal language')
+                if r['level'] == 'decision group' and h:
+                    baseline = int(r['in_band_baseline_only'])
+                    challenger = int(r['in_band_challenger_only'])
+                    both = int(r['in_band_both_policies'])
+                    split = (f'The baseline alone flagged {baseline:,} for proximity, '
+                             f'the challenger alone flagged {challenger:,}, and both policies flagged {both:,}.')
+                    must(split in txt, f"Rendered side split {r['comparison']} {r['baseline']} -> {r['challenger']} expected: {split}")
+                    rendered_side_splits += 1
             for app,gate,word in [('APP-00036598','approve_max_estimated_pd_proxy','full request'),('APP-00037795','approve_max_estimated_pd_proxy','one-rule test'),('APP-00010877','decline_min_dti','60.02%'),('APP-00007635','decline_min_dti','hard-stop')]:
                 visit('CG02',app,{'filter':'borderline','side':'baseline','rule':gate})
                 must(word.lower() in p.locator('#border-test').inner_text().lower(),app+' controlled test')
@@ -117,7 +131,7 @@ def verify_browser(root, executable):
                 if 'APP-' in href: must('filter=borderline' in href,'Insight links should open the cutoff experiment')
             must(not errors,str(errors))
             version=browser.version
-    return {'viewport':[390,844],'browser':version,'local_file_offline':True,
+    return {'rendered_in_band_side_splits':rendered_side_splits,'viewport':[390,844],'browser':version,'local_file_offline':True,
             'rendered_portfolios':len(facts),'rendered_decision_cells':sum(len(v['cells']) for v in facts.values()),'application_paths':applications,'page_errors':errors}
 
 if __name__=='__main__':

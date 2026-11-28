@@ -11,6 +11,7 @@ import io
 import json
 from pathlib import Path
 
+from opening_case import opening_case, opening_html, opening_text
 from audit.check_cg06_rule import SNAP, PIN, checked_source, require
 from audit.summarize_campaign_settings import go as summarize_settings
 
@@ -62,6 +63,16 @@ def dataset(kit,cds):
         products=sorted(json.loads(card['product_policy_params_jsonb']),key=lambda p:p['product_type'])
         return shared,products
     rows=[]; family_list=[]
+    cap_by_pair = {}
+    growth = read(kit/'reproduction/cg02_drivers.json')
+    risk_patterns = read(kit/'decision_groups.json')['CG02']['COUNTEROFFER']
+    growth_scope = {
+        'baseline_risk': sum(p['count'] for cell in risk_patterns.values() for p in cell['reason_patterns']
+                             if p['baseline'] == 'COUNTEROFFER_ELEVATED_SYNTHETIC_RISK'),
+        'full_approvals': growth['counteroffer_to_approve'],
+        'risk_approvals': growth['baseline_reason_counts']['risk'],
+        'risk_only': growth['minimal_changes_for_approval_by_reason']['risk']['default_risk_ceiling'],
+    }
     for family,ids in FAMILIES:
         for role in ('baseline_run','challenger_run'):
             ref=settings(groups[ids[0]][role])
@@ -81,6 +92,15 @@ def dataset(kit,cds):
                         require(mechanisms[line['label']]['result']=='decision','Unrelated mechanism counted as changed decision')
                         name=line['label'];changed[name]+=line['count'];examples.setdefault(name,line['example'])
             require(sum(changed.values())==g['decision_changed'],'Changed-decision mechanisms do not reconcile')
+            cap_by_pair[gid] = {'sufficient': 0, 'unique': 0, 'unique_exact_with_label_alternative': 0}
+            for name, amount in changed.items():
+                sets = mechanisms[name]['minimal_setting_sets']
+                if ['product amount limit'] in sets:
+                    cap_by_pair[gid]['sufficient'] += amount
+                    if len(sets) == 1:
+                        cap_by_pair[gid]['unique'] += amount
+                        if len(mechanisms[name]['decision_only_minimal_setting_sets']) > 1:
+                            cap_by_pair[gid]['unique_exact_with_label_alternative'] += amount
             top,n=changed.most_common(1)[0]
             rows.append({'family':family,'pair':gid,'scenario':SCENARIOS[g['source_run']],'source_run':g['source_run'],
                          'baseline_run':g['baseline_run'],'challenger_run':g['challenger_run'],'matched':g['matched'],
@@ -93,6 +113,7 @@ def dataset(kit,cds):
     require(sum(partitions.values())==sum(r['matched'] for r in rows)==1000000,'Campaign denominator mismatch')
     return {'source_revision':PIN,'unit':'One synthetic application in one registered policy comparison. Reused source runs and IDs recur across comparisons.',
             'families':family_list,'rows':rows,'partitions':partitions,
+            'cap_by_pair':cap_by_pair, 'growth_risk_scope':growth_scope, 'opening_case':opening_case(kit),
             'mechanism_target':{'different_explanations':shape['scope_depends_on_target'],'changed_decisions':sum(r['decision_changed'] for r in rows),
              'decision_only':shape['decision_label_only_shape'],'decision_route_amount':shape['by_mutually_exclusive_output']['decision']},
             'unique_single_family':{k:v for k,v in shape['exact_decision_route_and_amount_by_family']['decision'].items() if ' + ' not in k and ' OR ' not in k},
@@ -110,7 +131,6 @@ def report(data,kit):
     a,b,c=expansion
     shape=data['mechanism_target']; parts=data['partitions']; different=shape['different_explanations']
     percent=100*different/shape['changed_decisions'];hidden=parts['same_decision_amount_changed']+parts['same_decision_and_amount_other_fields_changed']
-    lead='Expanding counteroffers gave more applicants an offer in all three simulations. Only the high-balance portfolio grew in total dollars offered.'
     flip=f"The same counteroffer rules added {a['net']:,} offers on the reference portfolio and {b['net']:,} on the near-prime portfolio. Total proposed lending fell by {millions(a['delta_amount'])[1:]} and {millions(b['delta_amount'])[1:]}, respectively. On the high-balance portfolio the same rules added {c['net']:,} offers and raised proposed lending by {millions(c['delta_amount'])[1:]}."
     bridge=(f"In the high-balance case {c['gained']:,} newly offered applicants added {millions(c['principal_new'])[1:]}. "
             f"The {c['lost']:,} lost offers removed {millions(c['principal_lost'])[1:]}, and applicants with an offer under both policies received {millions(c['principal_change_retained'])[1:]} less in total. "
@@ -122,12 +142,23 @@ def report(data,kit):
                   f"In another {parts['same_decision_and_amount_other_fields_changed']:,}, even the amount stayed the same while reasons or routing changed.")
     guard=byid['CG14']
     unique=data['unique_single_family']
-    cap_story=(f"Changing only the product's maximum loan amount reproduced the challenger's decision, route and offer amount in "
-               f"{unique['product amount limit']:,} of {shape['changed_decisions']:,} changed decisions ({unique['product amount limit']/shape['changed_decisions']:.1%}). "
-               f"The modeled default-risk limits alone explained {unique['modeled default-risk limits']:,}. These frequencies reflect the particular strategies tested.")
-    guard_story=(f"In the revolving-credit portfolio, guardrails removed {guard['lost']:,} offers and added {guard['gained']:,}, a net loss of "
-                 f"{abs(guard['net']):,} and {millions(guard['delta_amount'])[1:]} in proposed lending. The product amount limit alone reproduced "
-                 f"{guard['leading_mechanism_count']:,} of its {guard['decision_changed']:,} decision changes.")
+    cap_counts = data['cap_by_pair']
+    sufficient = sum(c['sufficient'] for c in cap_counts.values())
+    sole = sum(c['unique'] for c in cap_counts.values())
+    require(sole == unique['product amount limit'], 'Cap classifications disagree')
+    cap_story=(f"Changing only the maximum loan amount for the product reproduced the challenger’s decision, "
+               f"route and offer amount in {sufficient:,} of {shape['changed_decisions']:,} changed decisions. "
+               f"In {sole:,} cases it was the only minimal explanation. In the other {sufficient-sole:,}, a different "
+               "set of policy changes could independently produce the same result.")
+    cap_example=("CG04 application APP-00000677 shows why this matters. The Baseline approved $665,360.71. "
+                 "Lowering the product cap alone sent the application to manual review. Changing only the requested-payment "
+                 "limits also sent it to the same review route, with no offer. Crediting the cap as the sole cause would miss that second path.")
+    guard_story=(f"In the revolving-credit portfolio (CG14), guardrails removed {guard['lost']:,} offers and added {guard['gained']:,}, "
+                 f"a net loss of {abs(guard['net']):,} offers and {millions(guard['delta_amount'])[1:]} in proposed lending. "
+                 f"The cap alone reproduced {cap_counts['CG14']['sufficient']:,} of its {guard['decision_changed']:,} changed decisions. "
+                 f"It was the only minimal explanation in {cap_counts['CG14']['unique']:,}. The largest single pattern accounts "
+                 f"for {guard['leading_mechanism_count']:,} of these. Another {cap_counts['CG14']['unique_exact_with_label_alternative']:,} "
+                 "had a second way to match the decision label, but only the cap reproduced the route and amount as well.")
     repeated=data['guardrail_pair_check']
     before=repeated['per_id_checks']['different_starting_decisions']
     size=repeated['paired_application_ids'];r16=byid['CG16']
@@ -135,9 +166,13 @@ def report(data,kit):
     same=(f"The unsecured and broad loss-severity scenarios each lost {abs(r16['net']):,} net offers and {millions(r16['delta_amount'])[1:]} in principal under the same guardrails. "
           f"Their starting decisions differed for {before:,} application IDs. Checking all {size:,} IDs showed the same change in offer membership and the same change in principal on every ID. "
           "Here, identical portfolio deltas really did reflect the same intervention on two different starting portfolios.")
+    growth = data['growth_risk_scope']
     learn=[
         'The three expansion runs added offers. The newly offered high-balance requests were large enough to reverse the direction of total proposed lending.',
-        'Growth added offers and increased modeled expected loss in both tested settings. In CG02, raising the default-risk limit alone explains 779 of 989 counteroffers labeled elevated risk.',
+        (f"Growth added offers and increased modeled expected loss in both settings. In CG02, {growth['baseline_risk']:,} "
+         f"Baseline counteroffers cited elevated risk. Of the {growth['full_approvals']:,} counteroffers that became full approvals, "
+         f"{growth['risk_approvals']:,} had that reason. Raising the approval risk ceiling from 8% to 10% was enough for "
+         f"{growth['risk_only']:,} of those {growth['risk_approvals']:,}."),
         'The same tighter default-risk limits explain every final-decision change in these three runs. The near-prime mix lost the most offers of the three.',
         'Tighter affordability reduced offers in all three runs. Higher-rate portfolios lost more proposed dollars than the reference portfolio under the same policy settings.',
         'Selective counteroffers reduced total proposed lending across all three scenarios. A smaller drop in offer count did not imply a proportionately smaller dollar impact.',
@@ -158,14 +193,14 @@ def report(data,kit):
         bar=f'<i class="bar {"pos" if delta>0 else "neg"}" style="width:{width:.3f}%"></i>'
         values.append(f'<li><a href="campaign.html#group={r["pair"]}">{r["pair"]} · {r["scenario"]}</a><div class="plot" aria-hidden="true">{bar}</div><b>{millions(delta)}</b></li>')
     template=(kit/'reproduction/campaign_insights_template.html').read_text()
-    replacements={'LEAD':lead,'REVERSAL':flip,'BRIDGE':bridge,'CAUSE':cause,'CHART':''.join(values),'CAP':cap_story,'GUARD':guard_story,'REPEATED':same,'GUARD_LINK':app_url('CG14',guard['leading_mechanism_example']),'AUDIT':audit,'HIDDEN':hidden_story,'FAMILIES':''.join(sections),
+    replacements={'OPENING':opening_html(data['opening_case']), 'CAP_EXAMPLE':cap_example + ' <a href="campaign.html#group=CG04&amp;app=APP-00000677">Trace the two policy changes for this applicant</a>.','REVERSAL':flip,'BRIDGE':bridge,'CAUSE':cause,'CHART':''.join(values),'CAP':cap_story,'GUARD':guard_story,'REPEATED':same,'GUARD_LINK':app_url('CG14',guard['leading_mechanism_example']),'AUDIT':audit,'HIDDEN':hidden_story,'FAMILIES':''.join(sections),
                   'EXAMPLE':citation(data['examples']['expansion'],'Follow a high-balance application'),
                   'REASONS':citation(data['examples']['reasons'],'See why the third reason changed on a $220,000 counteroffer'),
                   'QUEUE':citation(data['examples']['queue'],'Inspect the $80,000 request behind the review rule')}
     for key,value in replacements.items():template=template.replace('@@'+key+'@@',value)
     require('@@' not in template,'Missing insight page field');(kit/'campaign-insights.html').write_text(template,encoding='utf-8')
-    header=['# What did the full credit strategy campaign teach us?',lead,'## Counteroffer expansion changed the direction of proposed lending',flip,bridge,cause,
-            '[Trace the high-balance case](campaign.html#group=CG20&app=APP-00000001).','## Which policy settings most often explained a decision?',cap_story,guard_story,same,'## Reproducing a decision and reproducing its dollars',audit,hidden_story,
+    header=['# What did the full credit strategy campaign teach us?', '## Two applicants at the same cutoff. Who moves?', opening_text(data['opening_case']), '[Open both one-rule replays](campaign-insights.html#opening-probes).','## Counteroffer expansion changed the direction of proposed lending',flip,bridge,cause,
+            '[Trace the high-balance case](campaign.html#group=CG20&app=APP-00000001).','## Which policy settings most often explained a decision?',cap_story,cap_example + " [Open the CG04 application](campaign.html#group=CG04&app=APP-00000677).",guard_story,same,'## Reproducing a decision and reproducing its dollars',audit,hidden_story,
             '## The seven policy families']
     lines=[]
     for ix,fam in enumerate(data['families']):
