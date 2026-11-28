@@ -1,0 +1,362 @@
+{
+  "cases_sha256": "e0c323ff0e8bc6428179106ed167dd52e85d65b12972c2a8e6eb18673ef9ee32",
+  "original_module2_sql_sha256": "5620d2e6b309c06000364b95a8c20cb2b141853b9cfc61faf29c9d741a83cf07",
+  "postgresql": "postgres (PostgreSQL) 16.2",
+  "source_shards": 500,
+  "unique_runs": 31,
+  "unique_run_gates": 93,
+  "totals": {
+    "native_legal_perturbations": 281057,
+    "eligible_account_gate_observations": 99508,
+    "published_demonstrations_covered": 123
+  },
+  "classification_counts": {
+    "stable_within_neighborhood": 65356,
+    "incomplete_triplets_within_neighborhood": 5942,
+    "sensitive_within_neighborhood": 28210
+  },
+  "results": [
+    {
+      "run": "M2-01",
+      "native_legal_perturbations": 8966,
+      "eligible_account_gate_observations": 3155,
+      "classification_counts": {
+        "stable_within_neighborhood": 2012,
+        "incomplete_triplets_within_neighborhood": 170,
+        "sensitive_within_neighborhood": 973
+      },
+      "published_demonstrations_covered": 4
+    },
+    {
+      "run": "M2-02",
+      "native_legal_perturbations": 7685,
+      "eligible_account_gate_observations": 2728,
+      "classification_counts": {
+        "incomplete_triplets_within_neighborhood": 170,
+        "stable_within_neighborhood": 2202,
+        "sensitive_within_neighborhood": 356
+      },
+      "published_demonstrations_covered": 4
+    },
+    {
+      "run": "M2-03",
+      "native_legal_perturbations": 8556,
+      "eligible_account_gate_observations": 2998,
+      "classification_counts": {
+        "sensitive_within_neighborhood": 889,
+        "stable_within_neighborhood": 1959,
+        "incomplete_triplets_within_neighborhood": 150
+      },
+      "published_demonstrations_covered": 3
+    },
+    {
+      "run": "M2-04",
+      "native_legal_perturbations": 9766,
+      "eligible_account_gate_observations": 3599,
+      "classification_counts": {
+        "stable_within_neighborhood": 2232,
+        "incomplete_triplets_within_neighborhood": 350,
+        "sensitive_within_neighborhood": 1017
+      },
+      "published_demonstrations_covered": 4
+    },
+    {
+      "run": "M2-05",
+      "native_legal_perturbations": 8966,
+      "eligible_account_gate_observations": 3155,
+      "classification_counts": {
+        "stable_within_neighborhood": 2076,
+        "incomplete_triplets_within_neighborhood": 170,
+        "sensitive_within_neighborhood": 909
+      },
+      "published_demonstrations_covered": 4
+    },
+    {
+      "run": "M2-06",
+      "native_legal_perturbations": 8966,
+      "eligible_account_gate_observations": 3155,
+      "classification_counts": {
+        "stable_within_neighborhood": 2091,
+        "incomplete_triplets_within_neighborhood": 170,
+        "sensitive_within_neighborhood": 894
+      },
+      "published_demonstrations_covered": 4
+    },
+    {
+      "run": "M2-07",
+      "native_legal_perturbations": 8966,
+      "eligible_account_gate_observations": 3155,
+      "classification_counts": {
+        "stable_within_neighborhood": 1994,
+        "incomplete_triplets_within_neighborhood": 170,
+        "sensitive_within_neighborhood": 991
+      },
+      "published_demonstrations_covered": 5
+    },
+    {
+      "run": "M2-08",
+      "native_legal_perturbations": 8867,
+      "eligible_account_gate_observations": 3122,
+      "classification_counts": {
+        "stable_within_neighborhood": 2001,
+        "incomplete_triplets_within_neighborhood": 170,
+        "sensitive_within_neighborhood": 951
+      },
+      "published_demonstrations_covered": 4
+    },
+    {
+      "run": "M2-09",
+      "native_legal_perturbations": 9068,
+      "eligible_account_gate_observations": 3189,
+      "classification_counts": {
+        "stable_within_neighborhood": 2007,
+        "incomplete_triplets_within_neighborhood": 170,
+        "sensitive_within_neighborhood": 1012
+      },
+      "published_demonstrations_covered": 4
+    },
+    {
+      "run": "M2-10",
+      "native_legal_perturbations": 8840,
+      "eligible_account_gate_observations": 3113,
+      "classification_counts": {
+        "stable_within_neighborhood": 1998,
+        "incomplete_triplets_within_neighborhood": 170,
+        "sensitive_within_neighborhood": 945
+      },
+      "published_demonstrations_covered": 4
+    },
+    {
+      "run": "M2-11",
+      "native_legal_perturbations": 9667,
+      "eligible_account_gate_observations": 3566,
+      "classification_counts": {
+        "stable_within_neighborhood": 2228,
+        "incomplete_triplets_within_neighborhood": 350,
+        "sensitive_within_neighborhood": 988
+      },
+      "published_demonstrations_covered": 4
+    },
+    {
+      "run": "M2-12",
+      "native_legal_perturbations": 9640,
+      "eligible_account_gate_observations": 3557,
+      "classification_counts": {
+        "stable_within_neighborhood": 2227,
+        "incomplete_triplets_within_neighborhood": 350,
+        "sensitive_within_neighborhood": 980
+      },
+      "published_demonstrations_covered": 4
+    },
+    {
+      "run": "M2-13",
+      "native_legal_perturbations": 8670,
+      "eligible_account_gate_observations": 3036,
+      "classification_counts": {
+        "sensitive_within_neighborhood": 936,
+        "stable_within_neighborhood": 1950,
+        "incomplete_triplets_within_neighborhood": 150
+      },
+      "published_demonstrations_covered": 3
+    },
+    {
+      "run": "M2-16",
+      "native_legal_perturbations": 10824,
+      "eligible_account_gate_observations": 3761,
+      "classification_counts": {
+        "stable_within_neighborhood": 2207,
+        "incomplete_triplets_within_neighborhood": 156,
+        "sensitive_within_neighborhood": 1398
+      },
+      "published_demonstrations_covered": 4
+    },
+    {
+      "run": "M2-17",
+      "native_legal_perturbations": 7590,
+      "eligible_account_gate_observations": 2683,
+      "classification_counts": {
+        "stable_within_neighborhood": 2197,
+        "incomplete_triplets_within_neighborhood": 156,
+        "sensitive_within_neighborhood": 330
+      },
+      "published_demonstrations_covered": 4
+    },
+    {
+      "run": "M2-18",
+      "native_legal_perturbations": 10824,
+      "eligible_account_gate_observations": 3761,
+      "classification_counts": {
+        "stable_within_neighborhood": 2303,
+        "incomplete_triplets_within_neighborhood": 156,
+        "sensitive_within_neighborhood": 1302
+      },
+      "published_demonstrations_covered": 4
+    },
+    {
+      "run": "M2-19",
+      "native_legal_perturbations": 9437,
+      "eligible_account_gate_observations": 3426,
+      "classification_counts": {
+        "stable_within_neighborhood": 2285,
+        "incomplete_triplets_within_neighborhood": 284,
+        "sensitive_within_neighborhood": 857
+      },
+      "published_demonstrations_covered": 4
+    },
+    {
+      "run": "M2-20",
+      "native_legal_perturbations": 7625,
+      "eligible_account_gate_observations": 2822,
+      "classification_counts": {
+        "stable_within_neighborhood": 2302,
+        "incomplete_triplets_within_neighborhood": 284,
+        "sensitive_within_neighborhood": 236
+      },
+      "published_demonstrations_covered": 4
+    },
+    {
+      "run": "M2-22",
+      "native_legal_perturbations": 9131,
+      "eligible_account_gate_observations": 3210,
+      "classification_counts": {
+        "stable_within_neighborhood": 1983,
+        "sensitive_within_neighborhood": 1057,
+        "incomplete_triplets_within_neighborhood": 170
+      },
+      "published_demonstrations_covered": 4
+    },
+    {
+      "run": "M2-23",
+      "native_legal_perturbations": 9131,
+      "eligible_account_gate_observations": 3210,
+      "classification_counts": {
+        "stable_within_neighborhood": 2089,
+        "sensitive_within_neighborhood": 951,
+        "incomplete_triplets_within_neighborhood": 170
+      },
+      "published_demonstrations_covered": 4
+    },
+    {
+      "run": "M2-25",
+      "native_legal_perturbations": 9416,
+      "eligible_account_gate_observations": 3305,
+      "classification_counts": {
+        "stable_within_neighborhood": 2058,
+        "incomplete_triplets_within_neighborhood": 170,
+        "sensitive_within_neighborhood": 1077
+      },
+      "published_demonstrations_covered": 4
+    },
+    {
+      "run": "M2-26",
+      "native_legal_perturbations": 9416,
+      "eligible_account_gate_observations": 3305,
+      "classification_counts": {
+        "stable_within_neighborhood": 2173,
+        "incomplete_triplets_within_neighborhood": 170,
+        "sensitive_within_neighborhood": 962
+      },
+      "published_demonstrations_covered": 4
+    },
+    {
+      "run": "M2-28",
+      "native_legal_perturbations": 8462,
+      "eligible_account_gate_observations": 2987,
+      "classification_counts": {
+        "stable_within_neighborhood": 2023,
+        "incomplete_triplets_within_neighborhood": 170,
+        "sensitive_within_neighborhood": 794
+      },
+      "published_demonstrations_covered": 4
+    },
+    {
+      "run": "M2-29",
+      "native_legal_perturbations": 8462,
+      "eligible_account_gate_observations": 2987,
+      "classification_counts": {
+        "stable_within_neighborhood": 2084,
+        "incomplete_triplets_within_neighborhood": 170,
+        "sensitive_within_neighborhood": 733
+      },
+      "published_demonstrations_covered": 4
+    },
+    {
+      "run": "M2-33",
+      "native_legal_perturbations": 8966,
+      "eligible_account_gate_observations": 3155,
+      "classification_counts": {
+        "stable_within_neighborhood": 2012,
+        "incomplete_triplets_within_neighborhood": 170,
+        "sensitive_within_neighborhood": 973
+      },
+      "published_demonstrations_covered": 4
+    },
+    {
+      "run": "M2-34",
+      "native_legal_perturbations": 8966,
+      "eligible_account_gate_observations": 3155,
+      "classification_counts": {
+        "stable_within_neighborhood": 2091,
+        "incomplete_triplets_within_neighborhood": 170,
+        "sensitive_within_neighborhood": 894
+      },
+      "published_demonstrations_covered": 4
+    },
+    {
+      "run": "M2-35",
+      "native_legal_perturbations": 8966,
+      "eligible_account_gate_observations": 3155,
+      "classification_counts": {
+        "stable_within_neighborhood": 2015,
+        "incomplete_triplets_within_neighborhood": 170,
+        "sensitive_within_neighborhood": 970
+      },
+      "published_demonstrations_covered": 4
+    },
+    {
+      "run": "M2-36",
+      "native_legal_perturbations": 8966,
+      "eligible_account_gate_observations": 3155,
+      "classification_counts": {
+        "stable_within_neighborhood": 2094,
+        "incomplete_triplets_within_neighborhood": 170,
+        "sensitive_within_neighborhood": 891
+      },
+      "published_demonstrations_covered": 4
+    },
+    {
+      "run": "M2-37",
+      "native_legal_perturbations": 8966,
+      "eligible_account_gate_observations": 3155,
+      "classification_counts": {
+        "stable_within_neighborhood": 2076,
+        "incomplete_triplets_within_neighborhood": 170,
+        "sensitive_within_neighborhood": 909
+      },
+      "published_demonstrations_covered": 4
+    },
+    {
+      "run": "M2-38",
+      "native_legal_perturbations": 10824,
+      "eligible_account_gate_observations": 3761,
+      "classification_counts": {
+        "stable_within_neighborhood": 2303,
+        "incomplete_triplets_within_neighborhood": 156,
+        "sensitive_within_neighborhood": 1302
+      },
+      "published_demonstrations_covered": 4
+    },
+    {
+      "run": "M2-39",
+      "native_legal_perturbations": 8462,
+      "eligible_account_gate_observations": 2987,
+      "classification_counts": {
+        "stable_within_neighborhood": 2084,
+        "incomplete_triplets_within_neighborhood": 170,
+        "sensitive_within_neighborhood": 733
+      },
+      "published_demonstrations_covered": 4
+    }
+  ],
+  "pass": true
+}

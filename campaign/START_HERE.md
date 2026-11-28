@@ -6,6 +6,7 @@
 - **[Run your own reconciliation](run-your-own.html).** Download the starter, try the included examples and map your own columns. The mixed-source example pairs an Excel worksheet with a SQLite table. The [run procedures](RUN_PROCEDURES.md) include setup, commands and output guidance.
 - **[Read the sample report](sample-report/report.html).** Five records match across the two sample datasets. Inspect A-003 to see a counteroffer whose amount changed while the decision stayed the same.
 - **[Explore the CDS showcase](campaign.html#group=CG02).** The optional worked study starts with the baseline and growth policies in CG02. It applies the tool to archived synthetic applications and lets you explore 320 baseline-to-challenger decision groups.
+- **[Investigate decisions near a cutoff](campaign.html#group=CG02&filter=borderline).** Use the Borderline decisions filter in the application explorer. See where a matched record sits relative to a rule and examine a one-setting sensitivity test. [Study guide](CUTOFF_CASES.md)
 - **[Open the project documentation](documentation.html)** for [business requirements](BUSINESS_REQUIREMENTS.md), [validation](VALIDATION.md) and the [change log](CHANGELOG.md).
 
 **Supported inputs.** Choose CSV, TSV, an Excel worksheet (.xlsx), a table in a local SQLite database, a SAS dataset (.sas7bdat), or a single-member SAS transport file (.xpt, v5 or v8) on either side. Excel and SAS files use optional Python dependencies. The guide covers their installation and the type conventions for each reader.

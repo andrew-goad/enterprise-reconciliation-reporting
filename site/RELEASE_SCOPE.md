@@ -9,6 +9,7 @@ The release brings together Andrew Goad's original SAS reconciliation workflow, 
 | Explore why recorded decisions changed | `index.html`. CG02 opens first. Select a decision group and an application to inspect the measured policy change. |
 | Compare your own inputs | `run-your-own.html`. The operator supports a different source format on each side. Start in a new directory. |
 | Examine the native SAS candidate | `native-sas-review.zip`. Read its native acceptance instructions and run the tests in a licensed SAS session before relying on it. |
+| Investigate an application close to a policy limit | The **Borderline decisions** filter in `campaign.html` and `CUTOFF_CASES.md`. Compare the archived policy with one change to its setting. |
 | Read the full-campaign findings | `campaign-insights.html` and `Campaign_Insights.csv`. They reconcile all 20 matched strategy pairs against source decisions and offered amounts. |
 | Audit the recorded study | `START_HERE.md`, `BUSINESS_REQUIREMENTS.md`, `VALIDATION.md`, `CHANGELOG.md` and the scripts under `reproduction/`. |
 

@@ -309,3 +309,7 @@ To revisit the historical CDS study, use the full campaign kit. Its instructions
 
 [Documentation](https://andrew-goad.github.io/enterprise-reconciliation-reporting/documentation.html) · [Full CDS replay procedures](https://andrew-goad.github.io/enterprise-reconciliation-reporting/START_HERE.md) · [Business requirements](https://andrew-goad.github.io/enterprise-reconciliation-reporting/BUSINESS_REQUIREMENTS.md) · [Validation](https://andrew-goad.github.io/enterprise-reconciliation-reporting/VALIDATION.md) · [Change log](https://andrew-goad.github.io/enterprise-reconciliation-reporting/CHANGELOG.md) · [Plain-text run procedures](https://andrew-goad.github.io/enterprise-reconciliation-reporting/RUN_PROCEDURES.md)
 
+
+## Examine cases near a cutoff
+
+In the complete campaign kit, open `campaign.html`, choose a strategy comparison and select **Borderline decisions** in the application explorer. The filter works offline. Follow a qualifying application to its recorded values and the named decision rule. The study guide explains the search population, precision, alternative decisions and commands for reproducing the results. The guide is in `CUTOFF_CASES.md` in the complete kit.

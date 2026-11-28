@@ -1,0 +1,25 @@
+{
+  "candidate_sha256": "e0c323ff0e8bc6428179106ed167dd52e85d65b12972c2a8e6eb18673ef9ee32",
+  "archive_manifest_sha256": "f75d8c848d1a285844d796d293eb7ae3b44bcbd8442d0d3282329332d07dc934",
+  "original_module2_sql_sha256": "5620d2e6b309c06000364b95a8c20cb2b141853b9cfc61faf29c9d741a83cf07",
+  "postgresql": "postgres (PostgreSQL) 16.2",
+  "all_archived_shards_checked": 500,
+  "paired_strategies": 20,
+  "distinct_displayed_applications": 63,
+  "unique_native_what_if_or_observed_scenarios": 1093,
+  "matched_expected_SQL_results": 1800,
+  "decision_classes": [
+    "APPROVE",
+    "COUNTEROFFER",
+    "DECLINE",
+    "MANUAL_REVIEW"
+  ],
+  "counts": {
+    "raw_neighbor_slots": 321,
+    "all_shown_slots": 480,
+    "gate_insensitive_slots": 294,
+    "gate_sensitive_slots": 186,
+    "invalid_policy_slots_excluded": 120
+  },
+  "all_passed": true
+}

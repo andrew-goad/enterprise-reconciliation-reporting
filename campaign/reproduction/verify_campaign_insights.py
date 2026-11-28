@@ -3,7 +3,6 @@ import argparse
 from collections import Counter
 import csv
 from decimal import Decimal
-from hashlib import sha256
 import json
 from pathlib import Path
 
@@ -61,14 +60,21 @@ def verify(kit,chrome):
                 if not node.evaluate('el=>el.open'):node.locator('summary').click()
                 require(node.locator('table').is_visible(),'Family details did not expand')
             require(page.locator('.family tbody tr').count()==20,'Missing comparison link')
-            with page.expect_download() as ev:page.locator('a[download]').click()
-            blob=ev.value.path(); require(sha256(blob.read_bytes()).digest()==sha256((kit/'Campaign_Insights.csv').read_bytes()).digest(),'Downloaded comparison file changed')
+            # Each download supports a different reading level. Inspect its exact filename and bytes.
+            for filename in ('Campaign_Insights.csv', 'Borderline_Narrative_Scorecard.csv'):
+                link = page.locator(f'a[download][href="{filename}"]')
+                require(link.count() == 1, f'Missing or ambiguous {filename} download')
+                with page.expect_download() as event:
+                    link.click()
+                downloaded = event.value
+                require(downloaded.suggested_filename == filename, f'Wrong download name for {filename}')
+                require(downloaded.path().read_bytes() == (kit/filename).read_bytes(), f'Downloaded file differs: {filename}')
             case_link=page.get_by_role('link',name='Follow a high-balance application');case_link.click()
             require('CG20' in page.url and 'APP-00000001' in page.url,'Wrong linked application')
             require(not errors,'Browser errors')
             widths.append(width);ctx.close()
         browser.close()
-    return {'portfolios':20,'policy_families':7,'exact_portfolio_principal_bridges':20,'reader_widths':widths,'download_hash_at_every_width':'verified','high_balance_setting_combinations':len(traces),'high_balance_path_changes_checked':3,'residual_case':'CG02 / APP-00000636'}
+    return {'portfolios':20,'policy_families':7,'exact_portfolio_principal_bridges':20,'reader_widths':widths,'download_hash_at_every_width':'verified', 'verified_downloads':['Campaign_Insights.csv','Borderline_Narrative_Scorecard.csv'],'high_balance_setting_combinations':len(traces),'high_balance_path_changes_checked':3,'residual_case':'CG02 / APP-00000636'}
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('kit',type=Path);ap.add_argument('--chromium',type=Path);ap.add_argument('--output',type=Path,required=True);args=ap.parse_args()
     receipt=verify(args.kit,args.chromium);args.output.write_text(json.dumps(receipt,indent=2)+'\n');print(receipt)

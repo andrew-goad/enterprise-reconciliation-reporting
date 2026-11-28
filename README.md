@@ -24,6 +24,12 @@ Of the 989 counteroffers whose recorded reason cited elevated risk and that beca
 
 [Read the CG02 walkthrough](campaign/CAMPAIGN_STORIES.md) · [Inspect the parameter replay](campaign/reproduction/cg02_drivers.json)
 
+### What happened to applications close to a policy limit?
+
+Select **Borderline decisions** to see the 15,341 CG02 applications inside a modeled default-risk or debt-to-income band under either policy. The policies flagged 9,892 and 8,960 respectively. The filter counts the 3,511 applications that qualified under both policies once. Select an application to see which rule put it on the list. Worked examples move one threshold and rerun the decision with the applicant and the other rules held fixed. [Open CG02 with the borderline filter selected](site/index.html#group=CG02&filter=borderline) · [Reproduce the cutoff study](campaign/CUTOFF_CASES.md)
+
+Fourteen CG02 applications received approval just outside the review band, within **0.01 percentage point** of the risk or debt-to-income boundary on the side that approved them. For one such approval, APP-00029058, modeled risk was **7.5995%**, just below the baseline’s **7.6000%** review boundary. Starting from the baseline’s 8% approval ceiling, five steps of 0.0001 percentage point brought it to 7.9995% and preserved the approval. The sixth step, to 7.9994%, moved the review boundary below the applicant’s risk and sent the same request to manual review. [Explore all 14 approvals](site/index.html#group=CG02&filter=borderline&scope=cleared) · [Inspect the tested application](site/index.html#group=CG02&filter=borderline&scope=cleared&side=baseline&rule=approve_max_estimated_pd_proxy&outcome=APPROVE&app=APP-00029058)
+
 ## Check which source version reached the decision engine
 
 Module 1 produced the applications that Module 2 evaluated. Matching IDs alone accepted both the old and revised inputs. Checking 11 applicant and risk fields against the 50,000 Module 2 baseline decisions exposed 54,006 differences with the old version and zero with the revised version. Follow the $8.07 change in one mortgage request from its source release through both policies in the [version and handoff exhibit](site/comparison-preview.html).
@@ -33,6 +39,8 @@ Module 1 produced the applications that Module 2 evaluated. Matching IDs alone a
 Counteroffer expansion gave more applicants an offer on each of three tested portfolios. The total amount offered fell by **$187.54 million** on the reference portfolio and **$220.06 million** on the near-prime portfolio. It rose by **$62.23 million** on the high-balance portfolio. The findings reconcile each result to new offers, lost offers and changes for applicants who kept an offer.
 
 The complete showcase covers seven policy families and 20 comparisons. Its one million observations count an application once within each comparison. Runs reuse application IDs. Offered amounts and losses are simulated. [Campaign findings](campaign/CAMPAIGN_FINDINGS.md) · [20-portfolio comparison](campaign/Campaign_Insights.csv)
+
+Across all 20 comparisons, **27,157 of 237,319** near-cutoff application comparisons changed decision under the challenger. The remaining 210,162 kept their decision. The paired totals and individual decision-group rows show where the changes occurred. [Cutoff results by portfolio and decision group](campaign/Borderline_Narrative_Scorecard.csv)
 
 ## Reproduce and review
 

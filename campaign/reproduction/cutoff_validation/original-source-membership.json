@@ -1,0 +1,2292 @@
+{
+  "scope": "Pinned original application values and run-level policy settings, exact-decimal inclusive boundaries, distinct IDs within each policy and gate union.",
+  "cds_commit": "ebd2b8e57f26d5ecc879690c1f513e347ce013dc",
+  "shards": 500,
+  "applications_per_run": 50000,
+  "union_by_pair": {
+    "CG02": {
+      "either_count": 15341,
+      "both_count": 3511,
+      "sorted_either_ids_sha256": "cc40357c3e81c1df48a5c1508765a6db760f572ac35eaa2b9806e6b07523d0e6"
+    },
+    "CG10": {
+      "either_count": 10911,
+      "both_count": 9467,
+      "sorted_either_ids_sha256": "f9b7e1540bf23334cb01ef0c390547e6dc515781d2af85be2cfb9fe1cc1a8d54"
+    },
+    "CG11": {
+      "either_count": 10613,
+      "both_count": 10613,
+      "sorted_either_ids_sha256": "36cec387d97089140f178f6cd1a670695d27649f158001f41c58e32d6e0af3ac"
+    },
+    "CG12": {
+      "either_count": 12280,
+      "both_count": 11318,
+      "sorted_either_ids_sha256": "599c387ade7d111a25186f0b3b0a11aeec03926936ac2ef870fdda4c98a5aa5f"
+    },
+    "CG13": {
+      "either_count": 9955,
+      "both_count": 9955,
+      "sorted_either_ids_sha256": "94df53b72e75cec9e9267924bce09e68f4eda62562de74c70c0190bf70123fd3"
+    },
+    "CG14": {
+      "either_count": 10013,
+      "both_count": 10013,
+      "sorted_either_ids_sha256": "152f384fa1319e62a7285f273a38a932d436e44c519fa06d3982f2c37844ead6"
+    },
+    "CG01": {
+      "either_count": 10231,
+      "both_count": 9092,
+      "sorted_either_ids_sha256": "0eccf2b3a07b932d8b3751802d0af325653c21aa487305333c96d26de4f0ffb9"
+    },
+    "CG03": {
+      "either_count": 17703,
+      "both_count": 3243,
+      "sorted_either_ids_sha256": "4dc506562022ce7e01cbb143371fcdb2a364a2ed6bf0fe7b1f695206a7a911c7"
+    },
+    "CG15": {
+      "either_count": 9780,
+      "both_count": 9780,
+      "sorted_either_ids_sha256": "4e375625203ace215814174b781d4e8b4732ba9aa535bc0d088cd88671418b2c"
+    },
+    "CG16": {
+      "either_count": 9892,
+      "both_count": 9892,
+      "sorted_either_ids_sha256": "527e8078a245efb500c01f8b2b9c5359b297eec71148f6c89bf8184775f94a59"
+    },
+    "CG17": {
+      "either_count": 9892,
+      "both_count": 9892,
+      "sorted_either_ids_sha256": "527e8078a245efb500c01f8b2b9c5359b297eec71148f6c89bf8184775f94a59"
+    },
+    "CG18": {
+      "either_count": 9892,
+      "both_count": 9892,
+      "sorted_either_ids_sha256": "527e8078a245efb500c01f8b2b9c5359b297eec71148f6c89bf8184775f94a59"
+    },
+    "CG19": {
+      "either_count": 10613,
+      "both_count": 10613,
+      "sorted_either_ids_sha256": "36cec387d97089140f178f6cd1a670695d27649f158001f41c58e32d6e0af3ac"
+    },
+    "CG20": {
+      "either_count": 9780,
+      "both_count": 9780,
+      "sorted_either_ids_sha256": "4e375625203ace215814174b781d4e8b4732ba9aa535bc0d088cd88671418b2c"
+    },
+    "CG04": {
+      "either_count": 9892,
+      "both_count": 9892,
+      "sorted_either_ids_sha256": "527e8078a245efb500c01f8b2b9c5359b297eec71148f6c89bf8184775f94a59"
+    },
+    "CG05": {
+      "either_count": 9892,
+      "both_count": 9892,
+      "sorted_either_ids_sha256": "527e8078a245efb500c01f8b2b9c5359b297eec71148f6c89bf8184775f94a59"
+    },
+    "CG06": {
+      "either_count": 9892,
+      "both_count": 9892,
+      "sorted_either_ids_sha256": "527e8078a245efb500c01f8b2b9c5359b297eec71148f6c89bf8184775f94a59"
+    },
+    "CG07": {
+      "either_count": 17677,
+      "both_count": 3213,
+      "sorted_either_ids_sha256": "ea635f9fceec3e7d30bedd860a67616fefc51fbab2d6b4bbb3cf05335d27ae33"
+    },
+    "CG08": {
+      "either_count": 17676,
+      "both_count": 3206,
+      "sorted_either_ids_sha256": "32dde7546612221923a191113dd029a0989ae65f16f0a96e0349574555af11e2"
+    },
+    "CG09": {
+      "either_count": 15394,
+      "both_count": 3513,
+      "sorted_either_ids_sha256": "0f51008f4bef7d93120789d43f07b86b727ef365bd40126387f40a49660a3147"
+    }
+  },
+  "near_approvals_by_run": {
+    "M2-01": {
+      "any": {
+        "count": 9,
+        "sorted_ids_sha256": "e55ae1a2c93b6a7dde18523c99a260272a5fabd9ca629b757e49d4efbf7abc6d"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 4,
+        "sorted_ids_sha256": "3523406ba0200fdb06f1827cce5fbe658b4478b38ae3460fd9fa89bee57e2b0c"
+      },
+      "approve_max_dti": {
+        "count": 5,
+        "sorted_ids_sha256": "ee54bdfe4b151a549ac5db905e0d7a104c2e63233eec140b53c748e83f41d581"
+      }
+    },
+    "M2-02": {
+      "any": {
+        "count": 5,
+        "sorted_ids_sha256": "96783245e6ec365fa6eb4a44c1b9f0158a1548a01549a6f4d781d6a8504c2b5e"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 1,
+        "sorted_ids_sha256": "c8551dded2d56884e0dfdf3b14c8745de51fdb547dfc33d0c79c7840b7dda8a0"
+      },
+      "approve_max_dti": {
+        "count": 4,
+        "sorted_ids_sha256": "ccadf10f6cdd3dff881a62fdf168eac780b90c470b2d15ed3cfabadabb673915"
+      }
+    },
+    "M2-03": {
+      "any": {
+        "count": 5,
+        "sorted_ids_sha256": "a99bbbc0ef216ee57547b3c9b147ccb9278c381458fe3f98a13c31f08d5bab15"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 1,
+        "sorted_ids_sha256": "5574118e05b71ae6c5f53ec0e2bcb2c6e2e3eaca87d175cbba3a61548b530865"
+      },
+      "approve_max_dti": {
+        "count": 4,
+        "sorted_ids_sha256": "6e29f25e0d512e6c8cf703b47891f00c6590175d1388b8e6c8dda57dd6483324"
+      }
+    },
+    "M2-04": {
+      "any": {
+        "count": 3,
+        "sorted_ids_sha256": "c9e9bcdc5d485abb3adf4dbf2fe233fb5cffa6b0de4949b410fa0cf073d54f3c"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 2,
+        "sorted_ids_sha256": "1f7be1f553ec23f5f4fa11f39110a1e40cdf6804a1adeedcbcd79c4f0c95cda8"
+      },
+      "approve_max_dti": {
+        "count": 1,
+        "sorted_ids_sha256": "bdc5dc7e8cb90fc2306458eb30dc9f02050d122379fda0b201f7983b67cffbd8"
+      }
+    },
+    "M2-05": {
+      "any": {
+        "count": 7,
+        "sorted_ids_sha256": "d2d49f71a4c91d877977e3960230c1d7bff2b28f84c87bb527601a4494f5906e"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 4,
+        "sorted_ids_sha256": "3523406ba0200fdb06f1827cce5fbe658b4478b38ae3460fd9fa89bee57e2b0c"
+      },
+      "approve_max_dti": {
+        "count": 3,
+        "sorted_ids_sha256": "9e216e94befc1e8e51e5863c8de4321aefd2ba4b4cfcf1e1d3ab31c1bbb99d31"
+      }
+    },
+    "M2-06": {
+      "any": {
+        "count": 9,
+        "sorted_ids_sha256": "e55ae1a2c93b6a7dde18523c99a260272a5fabd9ca629b757e49d4efbf7abc6d"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 4,
+        "sorted_ids_sha256": "3523406ba0200fdb06f1827cce5fbe658b4478b38ae3460fd9fa89bee57e2b0c"
+      },
+      "approve_max_dti": {
+        "count": 5,
+        "sorted_ids_sha256": "ee54bdfe4b151a549ac5db905e0d7a104c2e63233eec140b53c748e83f41d581"
+      }
+    },
+    "M2-07": {
+      "any": {
+        "count": 9,
+        "sorted_ids_sha256": "e55ae1a2c93b6a7dde18523c99a260272a5fabd9ca629b757e49d4efbf7abc6d"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 4,
+        "sorted_ids_sha256": "3523406ba0200fdb06f1827cce5fbe658b4478b38ae3460fd9fa89bee57e2b0c"
+      },
+      "approve_max_dti": {
+        "count": 5,
+        "sorted_ids_sha256": "ee54bdfe4b151a549ac5db905e0d7a104c2e63233eec140b53c748e83f41d581"
+      }
+    },
+    "M2-08": {
+      "any": {
+        "count": 9,
+        "sorted_ids_sha256": "e55ae1a2c93b6a7dde18523c99a260272a5fabd9ca629b757e49d4efbf7abc6d"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 4,
+        "sorted_ids_sha256": "3523406ba0200fdb06f1827cce5fbe658b4478b38ae3460fd9fa89bee57e2b0c"
+      },
+      "approve_max_dti": {
+        "count": 5,
+        "sorted_ids_sha256": "ee54bdfe4b151a549ac5db905e0d7a104c2e63233eec140b53c748e83f41d581"
+      }
+    },
+    "M2-09": {
+      "any": {
+        "count": 11,
+        "sorted_ids_sha256": "351509430f59d1049800721f80e12b6a343368449a276cc0301594caa83d29a4"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 6,
+        "sorted_ids_sha256": "faa0a684711bce8321b7530ade7e8c2e0941985d5f8dce24158bcb2b4488272f"
+      },
+      "approve_max_dti": {
+        "count": 5,
+        "sorted_ids_sha256": "ee54bdfe4b151a549ac5db905e0d7a104c2e63233eec140b53c748e83f41d581"
+      }
+    },
+    "M2-10": {
+      "any": {
+        "count": 8,
+        "sorted_ids_sha256": "f676865ce2eaf4446e1d33c8bc18b14bbbd10a9f724313140e0b57f2f48f0285"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 3,
+        "sorted_ids_sha256": "1bf45125d5a67811bc4f9d9239127c0bdc6ce125babb883410cafcaaa31394c5"
+      },
+      "approve_max_dti": {
+        "count": 5,
+        "sorted_ids_sha256": "ee54bdfe4b151a549ac5db905e0d7a104c2e63233eec140b53c748e83f41d581"
+      }
+    },
+    "M2-11": {
+      "any": {
+        "count": 3,
+        "sorted_ids_sha256": "c9e9bcdc5d485abb3adf4dbf2fe233fb5cffa6b0de4949b410fa0cf073d54f3c"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 2,
+        "sorted_ids_sha256": "1f7be1f553ec23f5f4fa11f39110a1e40cdf6804a1adeedcbcd79c4f0c95cda8"
+      },
+      "approve_max_dti": {
+        "count": 1,
+        "sorted_ids_sha256": "bdc5dc7e8cb90fc2306458eb30dc9f02050d122379fda0b201f7983b67cffbd8"
+      }
+    },
+    "M2-12": {
+      "any": {
+        "count": 2,
+        "sorted_ids_sha256": "5cefe8ce7d0e4cb15bc4fc27cc7faeb3d24080e83ab3b20e8d314cfa6f7279b6"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 1,
+        "sorted_ids_sha256": "012efd8e2461dc8e5e3430916b6d3157cd0eec710b8d8fae48ee1440747b0c15"
+      },
+      "approve_max_dti": {
+        "count": 1,
+        "sorted_ids_sha256": "bdc5dc7e8cb90fc2306458eb30dc9f02050d122379fda0b201f7983b67cffbd8"
+      }
+    },
+    "M2-13": {
+      "any": {
+        "count": 6,
+        "sorted_ids_sha256": "0791087861f44660f192a2b371729f9441169c5b76cd14ee35a34b5f8dd84116"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 1,
+        "sorted_ids_sha256": "5574118e05b71ae6c5f53ec0e2bcb2c6e2e3eaca87d175cbba3a61548b530865"
+      },
+      "approve_max_dti": {
+        "count": 5,
+        "sorted_ids_sha256": "96ad9757919c714457227ba7d6adf45ba7a364fae31dfd7c83714ae16c0eeccd"
+      }
+    },
+    "M2-16": {
+      "any": {
+        "count": 12,
+        "sorted_ids_sha256": "42b9168ed840edd571526d82e4e0d018d85a5d94776133f28a6f573682aa0679"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 8,
+        "sorted_ids_sha256": "f95175705bcd2a2e4513e4f8455905c015e675df589d56bb49031044f567a301"
+      },
+      "approve_max_dti": {
+        "count": 4,
+        "sorted_ids_sha256": "cd7e4263c9daf7036b274e4325a7c52794b95d0081948ac45688c4f3992edf19"
+      }
+    },
+    "M2-17": {
+      "any": {
+        "count": 3,
+        "sorted_ids_sha256": "18ae52009236332c41795c5581b7790e4011fd9be7b272131203f2589d9297f9"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 0,
+        "sorted_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "approve_max_dti": {
+        "count": 3,
+        "sorted_ids_sha256": "18ae52009236332c41795c5581b7790e4011fd9be7b272131203f2589d9297f9"
+      }
+    },
+    "M2-18": {
+      "any": {
+        "count": 10,
+        "sorted_ids_sha256": "4081e1b08a08783041215651625038c025844c6259766edfec8854c9a1aa4356"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 8,
+        "sorted_ids_sha256": "f95175705bcd2a2e4513e4f8455905c015e675df589d56bb49031044f567a301"
+      },
+      "approve_max_dti": {
+        "count": 2,
+        "sorted_ids_sha256": "345776ff26f00798c1459c8f986637309770bdbf436b700d57a32d841fcbd2b0"
+      }
+    },
+    "M2-19": {
+      "any": {
+        "count": 5,
+        "sorted_ids_sha256": "0e79bb2e7a9f9c06fc9d3c82110cfe82c32b3d48ff22d272cd35c668a8a79e4a"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 4,
+        "sorted_ids_sha256": "ced96f8f89b2ea8333140e5330135657580f0f136e7cafeabf577f089e4dff28"
+      },
+      "approve_max_dti": {
+        "count": 1,
+        "sorted_ids_sha256": "3d034dab71b364502a0928145554ef995bee99979bb990ca4e8dc0daabf0e4ad"
+      }
+    },
+    "M2-20": {
+      "any": {
+        "count": 2,
+        "sorted_ids_sha256": "13f52c8af7e4166cc9f5b819db978c8121a3f5eb7d0f7907216e6b356fc73e40"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 1,
+        "sorted_ids_sha256": "61f995d3feb27491ece50eacaf532749c9388cee417105f6cb1706627529cc49"
+      },
+      "approve_max_dti": {
+        "count": 1,
+        "sorted_ids_sha256": "3d034dab71b364502a0928145554ef995bee99979bb990ca4e8dc0daabf0e4ad"
+      }
+    },
+    "M2-22": {
+      "any": {
+        "count": 7,
+        "sorted_ids_sha256": "6cbf9ec0d6178d91d940d0f132e556ae0ed59d4624f5c92b2c2585d6a62c2bc3"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 5,
+        "sorted_ids_sha256": "bb5a8e6ebb86e2675fd2ff4ff8644730c1d2bc868990f5342fbadd6d80346fa0"
+      },
+      "approve_max_dti": {
+        "count": 2,
+        "sorted_ids_sha256": "d116045a3be2fd339c7a3c8344d7b965579e1b77741871226d76c719a0d93bf6"
+      }
+    },
+    "M2-23": {
+      "any": {
+        "count": 6,
+        "sorted_ids_sha256": "27cc1a0b385b49d7fc3657a516f79ef8089978dada9d029ee2c17d17606ed5e6"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 4,
+        "sorted_ids_sha256": "ca5d988eda7bbc8f5badc4dfc663c31522b282090b832bd5b481251c8db5a3a8"
+      },
+      "approve_max_dti": {
+        "count": 2,
+        "sorted_ids_sha256": "d116045a3be2fd339c7a3c8344d7b965579e1b77741871226d76c719a0d93bf6"
+      }
+    },
+    "M2-25": {
+      "any": {
+        "count": 8,
+        "sorted_ids_sha256": "cca96ca0a87977b1ca77463a8faa05659086ae6757e64eed9bd4b8e3876462e4"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 5,
+        "sorted_ids_sha256": "b9e67b03c355b71dd8848b6f18bb0548e96c8a1ed0f0794dfc08c25bf6d608e6"
+      },
+      "approve_max_dti": {
+        "count": 3,
+        "sorted_ids_sha256": "ba6430fc3dccbaec0134901c8622174cf81522f6b35d6201461ca1df442f2610"
+      }
+    },
+    "M2-26": {
+      "any": {
+        "count": 8,
+        "sorted_ids_sha256": "cca96ca0a87977b1ca77463a8faa05659086ae6757e64eed9bd4b8e3876462e4"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 5,
+        "sorted_ids_sha256": "b9e67b03c355b71dd8848b6f18bb0548e96c8a1ed0f0794dfc08c25bf6d608e6"
+      },
+      "approve_max_dti": {
+        "count": 3,
+        "sorted_ids_sha256": "ba6430fc3dccbaec0134901c8622174cf81522f6b35d6201461ca1df442f2610"
+      }
+    },
+    "M2-28": {
+      "any": {
+        "count": 10,
+        "sorted_ids_sha256": "12d10beae489153344dd2edd43f086396f58625f385925709ed6ef78a961b882"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 8,
+        "sorted_ids_sha256": "6f61ec8fcabea346977da0cfbdb4dae35d28e677667b383ec3b872cbdae31076"
+      },
+      "approve_max_dti": {
+        "count": 2,
+        "sorted_ids_sha256": "d116045a3be2fd339c7a3c8344d7b965579e1b77741871226d76c719a0d93bf6"
+      }
+    },
+    "M2-29": {
+      "any": {
+        "count": 8,
+        "sorted_ids_sha256": "6b7d6a4c2bbd6ad07ef4b611d7140c117f2f386d529679be2b3032ef70ab7ebd"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 6,
+        "sorted_ids_sha256": "8e8f29d15ab482876ad56f94b1663d02f97bfb3e0b3edaef3ea79be87b7a5614"
+      },
+      "approve_max_dti": {
+        "count": 2,
+        "sorted_ids_sha256": "d116045a3be2fd339c7a3c8344d7b965579e1b77741871226d76c719a0d93bf6"
+      }
+    },
+    "M2-33": {
+      "any": {
+        "count": 9,
+        "sorted_ids_sha256": "e55ae1a2c93b6a7dde18523c99a260272a5fabd9ca629b757e49d4efbf7abc6d"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 4,
+        "sorted_ids_sha256": "3523406ba0200fdb06f1827cce5fbe658b4478b38ae3460fd9fa89bee57e2b0c"
+      },
+      "approve_max_dti": {
+        "count": 5,
+        "sorted_ids_sha256": "ee54bdfe4b151a549ac5db905e0d7a104c2e63233eec140b53c748e83f41d581"
+      }
+    },
+    "M2-34": {
+      "any": {
+        "count": 9,
+        "sorted_ids_sha256": "e55ae1a2c93b6a7dde18523c99a260272a5fabd9ca629b757e49d4efbf7abc6d"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 4,
+        "sorted_ids_sha256": "3523406ba0200fdb06f1827cce5fbe658b4478b38ae3460fd9fa89bee57e2b0c"
+      },
+      "approve_max_dti": {
+        "count": 5,
+        "sorted_ids_sha256": "ee54bdfe4b151a549ac5db905e0d7a104c2e63233eec140b53c748e83f41d581"
+      }
+    },
+    "M2-35": {
+      "any": {
+        "count": 9,
+        "sorted_ids_sha256": "e55ae1a2c93b6a7dde18523c99a260272a5fabd9ca629b757e49d4efbf7abc6d"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 4,
+        "sorted_ids_sha256": "3523406ba0200fdb06f1827cce5fbe658b4478b38ae3460fd9fa89bee57e2b0c"
+      },
+      "approve_max_dti": {
+        "count": 5,
+        "sorted_ids_sha256": "ee54bdfe4b151a549ac5db905e0d7a104c2e63233eec140b53c748e83f41d581"
+      }
+    },
+    "M2-36": {
+      "any": {
+        "count": 9,
+        "sorted_ids_sha256": "e55ae1a2c93b6a7dde18523c99a260272a5fabd9ca629b757e49d4efbf7abc6d"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 4,
+        "sorted_ids_sha256": "3523406ba0200fdb06f1827cce5fbe658b4478b38ae3460fd9fa89bee57e2b0c"
+      },
+      "approve_max_dti": {
+        "count": 5,
+        "sorted_ids_sha256": "ee54bdfe4b151a549ac5db905e0d7a104c2e63233eec140b53c748e83f41d581"
+      }
+    },
+    "M2-37": {
+      "any": {
+        "count": 7,
+        "sorted_ids_sha256": "d2d49f71a4c91d877977e3960230c1d7bff2b28f84c87bb527601a4494f5906e"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 4,
+        "sorted_ids_sha256": "3523406ba0200fdb06f1827cce5fbe658b4478b38ae3460fd9fa89bee57e2b0c"
+      },
+      "approve_max_dti": {
+        "count": 3,
+        "sorted_ids_sha256": "9e216e94befc1e8e51e5863c8de4321aefd2ba4b4cfcf1e1d3ab31c1bbb99d31"
+      }
+    },
+    "M2-38": {
+      "any": {
+        "count": 10,
+        "sorted_ids_sha256": "4081e1b08a08783041215651625038c025844c6259766edfec8854c9a1aa4356"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 8,
+        "sorted_ids_sha256": "f95175705bcd2a2e4513e4f8455905c015e675df589d56bb49031044f567a301"
+      },
+      "approve_max_dti": {
+        "count": 2,
+        "sorted_ids_sha256": "345776ff26f00798c1459c8f986637309770bdbf436b700d57a32d841fcbd2b0"
+      }
+    },
+    "M2-39": {
+      "any": {
+        "count": 8,
+        "sorted_ids_sha256": "6b7d6a4c2bbd6ad07ef4b611d7140c117f2f386d529679be2b3032ef70ab7ebd"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 6,
+        "sorted_ids_sha256": "8e8f29d15ab482876ad56f94b1663d02f97bfb3e0b3edaef3ea79be87b7a5614"
+      },
+      "approve_max_dti": {
+        "count": 2,
+        "sorted_ids_sha256": "d116045a3be2fd339c7a3c8344d7b965579e1b77741871226d76c719a0d93bf6"
+      }
+    }
+  },
+  "borderline_by_decision_transition": {
+    "CG02": {
+      "APPROVE -> APPROVE": 0,
+      "APPROVE -> COUNTEROFFER": 0,
+      "APPROVE -> MANUAL_REVIEW": 0,
+      "APPROVE -> DECLINE": 0,
+      "COUNTEROFFER -> APPROVE": 492,
+      "COUNTEROFFER -> COUNTEROFFER": 4345,
+      "COUNTEROFFER -> MANUAL_REVIEW": 845,
+      "COUNTEROFFER -> DECLINE": 0,
+      "MANUAL_REVIEW -> APPROVE": 1215,
+      "MANUAL_REVIEW -> COUNTEROFFER": 233,
+      "MANUAL_REVIEW -> MANUAL_REVIEW": 2230,
+      "MANUAL_REVIEW -> DECLINE": 0,
+      "DECLINE -> APPROVE": 0,
+      "DECLINE -> COUNTEROFFER": 303,
+      "DECLINE -> MANUAL_REVIEW": 501,
+      "DECLINE -> DECLINE": 5177
+    },
+    "CG10": {
+      "APPROVE -> APPROVE": 0,
+      "APPROVE -> COUNTEROFFER": 47,
+      "APPROVE -> MANUAL_REVIEW": 32,
+      "APPROVE -> DECLINE": 0,
+      "COUNTEROFFER -> APPROVE": 0,
+      "COUNTEROFFER -> COUNTEROFFER": 3867,
+      "COUNTEROFFER -> MANUAL_REVIEW": 310,
+      "COUNTEROFFER -> DECLINE": 144,
+      "MANUAL_REVIEW -> APPROVE": 0,
+      "MANUAL_REVIEW -> COUNTEROFFER": 713,
+      "MANUAL_REVIEW -> MANUAL_REVIEW": 1826,
+      "MANUAL_REVIEW -> DECLINE": 371,
+      "DECLINE -> APPROVE": 0,
+      "DECLINE -> COUNTEROFFER": 0,
+      "DECLINE -> MANUAL_REVIEW": 0,
+      "DECLINE -> DECLINE": 3601
+    },
+    "CG11": {
+      "APPROVE -> APPROVE": 0,
+      "APPROVE -> COUNTEROFFER": 0,
+      "APPROVE -> MANUAL_REVIEW": 0,
+      "APPROVE -> DECLINE": 0,
+      "COUNTEROFFER -> APPROVE": 0,
+      "COUNTEROFFER -> COUNTEROFFER": 3537,
+      "COUNTEROFFER -> MANUAL_REVIEW": 637,
+      "COUNTEROFFER -> DECLINE": 0,
+      "MANUAL_REVIEW -> APPROVE": 0,
+      "MANUAL_REVIEW -> COUNTEROFFER": 257,
+      "MANUAL_REVIEW -> MANUAL_REVIEW": 2609,
+      "MANUAL_REVIEW -> DECLINE": 0,
+      "DECLINE -> APPROVE": 0,
+      "DECLINE -> COUNTEROFFER": 0,
+      "DECLINE -> MANUAL_REVIEW": 0,
+      "DECLINE -> DECLINE": 3573
+    },
+    "CG12": {
+      "APPROVE -> APPROVE": 0,
+      "APPROVE -> COUNTEROFFER": 36,
+      "APPROVE -> MANUAL_REVIEW": 25,
+      "APPROVE -> DECLINE": 0,
+      "COUNTEROFFER -> APPROVE": 0,
+      "COUNTEROFFER -> COUNTEROFFER": 2630,
+      "COUNTEROFFER -> MANUAL_REVIEW": 182,
+      "COUNTEROFFER -> DECLINE": 228,
+      "MANUAL_REVIEW -> APPROVE": 0,
+      "MANUAL_REVIEW -> COUNTEROFFER": 455,
+      "MANUAL_REVIEW -> MANUAL_REVIEW": 1582,
+      "MANUAL_REVIEW -> DECLINE": 590,
+      "DECLINE -> APPROVE": 0,
+      "DECLINE -> COUNTEROFFER": 0,
+      "DECLINE -> MANUAL_REVIEW": 0,
+      "DECLINE -> DECLINE": 6552
+    },
+    "CG13": {
+      "APPROVE -> APPROVE": 0,
+      "APPROVE -> COUNTEROFFER": 0,
+      "APPROVE -> MANUAL_REVIEW": 0,
+      "APPROVE -> DECLINE": 0,
+      "COUNTEROFFER -> APPROVE": 0,
+      "COUNTEROFFER -> COUNTEROFFER": 2544,
+      "COUNTEROFFER -> MANUAL_REVIEW": 840,
+      "COUNTEROFFER -> DECLINE": 0,
+      "MANUAL_REVIEW -> APPROVE": 0,
+      "MANUAL_REVIEW -> COUNTEROFFER": 247,
+      "MANUAL_REVIEW -> MANUAL_REVIEW": 2600,
+      "MANUAL_REVIEW -> DECLINE": 0,
+      "DECLINE -> APPROVE": 0,
+      "DECLINE -> COUNTEROFFER": 0,
+      "DECLINE -> MANUAL_REVIEW": 0,
+      "DECLINE -> DECLINE": 3724
+    },
+    "CG14": {
+      "APPROVE -> APPROVE": 0,
+      "APPROVE -> COUNTEROFFER": 0,
+      "APPROVE -> MANUAL_REVIEW": 0,
+      "APPROVE -> DECLINE": 0,
+      "COUNTEROFFER -> APPROVE": 0,
+      "COUNTEROFFER -> COUNTEROFFER": 2539,
+      "COUNTEROFFER -> MANUAL_REVIEW": 932,
+      "COUNTEROFFER -> DECLINE": 0,
+      "MANUAL_REVIEW -> APPROVE": 0,
+      "MANUAL_REVIEW -> COUNTEROFFER": 252,
+      "MANUAL_REVIEW -> MANUAL_REVIEW": 2605,
+      "MANUAL_REVIEW -> DECLINE": 0,
+      "DECLINE -> APPROVE": 0,
+      "DECLINE -> COUNTEROFFER": 0,
+      "DECLINE -> MANUAL_REVIEW": 0,
+      "DECLINE -> DECLINE": 3685
+    },
+    "CG01": {
+      "APPROVE -> APPROVE": 0,
+      "APPROVE -> COUNTEROFFER": 35,
+      "APPROVE -> MANUAL_REVIEW": 40,
+      "APPROVE -> DECLINE": 0,
+      "COUNTEROFFER -> APPROVE": 0,
+      "COUNTEROFFER -> COUNTEROFFER": 3176,
+      "COUNTEROFFER -> MANUAL_REVIEW": 212,
+      "COUNTEROFFER -> DECLINE": 130,
+      "MANUAL_REVIEW -> APPROVE": 0,
+      "MANUAL_REVIEW -> COUNTEROFFER": 514,
+      "MANUAL_REVIEW -> MANUAL_REVIEW": 2022,
+      "MANUAL_REVIEW -> DECLINE": 332,
+      "DECLINE -> APPROVE": 0,
+      "DECLINE -> COUNTEROFFER": 0,
+      "DECLINE -> MANUAL_REVIEW": 0,
+      "DECLINE -> DECLINE": 3770
+    },
+    "CG03": {
+      "APPROVE -> APPROVE": 0,
+      "APPROVE -> COUNTEROFFER": 32,
+      "APPROVE -> MANUAL_REVIEW": 1260,
+      "APPROVE -> DECLINE": 0,
+      "COUNTEROFFER -> APPROVE": 0,
+      "COUNTEROFFER -> COUNTEROFFER": 5363,
+      "COUNTEROFFER -> MANUAL_REVIEW": 67,
+      "COUNTEROFFER -> DECLINE": 283,
+      "MANUAL_REVIEW -> APPROVE": 0,
+      "MANUAL_REVIEW -> COUNTEROFFER": 169,
+      "MANUAL_REVIEW -> MANUAL_REVIEW": 3476,
+      "MANUAL_REVIEW -> DECLINE": 423,
+      "DECLINE -> APPROVE": 0,
+      "DECLINE -> COUNTEROFFER": 0,
+      "DECLINE -> MANUAL_REVIEW": 0,
+      "DECLINE -> DECLINE": 6630
+    },
+    "CG15": {
+      "APPROVE -> APPROVE": 0,
+      "APPROVE -> COUNTEROFFER": 0,
+      "APPROVE -> MANUAL_REVIEW": 0,
+      "APPROVE -> DECLINE": 0,
+      "COUNTEROFFER -> APPROVE": 0,
+      "COUNTEROFFER -> COUNTEROFFER": 2476,
+      "COUNTEROFFER -> MANUAL_REVIEW": 299,
+      "COUNTEROFFER -> DECLINE": 0,
+      "MANUAL_REVIEW -> APPROVE": 0,
+      "MANUAL_REVIEW -> COUNTEROFFER": 225,
+      "MANUAL_REVIEW -> MANUAL_REVIEW": 2989,
+      "MANUAL_REVIEW -> DECLINE": 0,
+      "DECLINE -> APPROVE": 0,
+      "DECLINE -> COUNTEROFFER": 0,
+      "DECLINE -> MANUAL_REVIEW": 0,
+      "DECLINE -> DECLINE": 3791
+    },
+    "CG16": {
+      "APPROVE -> APPROVE": 0,
+      "APPROVE -> COUNTEROFFER": 0,
+      "APPROVE -> MANUAL_REVIEW": 0,
+      "APPROVE -> DECLINE": 0,
+      "COUNTEROFFER -> APPROVE": 0,
+      "COUNTEROFFER -> COUNTEROFFER": 2673,
+      "COUNTEROFFER -> MANUAL_REVIEW": 624,
+      "COUNTEROFFER -> DECLINE": 0,
+      "MANUAL_REVIEW -> APPROVE": 0,
+      "MANUAL_REVIEW -> COUNTEROFFER": 169,
+      "MANUAL_REVIEW -> MANUAL_REVIEW": 2688,
+      "MANUAL_REVIEW -> DECLINE": 0,
+      "DECLINE -> APPROVE": 0,
+      "DECLINE -> COUNTEROFFER": 0,
+      "DECLINE -> MANUAL_REVIEW": 0,
+      "DECLINE -> DECLINE": 3738
+    },
+    "CG17": {
+      "APPROVE -> APPROVE": 0,
+      "APPROVE -> COUNTEROFFER": 0,
+      "APPROVE -> MANUAL_REVIEW": 0,
+      "APPROVE -> DECLINE": 0,
+      "COUNTEROFFER -> APPROVE": 0,
+      "COUNTEROFFER -> COUNTEROFFER": 2573,
+      "COUNTEROFFER -> MANUAL_REVIEW": 624,
+      "COUNTEROFFER -> DECLINE": 0,
+      "MANUAL_REVIEW -> APPROVE": 0,
+      "MANUAL_REVIEW -> COUNTEROFFER": 169,
+      "MANUAL_REVIEW -> MANUAL_REVIEW": 2788,
+      "MANUAL_REVIEW -> DECLINE": 0,
+      "DECLINE -> APPROVE": 0,
+      "DECLINE -> COUNTEROFFER": 0,
+      "DECLINE -> MANUAL_REVIEW": 0,
+      "DECLINE -> DECLINE": 3738
+    },
+    "CG18": {
+      "APPROVE -> APPROVE": 0,
+      "APPROVE -> COUNTEROFFER": 0,
+      "APPROVE -> MANUAL_REVIEW": 0,
+      "APPROVE -> DECLINE": 0,
+      "COUNTEROFFER -> APPROVE": 0,
+      "COUNTEROFFER -> COUNTEROFFER": 3308,
+      "COUNTEROFFER -> MANUAL_REVIEW": 30,
+      "COUNTEROFFER -> DECLINE": 0,
+      "MANUAL_REVIEW -> APPROVE": 0,
+      "MANUAL_REVIEW -> COUNTEROFFER": 277,
+      "MANUAL_REVIEW -> MANUAL_REVIEW": 2539,
+      "MANUAL_REVIEW -> DECLINE": 0,
+      "DECLINE -> APPROVE": 0,
+      "DECLINE -> COUNTEROFFER": 0,
+      "DECLINE -> MANUAL_REVIEW": 0,
+      "DECLINE -> DECLINE": 3738
+    },
+    "CG19": {
+      "APPROVE -> APPROVE": 0,
+      "APPROVE -> COUNTEROFFER": 0,
+      "APPROVE -> MANUAL_REVIEW": 0,
+      "APPROVE -> DECLINE": 0,
+      "COUNTEROFFER -> APPROVE": 0,
+      "COUNTEROFFER -> COUNTEROFFER": 4139,
+      "COUNTEROFFER -> MANUAL_REVIEW": 35,
+      "COUNTEROFFER -> DECLINE": 0,
+      "MANUAL_REVIEW -> APPROVE": 0,
+      "MANUAL_REVIEW -> COUNTEROFFER": 259,
+      "MANUAL_REVIEW -> MANUAL_REVIEW": 2607,
+      "MANUAL_REVIEW -> DECLINE": 0,
+      "DECLINE -> APPROVE": 0,
+      "DECLINE -> COUNTEROFFER": 0,
+      "DECLINE -> MANUAL_REVIEW": 0,
+      "DECLINE -> DECLINE": 3573
+    },
+    "CG20": {
+      "APPROVE -> APPROVE": 0,
+      "APPROVE -> COUNTEROFFER": 0,
+      "APPROVE -> MANUAL_REVIEW": 0,
+      "APPROVE -> DECLINE": 0,
+      "COUNTEROFFER -> APPROVE": 0,
+      "COUNTEROFFER -> COUNTEROFFER": 2737,
+      "COUNTEROFFER -> MANUAL_REVIEW": 38,
+      "COUNTEROFFER -> DECLINE": 0,
+      "MANUAL_REVIEW -> APPROVE": 0,
+      "MANUAL_REVIEW -> COUNTEROFFER": 883,
+      "MANUAL_REVIEW -> MANUAL_REVIEW": 2331,
+      "MANUAL_REVIEW -> DECLINE": 0,
+      "DECLINE -> APPROVE": 0,
+      "DECLINE -> COUNTEROFFER": 0,
+      "DECLINE -> MANUAL_REVIEW": 0,
+      "DECLINE -> DECLINE": 3791
+    },
+    "CG04": {
+      "APPROVE -> APPROVE": 0,
+      "APPROVE -> COUNTEROFFER": 0,
+      "APPROVE -> MANUAL_REVIEW": 0,
+      "APPROVE -> DECLINE": 0,
+      "COUNTEROFFER -> APPROVE": 0,
+      "COUNTEROFFER -> COUNTEROFFER": 2763,
+      "COUNTEROFFER -> MANUAL_REVIEW": 575,
+      "COUNTEROFFER -> DECLINE": 0,
+      "MANUAL_REVIEW -> APPROVE": 0,
+      "MANUAL_REVIEW -> COUNTEROFFER": 276,
+      "MANUAL_REVIEW -> MANUAL_REVIEW": 2540,
+      "MANUAL_REVIEW -> DECLINE": 0,
+      "DECLINE -> APPROVE": 0,
+      "DECLINE -> COUNTEROFFER": 0,
+      "DECLINE -> MANUAL_REVIEW": 0,
+      "DECLINE -> DECLINE": 3738
+    },
+    "CG05": {
+      "APPROVE -> APPROVE": 0,
+      "APPROVE -> COUNTEROFFER": 0,
+      "APPROVE -> MANUAL_REVIEW": 0,
+      "APPROVE -> DECLINE": 0,
+      "COUNTEROFFER -> APPROVE": 0,
+      "COUNTEROFFER -> COUNTEROFFER": 2689,
+      "COUNTEROFFER -> MANUAL_REVIEW": 649,
+      "COUNTEROFFER -> DECLINE": 0,
+      "MANUAL_REVIEW -> APPROVE": 0,
+      "MANUAL_REVIEW -> COUNTEROFFER": 170,
+      "MANUAL_REVIEW -> MANUAL_REVIEW": 2646,
+      "MANUAL_REVIEW -> DECLINE": 0,
+      "DECLINE -> APPROVE": 0,
+      "DECLINE -> COUNTEROFFER": 0,
+      "DECLINE -> MANUAL_REVIEW": 0,
+      "DECLINE -> DECLINE": 3738
+    },
+    "CG06": {
+      "APPROVE -> APPROVE": 0,
+      "APPROVE -> COUNTEROFFER": 0,
+      "APPROVE -> MANUAL_REVIEW": 0,
+      "APPROVE -> DECLINE": 0,
+      "COUNTEROFFER -> APPROVE": 0,
+      "COUNTEROFFER -> COUNTEROFFER": 3338,
+      "COUNTEROFFER -> MANUAL_REVIEW": 0,
+      "COUNTEROFFER -> DECLINE": 0,
+      "MANUAL_REVIEW -> APPROVE": 0,
+      "MANUAL_REVIEW -> COUNTEROFFER": 0,
+      "MANUAL_REVIEW -> MANUAL_REVIEW": 2355,
+      "MANUAL_REVIEW -> DECLINE": 461,
+      "DECLINE -> APPROVE": 0,
+      "DECLINE -> COUNTEROFFER": 0,
+      "DECLINE -> MANUAL_REVIEW": 0,
+      "DECLINE -> DECLINE": 3738
+    },
+    "CG07": {
+      "APPROVE -> APPROVE": 0,
+      "APPROVE -> COUNTEROFFER": 16,
+      "APPROVE -> MANUAL_REVIEW": 1196,
+      "APPROVE -> DECLINE": 0,
+      "COUNTEROFFER -> APPROVE": 0,
+      "COUNTEROFFER -> COUNTEROFFER": 5523,
+      "COUNTEROFFER -> MANUAL_REVIEW": 77,
+      "COUNTEROFFER -> DECLINE": 288,
+      "MANUAL_REVIEW -> APPROVE": 0,
+      "MANUAL_REVIEW -> COUNTEROFFER": 124,
+      "MANUAL_REVIEW -> MANUAL_REVIEW": 3387,
+      "MANUAL_REVIEW -> DECLINE": 414,
+      "DECLINE -> APPROVE": 0,
+      "DECLINE -> COUNTEROFFER": 0,
+      "DECLINE -> MANUAL_REVIEW": 0,
+      "DECLINE -> DECLINE": 6652
+    },
+    "CG08": {
+      "APPROVE -> APPROVE": 0,
+      "APPROVE -> COUNTEROFFER": 17,
+      "APPROVE -> MANUAL_REVIEW": 1180,
+      "APPROVE -> DECLINE": 0,
+      "COUNTEROFFER -> APPROVE": 0,
+      "COUNTEROFFER -> COUNTEROFFER": 5541,
+      "COUNTEROFFER -> MANUAL_REVIEW": 84,
+      "COUNTEROFFER -> DECLINE": 288,
+      "MANUAL_REVIEW -> APPROVE": 0,
+      "MANUAL_REVIEW -> COUNTEROFFER": 133,
+      "MANUAL_REVIEW -> MANUAL_REVIEW": 3359,
+      "MANUAL_REVIEW -> DECLINE": 413,
+      "DECLINE -> APPROVE": 0,
+      "DECLINE -> COUNTEROFFER": 0,
+      "DECLINE -> MANUAL_REVIEW": 0,
+      "DECLINE -> DECLINE": 6661
+    },
+    "CG09": {
+      "APPROVE -> APPROVE": 0,
+      "APPROVE -> COUNTEROFFER": 0,
+      "APPROVE -> MANUAL_REVIEW": 0,
+      "APPROVE -> DECLINE": 0,
+      "COUNTEROFFER -> APPROVE": 515,
+      "COUNTEROFFER -> COUNTEROFFER": 4163,
+      "COUNTEROFFER -> MANUAL_REVIEW": 893,
+      "COUNTEROFFER -> DECLINE": 0,
+      "MANUAL_REVIEW -> APPROVE": 1323,
+      "MANUAL_REVIEW -> COUNTEROFFER": 242,
+      "MANUAL_REVIEW -> MANUAL_REVIEW": 2296,
+      "MANUAL_REVIEW -> DECLINE": 0,
+      "DECLINE -> APPROVE": 0,
+      "DECLINE -> COUNTEROFFER": 296,
+      "DECLINE -> MANUAL_REVIEW": 511,
+      "DECLINE -> DECLINE": 5155
+    }
+  },
+  "pairs": {
+    "CG02": [
+      "M2-01",
+      "M2-03"
+    ],
+    "CG10": [
+      "M2-16",
+      "M2-17"
+    ],
+    "CG11": [
+      "M2-16",
+      "M2-18"
+    ],
+    "CG12": [
+      "M2-19",
+      "M2-20"
+    ],
+    "CG13": [
+      "M2-22",
+      "M2-23"
+    ],
+    "CG14": [
+      "M2-25",
+      "M2-26"
+    ],
+    "CG01": [
+      "M2-01",
+      "M2-02"
+    ],
+    "CG03": [
+      "M2-01",
+      "M2-04"
+    ],
+    "CG15": [
+      "M2-28",
+      "M2-29"
+    ],
+    "CG16": [
+      "M2-33",
+      "M2-34"
+    ],
+    "CG17": [
+      "M2-35",
+      "M2-36"
+    ],
+    "CG18": [
+      "M2-01",
+      "M2-37"
+    ],
+    "CG19": [
+      "M2-16",
+      "M2-38"
+    ],
+    "CG20": [
+      "M2-28",
+      "M2-39"
+    ],
+    "CG04": [
+      "M2-01",
+      "M2-05"
+    ],
+    "CG05": [
+      "M2-01",
+      "M2-06"
+    ],
+    "CG06": [
+      "M2-01",
+      "M2-07"
+    ],
+    "CG07": [
+      "M2-08",
+      "M2-11"
+    ],
+    "CG08": [
+      "M2-10",
+      "M2-12"
+    ],
+    "CG09": [
+      "M2-09",
+      "M2-13"
+    ]
+  },
+  "runs": {
+    "M2-01": {
+      "any": {
+        "count": 9892,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 3338,
+          "MANUAL_REVIEW": 2816,
+          "DECLINE": 3738
+        },
+        "sorted_ids_sha256": "527e8078a245efb500c01f8b2b9c5359b297eec71148f6c89bf8184775f94a59"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 985,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 569,
+          "MANUAL_REVIEW": 376,
+          "DECLINE": 40
+        },
+        "sorted_ids_sha256": "0252de6c5f6c98ded1bd2aefc19b2ec4a6922c847c7a49728d3b481ca181c95b"
+      },
+      "approve_max_dti": {
+        "count": 6831,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2714,
+          "MANUAL_REVIEW": 2312,
+          "DECLINE": 1805
+        },
+        "sorted_ids_sha256": "8507905b58bee76f2e10cb8ab47488d5e2ec453cbefcbc0161d2e64a64cec89a"
+      },
+      "decline_min_dti": {
+        "count": 2261,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 158,
+          "MANUAL_REVIEW": 201,
+          "DECLINE": 1902
+        },
+        "sorted_ids_sha256": "4c58a4110a1fa328e4d037c8c161e765159211c341b89bca5313d9049f7f5965"
+      }
+    },
+    "M2-02": {
+      "any": {
+        "count": 9431,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2971,
+          "MANUAL_REVIEW": 2259,
+          "DECLINE": 4201
+        },
+        "sorted_ids_sha256": "0bcef33915f182070f6c34724cae5b4487bf20082a802d635f0b0223daba72be"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 441,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 294,
+          "MANUAL_REVIEW": 101,
+          "DECLINE": 46
+        },
+        "sorted_ids_sha256": "71b301f07af2da8d0e62f30fe1a93d2d436ba7d5107bb382a27bee0dbb6bd5f5"
+      },
+      "approve_max_dti": {
+        "count": 6831,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2604,
+          "MANUAL_REVIEW": 2050,
+          "DECLINE": 2177
+        },
+        "sorted_ids_sha256": "8507905b58bee76f2e10cb8ab47488d5e2ec453cbefcbc0161d2e64a64cec89a"
+      },
+      "decline_min_dti": {
+        "count": 2261,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 134,
+          "MANUAL_REVIEW": 135,
+          "DECLINE": 1992
+        },
+        "sorted_ids_sha256": "4c58a4110a1fa328e4d037c8c161e765159211c341b89bca5313d9049f7f5965"
+      }
+    },
+    "M2-03": {
+      "any": {
+        "count": 8960,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 3053,
+          "MANUAL_REVIEW": 2609,
+          "DECLINE": 3298
+        },
+        "sorted_ids_sha256": "78bf79ab659807ae3e9dff2a32612b72308a93ce27deb16ef0e23b129b6bf329"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 1316,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 806,
+          "MANUAL_REVIEW": 480,
+          "DECLINE": 30
+        },
+        "sorted_ids_sha256": "0ad230a71c4b47478634fccf5c989b9ad1f933aa28cd19185b9ab2076bd2e355"
+      },
+      "approve_max_dti": {
+        "count": 6252,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2278,
+          "MANUAL_REVIEW": 2117,
+          "DECLINE": 1857
+        },
+        "sorted_ids_sha256": "8ec8b6fb41643b22c21d712901974bf475919f4d8a6a9e415741f0347ef1f846"
+      },
+      "decline_min_dti": {
+        "count": 1658,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 127,
+          "MANUAL_REVIEW": 109,
+          "DECLINE": 1422
+        },
+        "sorted_ids_sha256": "d71c4bc0a954428688ce8b631df86f98ec0af04fb1f48c6bc1ff50e1294437f3"
+      }
+    },
+    "M2-04": {
+      "any": {
+        "count": 11054,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 3622,
+          "MANUAL_REVIEW": 3197,
+          "DECLINE": 4235
+        },
+        "sorted_ids_sha256": "f44ed7f0185ebe44d96e38263a827c15a86f10e5aff9bcdb771f6ceabb7527af"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 985,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 570,
+          "MANUAL_REVIEW": 374,
+          "DECLINE": 41
+        },
+        "sorted_ids_sha256": "0252de6c5f6c98ded1bd2aefc19b2ec4a6922c847c7a49728d3b481ca181c95b"
+      },
+      "approve_max_dti": {
+        "count": 6604,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2883,
+          "MANUAL_REVIEW": 2469,
+          "DECLINE": 1252
+        },
+        "sorted_ids_sha256": "d518dbb6392937f0ee46c06d1f89519c881a9ceca871807a0ec3eefe777fd31d"
+      },
+      "decline_min_dti": {
+        "count": 3649,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 279,
+          "MANUAL_REVIEW": 421,
+          "DECLINE": 2949
+        },
+        "sorted_ids_sha256": "562e6519c9d3596d70bb400715792dbbd4e18e81ee3fe10b85c7b086d112930c"
+      }
+    },
+    "M2-05": {
+      "any": {
+        "count": 9892,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 3039,
+          "MANUAL_REVIEW": 3115,
+          "DECLINE": 3738
+        },
+        "sorted_ids_sha256": "527e8078a245efb500c01f8b2b9c5359b297eec71148f6c89bf8184775f94a59"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 985,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 524,
+          "MANUAL_REVIEW": 421,
+          "DECLINE": 40
+        },
+        "sorted_ids_sha256": "0252de6c5f6c98ded1bd2aefc19b2ec4a6922c847c7a49728d3b481ca181c95b"
+      },
+      "approve_max_dti": {
+        "count": 6831,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2459,
+          "MANUAL_REVIEW": 2567,
+          "DECLINE": 1805
+        },
+        "sorted_ids_sha256": "8507905b58bee76f2e10cb8ab47488d5e2ec453cbefcbc0161d2e64a64cec89a"
+      },
+      "decline_min_dti": {
+        "count": 2261,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 151,
+          "MANUAL_REVIEW": 208,
+          "DECLINE": 1902
+        },
+        "sorted_ids_sha256": "4c58a4110a1fa328e4d037c8c161e765159211c341b89bca5313d9049f7f5965"
+      }
+    },
+    "M2-06": {
+      "any": {
+        "count": 9892,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2859,
+          "MANUAL_REVIEW": 3295,
+          "DECLINE": 3738
+        },
+        "sorted_ids_sha256": "527e8078a245efb500c01f8b2b9c5359b297eec71148f6c89bf8184775f94a59"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 985,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 503,
+          "MANUAL_REVIEW": 442,
+          "DECLINE": 40
+        },
+        "sorted_ids_sha256": "0252de6c5f6c98ded1bd2aefc19b2ec4a6922c847c7a49728d3b481ca181c95b"
+      },
+      "approve_max_dti": {
+        "count": 6831,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2314,
+          "MANUAL_REVIEW": 2712,
+          "DECLINE": 1805
+        },
+        "sorted_ids_sha256": "8507905b58bee76f2e10cb8ab47488d5e2ec453cbefcbc0161d2e64a64cec89a"
+      },
+      "decline_min_dti": {
+        "count": 2261,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 132,
+          "MANUAL_REVIEW": 227,
+          "DECLINE": 1902
+        },
+        "sorted_ids_sha256": "4c58a4110a1fa328e4d037c8c161e765159211c341b89bca5313d9049f7f5965"
+      }
+    },
+    "M2-07": {
+      "any": {
+        "count": 9892,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 3338,
+          "MANUAL_REVIEW": 2355,
+          "DECLINE": 4199
+        },
+        "sorted_ids_sha256": "527e8078a245efb500c01f8b2b9c5359b297eec71148f6c89bf8184775f94a59"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 985,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 569,
+          "MANUAL_REVIEW": 369,
+          "DECLINE": 47
+        },
+        "sorted_ids_sha256": "0252de6c5f6c98ded1bd2aefc19b2ec4a6922c847c7a49728d3b481ca181c95b"
+      },
+      "approve_max_dti": {
+        "count": 6831,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2714,
+          "MANUAL_REVIEW": 1907,
+          "DECLINE": 2210
+        },
+        "sorted_ids_sha256": "8507905b58bee76f2e10cb8ab47488d5e2ec453cbefcbc0161d2e64a64cec89a"
+      },
+      "decline_min_dti": {
+        "count": 2261,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 158,
+          "MANUAL_REVIEW": 151,
+          "DECLINE": 1952
+        },
+        "sorted_ids_sha256": "4c58a4110a1fa328e4d037c8c161e765159211c341b89bca5313d9049f7f5965"
+      }
+    },
+    "M2-08": {
+      "any": {
+        "count": 9865,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 3414,
+          "MANUAL_REVIEW": 2706,
+          "DECLINE": 3745
+        },
+        "sorted_ids_sha256": "d0b89e7f01b5426e1c8a72741fd6749d3a832c47d719147ff641a510b6669c2b"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 955,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 557,
+          "MANUAL_REVIEW": 359,
+          "DECLINE": 39
+        },
+        "sorted_ids_sha256": "dbf620644e6acfe6cbfb52f2c0e7a427e80c76ab4d49f3e327c00d21628386f8"
+      },
+      "approve_max_dti": {
+        "count": 6831,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2802,
+          "MANUAL_REVIEW": 2218,
+          "DECLINE": 1811
+        },
+        "sorted_ids_sha256": "8507905b58bee76f2e10cb8ab47488d5e2ec453cbefcbc0161d2e64a64cec89a"
+      },
+      "decline_min_dti": {
+        "count": 2261,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 163,
+          "MANUAL_REVIEW": 195,
+          "DECLINE": 1903
+        },
+        "sorted_ids_sha256": "4c58a4110a1fa328e4d037c8c161e765159211c341b89bca5313d9049f7f5965"
+      }
+    },
+    "M2-09": {
+      "any": {
+        "count": 9919,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 3228,
+          "MANUAL_REVIEW": 2969,
+          "DECLINE": 3722
+        },
+        "sorted_ids_sha256": "763814dcc4062030e6c2434a4286c2cd0963bddf6ac816335daf342b18a21a38"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 1020,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 595,
+          "MANUAL_REVIEW": 390,
+          "DECLINE": 35
+        },
+        "sorted_ids_sha256": "ab54310814b15291e50202976e35580fbdaffe8e16f1ad836c74e9996553ae97"
+      },
+      "approve_max_dti": {
+        "count": 6831,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2595,
+          "MANUAL_REVIEW": 2439,
+          "DECLINE": 1797
+        },
+        "sorted_ids_sha256": "8507905b58bee76f2e10cb8ab47488d5e2ec453cbefcbc0161d2e64a64cec89a"
+      },
+      "decline_min_dti": {
+        "count": 2261,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 148,
+          "MANUAL_REVIEW": 214,
+          "DECLINE": 1899
+        },
+        "sorted_ids_sha256": "4c58a4110a1fa328e4d037c8c161e765159211c341b89bca5313d9049f7f5965"
+      }
+    },
+    "M2-10": {
+      "any": {
+        "count": 9861,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 3422,
+          "MANUAL_REVIEW": 2693,
+          "DECLINE": 3746
+        },
+        "sorted_ids_sha256": "fd1484977e6a3eb51800672b95b224c31620858f78a18719402e29aa8d8f35e9"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 946,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 550,
+          "MANUAL_REVIEW": 358,
+          "DECLINE": 38
+        },
+        "sorted_ids_sha256": "8730aabb27091a8ce08bf3f9ca3ad28230fe69f779c034df9fba49c5ab035a84"
+      },
+      "approve_max_dti": {
+        "count": 6831,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2814,
+          "MANUAL_REVIEW": 2206,
+          "DECLINE": 1811
+        },
+        "sorted_ids_sha256": "8507905b58bee76f2e10cb8ab47488d5e2ec453cbefcbc0161d2e64a64cec89a"
+      },
+      "decline_min_dti": {
+        "count": 2261,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 163,
+          "MANUAL_REVIEW": 194,
+          "DECLINE": 1904
+        },
+        "sorted_ids_sha256": "4c58a4110a1fa328e4d037c8c161e765159211c341b89bca5313d9049f7f5965"
+      }
+    },
+    "M2-11": {
+      "any": {
+        "count": 11025,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 3678,
+          "MANUAL_REVIEW": 3099,
+          "DECLINE": 4248
+        },
+        "sorted_ids_sha256": "c7219e588ecb8b0ab45a52ad65c889212b6ca56e1a548871b1fc6ae28664d4cb"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 955,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 558,
+          "MANUAL_REVIEW": 355,
+          "DECLINE": 42
+        },
+        "sorted_ids_sha256": "dbf620644e6acfe6cbfb52f2c0e7a427e80c76ab4d49f3e327c00d21628386f8"
+      },
+      "approve_max_dti": {
+        "count": 6604,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2950,
+          "MANUAL_REVIEW": 2395,
+          "DECLINE": 1259
+        },
+        "sorted_ids_sha256": "d518dbb6392937f0ee46c06d1f89519c881a9ceca871807a0ec3eefe777fd31d"
+      },
+      "decline_min_dti": {
+        "count": 3649,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 281,
+          "MANUAL_REVIEW": 411,
+          "DECLINE": 2957
+        },
+        "sorted_ids_sha256": "562e6519c9d3596d70bb400715792dbbd4e18e81ee3fe10b85c7b086d112930c"
+      }
+    },
+    "M2-12": {
+      "any": {
+        "count": 11021,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 3695,
+          "MANUAL_REVIEW": 3071,
+          "DECLINE": 4255
+        },
+        "sorted_ids_sha256": "058d0983f40a283678f203193de8c2cf01c60126c556798bc2d7e5a070310373"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 946,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 552,
+          "MANUAL_REVIEW": 353,
+          "DECLINE": 41
+        },
+        "sorted_ids_sha256": "8730aabb27091a8ce08bf3f9ca3ad28230fe69f779c034df9fba49c5ab035a84"
+      },
+      "approve_max_dti": {
+        "count": 6604,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2970,
+          "MANUAL_REVIEW": 2371,
+          "DECLINE": 1263
+        },
+        "sorted_ids_sha256": "d518dbb6392937f0ee46c06d1f89519c881a9ceca871807a0ec3eefe777fd31d"
+      },
+      "decline_min_dti": {
+        "count": 3649,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 281,
+          "MANUAL_REVIEW": 407,
+          "DECLINE": 2961
+        },
+        "sorted_ids_sha256": "562e6519c9d3596d70bb400715792dbbd4e18e81ee3fe10b85c7b086d112930c"
+      }
+    },
+    "M2-13": {
+      "any": {
+        "count": 8988,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 3000,
+          "MANUAL_REVIEW": 2699,
+          "DECLINE": 3289
+        },
+        "sorted_ids_sha256": "016c8dcba764a11af372d58d26861dd6c1da7b78113eb356d5cc4750dfb26aea"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 1354,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 830,
+          "MANUAL_REVIEW": 493,
+          "DECLINE": 31
+        },
+        "sorted_ids_sha256": "293b37721b622e9f57be3274c7fe29181306505a4c928509e7825cdc4ce32a4d"
+      },
+      "approve_max_dti": {
+        "count": 6252,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2212,
+          "MANUAL_REVIEW": 2191,
+          "DECLINE": 1849
+        },
+        "sorted_ids_sha256": "8ec8b6fb41643b22c21d712901974bf475919f4d8a6a9e415741f0347ef1f846"
+      },
+      "decline_min_dti": {
+        "count": 1658,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 122,
+          "MANUAL_REVIEW": 115,
+          "DECLINE": 1421
+        },
+        "sorted_ids_sha256": "d71c4bc0a954428688ce8b631df86f98ec0af04fb1f48c6bc1ff50e1294437f3"
+      }
+    },
+    "M2-16": {
+      "any": {
+        "count": 10613,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 4174,
+          "MANUAL_REVIEW": 2866,
+          "DECLINE": 3573
+        },
+        "sorted_ids_sha256": "36cec387d97089140f178f6cd1a670695d27649f158001f41c58e32d6e0af3ac"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 1427,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 831,
+          "MANUAL_REVIEW": 565,
+          "DECLINE": 31
+        },
+        "sorted_ids_sha256": "2bcf14bebbee9594c3283a429836e095bb946a99d9ddf89e08fc01318e8317e0"
+      },
+      "approve_max_dti": {
+        "count": 7318,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 3318,
+          "MANUAL_REVIEW": 2217,
+          "DECLINE": 1783
+        },
+        "sorted_ids_sha256": "5c42ce116fa7db93b569604cd5f82c22cd1ebfaf004183d9a97de7fc12332871"
+      },
+      "decline_min_dti": {
+        "count": 2149,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 182,
+          "MANUAL_REVIEW": 199,
+          "DECLINE": 1768
+        },
+        "sorted_ids_sha256": "93b34264b5c6a4614828aa1892669ae49c60603ad1136e66d589aa371b1e3fcb"
+      }
+    },
+    "M2-17": {
+      "any": {
+        "count": 9765,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 3523,
+          "MANUAL_REVIEW": 2148,
+          "DECLINE": 4094
+        },
+        "sorted_ids_sha256": "c3631606206eae95a17183cee7e372afc08fdfbd079f6588275030d27c5e8f35"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 379,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 265,
+          "MANUAL_REVIEW": 76,
+          "DECLINE": 38
+        },
+        "sorted_ids_sha256": "84882ba4d074603972cec6309bf795534e2f1c0bb1dabf8f3985281d80fa6f49"
+      },
+      "approve_max_dti": {
+        "count": 7318,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 3167,
+          "MANUAL_REVIEW": 1956,
+          "DECLINE": 2195
+        },
+        "sorted_ids_sha256": "5c42ce116fa7db93b569604cd5f82c22cd1ebfaf004183d9a97de7fc12332871"
+      },
+      "decline_min_dti": {
+        "count": 2149,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 147,
+          "MANUAL_REVIEW": 131,
+          "DECLINE": 1871
+        },
+        "sorted_ids_sha256": "93b34264b5c6a4614828aa1892669ae49c60603ad1136e66d589aa371b1e3fcb"
+      }
+    },
+    "M2-18": {
+      "any": {
+        "count": 10613,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 3794,
+          "MANUAL_REVIEW": 3246,
+          "DECLINE": 3573
+        },
+        "sorted_ids_sha256": "36cec387d97089140f178f6cd1a670695d27649f158001f41c58e32d6e0af3ac"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 1427,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 760,
+          "MANUAL_REVIEW": 636,
+          "DECLINE": 31
+        },
+        "sorted_ids_sha256": "2bcf14bebbee9594c3283a429836e095bb946a99d9ddf89e08fc01318e8317e0"
+      },
+      "approve_max_dti": {
+        "count": 7318,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 3004,
+          "MANUAL_REVIEW": 2531,
+          "DECLINE": 1783
+        },
+        "sorted_ids_sha256": "5c42ce116fa7db93b569604cd5f82c22cd1ebfaf004183d9a97de7fc12332871"
+      },
+      "decline_min_dti": {
+        "count": 2149,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 175,
+          "MANUAL_REVIEW": 206,
+          "DECLINE": 1768
+        },
+        "sorted_ids_sha256": "93b34264b5c6a4614828aa1892669ae49c60603ad1136e66d589aa371b1e3fcb"
+      }
+    },
+    "M2-19": {
+      "any": {
+        "count": 12051,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2927,
+          "MANUAL_REVIEW": 2594,
+          "DECLINE": 6530
+        },
+        "sorted_ids_sha256": "91c351335347bccf91c7e114788317aa552445bfe9214dab204e787ef9b23a33"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 915,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 527,
+          "MANUAL_REVIEW": 365,
+          "DECLINE": 23
+        },
+        "sorted_ids_sha256": "c3f91069b7b2cc2595cf91d599458e773b8a11f9d08e80753517db2a5b989c8b"
+      },
+      "approve_max_dti": {
+        "count": 7586,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2355,
+          "MANUAL_REVIEW": 2117,
+          "DECLINE": 3114
+        },
+        "sorted_ids_sha256": "9bbcb31b50f529ff0b00173fb82547543da51a37010ab57204b9a88729d21d9b"
+      },
+      "decline_min_dti": {
+        "count": 3732,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 140,
+          "MANUAL_REVIEW": 195,
+          "DECLINE": 3397
+        },
+        "sorted_ids_sha256": "043d8e4cd939609902ada08f5a345c4fcf00759f54fe1e63732d6c8d3e9e99cd"
+      }
+    },
+    "M2-20": {
+      "any": {
+        "count": 11547,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2419,
+          "MANUAL_REVIEW": 1777,
+          "DECLINE": 7351
+        },
+        "sorted_ids_sha256": "f90d6b561d1ffb6f03ac52b4a7bdd7cf89c84685445f4f1af24a2345f59d054c"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 280,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 205,
+          "MANUAL_REVIEW": 47,
+          "DECLINE": 28
+        },
+        "sorted_ids_sha256": "a771dae522f4106c11a0480d72f8176d23bbd79d6f55647a60527f827e06679b"
+      },
+      "approve_max_dti": {
+        "count": 7586,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2155,
+          "MANUAL_REVIEW": 1640,
+          "DECLINE": 3791
+        },
+        "sorted_ids_sha256": "9bbcb31b50f529ff0b00173fb82547543da51a37010ab57204b9a88729d21d9b"
+      },
+      "decline_min_dti": {
+        "count": 3732,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 99,
+          "MANUAL_REVIEW": 95,
+          "DECLINE": 3538
+        },
+        "sorted_ids_sha256": "043d8e4cd939609902ada08f5a345c4fcf00759f54fe1e63732d6c8d3e9e99cd"
+      }
+    },
+    "M2-22": {
+      "any": {
+        "count": 9955,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 3384,
+          "MANUAL_REVIEW": 2847,
+          "DECLINE": 3724
+        },
+        "sorted_ids_sha256": "94df53b72e75cec9e9267924bce09e68f4eda62562de74c70c0190bf70123fd3"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 1039,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 606,
+          "MANUAL_REVIEW": 401,
+          "DECLINE": 32
+        },
+        "sorted_ids_sha256": "f92381a241ea9ea49eeb64b749100104427d5b2a5f4c6b9e4c69fab4bb6035ae"
+      },
+      "approve_max_dti": {
+        "count": 6831,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2729,
+          "MANUAL_REVIEW": 2310,
+          "DECLINE": 1792
+        },
+        "sorted_ids_sha256": "8507905b58bee76f2e10cb8ab47488d5e2ec453cbefcbc0161d2e64a64cec89a"
+      },
+      "decline_min_dti": {
+        "count": 2261,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 158,
+          "MANUAL_REVIEW": 198,
+          "DECLINE": 1905
+        },
+        "sorted_ids_sha256": "4c58a4110a1fa328e4d037c8c161e765159211c341b89bca5313d9049f7f5965"
+      }
+    },
+    "M2-23": {
+      "any": {
+        "count": 9955,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2791,
+          "MANUAL_REVIEW": 3440,
+          "DECLINE": 3724
+        },
+        "sorted_ids_sha256": "94df53b72e75cec9e9267924bce09e68f4eda62562de74c70c0190bf70123fd3"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 1039,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 539,
+          "MANUAL_REVIEW": 468,
+          "DECLINE": 32
+        },
+        "sorted_ids_sha256": "f92381a241ea9ea49eeb64b749100104427d5b2a5f4c6b9e4c69fab4bb6035ae"
+      },
+      "approve_max_dti": {
+        "count": 6831,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2213,
+          "MANUAL_REVIEW": 2826,
+          "DECLINE": 1792
+        },
+        "sorted_ids_sha256": "8507905b58bee76f2e10cb8ab47488d5e2ec453cbefcbc0161d2e64a64cec89a"
+      },
+      "decline_min_dti": {
+        "count": 2261,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 139,
+          "MANUAL_REVIEW": 217,
+          "DECLINE": 1905
+        },
+        "sorted_ids_sha256": "4c58a4110a1fa328e4d037c8c161e765159211c341b89bca5313d9049f7f5965"
+      }
+    },
+    "M2-25": {
+      "any": {
+        "count": 10013,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 3471,
+          "MANUAL_REVIEW": 2857,
+          "DECLINE": 3685
+        },
+        "sorted_ids_sha256": "152f384fa1319e62a7285f273a38a932d436e44c519fa06d3982f2c37844ead6"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 1113,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 668,
+          "MANUAL_REVIEW": 410,
+          "DECLINE": 35
+        },
+        "sorted_ids_sha256": "46446ebbc99d3f281b0e0cc8cf4451209400d0af139b3638abf56f4c4ed64626"
+      },
+      "approve_max_dti": {
+        "count": 6831,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2753,
+          "MANUAL_REVIEW": 2312,
+          "DECLINE": 1766
+        },
+        "sorted_ids_sha256": "8507905b58bee76f2e10cb8ab47488d5e2ec453cbefcbc0161d2e64a64cec89a"
+      },
+      "decline_min_dti": {
+        "count": 2261,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 163,
+          "MANUAL_REVIEW": 207,
+          "DECLINE": 1891
+        },
+        "sorted_ids_sha256": "4c58a4110a1fa328e4d037c8c161e765159211c341b89bca5313d9049f7f5965"
+      }
+    },
+    "M2-26": {
+      "any": {
+        "count": 10013,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2791,
+          "MANUAL_REVIEW": 3537,
+          "DECLINE": 3685
+        },
+        "sorted_ids_sha256": "152f384fa1319e62a7285f273a38a932d436e44c519fa06d3982f2c37844ead6"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 1113,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 567,
+          "MANUAL_REVIEW": 511,
+          "DECLINE": 35
+        },
+        "sorted_ids_sha256": "46446ebbc99d3f281b0e0cc8cf4451209400d0af139b3638abf56f4c4ed64626"
+      },
+      "approve_max_dti": {
+        "count": 6831,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2188,
+          "MANUAL_REVIEW": 2877,
+          "DECLINE": 1766
+        },
+        "sorted_ids_sha256": "8507905b58bee76f2e10cb8ab47488d5e2ec453cbefcbc0161d2e64a64cec89a"
+      },
+      "decline_min_dti": {
+        "count": 2261,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 133,
+          "MANUAL_REVIEW": 237,
+          "DECLINE": 1891
+        },
+        "sorted_ids_sha256": "4c58a4110a1fa328e4d037c8c161e765159211c341b89bca5313d9049f7f5965"
+      }
+    },
+    "M2-28": {
+      "any": {
+        "count": 9780,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2775,
+          "MANUAL_REVIEW": 3214,
+          "DECLINE": 3791
+        },
+        "sorted_ids_sha256": "4e375625203ace215814174b781d4e8b4732ba9aa535bc0d088cd88671418b2c"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 853,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 445,
+          "MANUAL_REVIEW": 372,
+          "DECLINE": 36
+        },
+        "sorted_ids_sha256": "5539e3ddddc49f7b87ebe670d874ed12549917f886b58f89bc4011dd509dc6c3"
+      },
+      "approve_max_dti": {
+        "count": 6831,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2277,
+          "MANUAL_REVIEW": 2706,
+          "DECLINE": 1848
+        },
+        "sorted_ids_sha256": "8507905b58bee76f2e10cb8ab47488d5e2ec453cbefcbc0161d2e64a64cec89a"
+      },
+      "decline_min_dti": {
+        "count": 2261,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 135,
+          "MANUAL_REVIEW": 208,
+          "DECLINE": 1918
+        },
+        "sorted_ids_sha256": "4c58a4110a1fa328e4d037c8c161e765159211c341b89bca5313d9049f7f5965"
+      }
+    },
+    "M2-29": {
+      "any": {
+        "count": 9780,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2701,
+          "MANUAL_REVIEW": 3288,
+          "DECLINE": 3791
+        },
+        "sorted_ids_sha256": "4e375625203ace215814174b781d4e8b4732ba9aa535bc0d088cd88671418b2c"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 853,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 438,
+          "MANUAL_REVIEW": 379,
+          "DECLINE": 36
+        },
+        "sorted_ids_sha256": "5539e3ddddc49f7b87ebe670d874ed12549917f886b58f89bc4011dd509dc6c3"
+      },
+      "approve_max_dti": {
+        "count": 6831,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2203,
+          "MANUAL_REVIEW": 2780,
+          "DECLINE": 1848
+        },
+        "sorted_ids_sha256": "8507905b58bee76f2e10cb8ab47488d5e2ec453cbefcbc0161d2e64a64cec89a"
+      },
+      "decline_min_dti": {
+        "count": 2261,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 139,
+          "MANUAL_REVIEW": 204,
+          "DECLINE": 1918
+        },
+        "sorted_ids_sha256": "4c58a4110a1fa328e4d037c8c161e765159211c341b89bca5313d9049f7f5965"
+      }
+    },
+    "M2-33": {
+      "any": {
+        "count": 9892,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 3297,
+          "MANUAL_REVIEW": 2857,
+          "DECLINE": 3738
+        },
+        "sorted_ids_sha256": "527e8078a245efb500c01f8b2b9c5359b297eec71148f6c89bf8184775f94a59"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 985,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 569,
+          "MANUAL_REVIEW": 376,
+          "DECLINE": 40
+        },
+        "sorted_ids_sha256": "0252de6c5f6c98ded1bd2aefc19b2ec4a6922c847c7a49728d3b481ca181c95b"
+      },
+      "approve_max_dti": {
+        "count": 6831,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2682,
+          "MANUAL_REVIEW": 2344,
+          "DECLINE": 1805
+        },
+        "sorted_ids_sha256": "8507905b58bee76f2e10cb8ab47488d5e2ec453cbefcbc0161d2e64a64cec89a"
+      },
+      "decline_min_dti": {
+        "count": 2261,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 149,
+          "MANUAL_REVIEW": 210,
+          "DECLINE": 1902
+        },
+        "sorted_ids_sha256": "4c58a4110a1fa328e4d037c8c161e765159211c341b89bca5313d9049f7f5965"
+      }
+    },
+    "M2-34": {
+      "any": {
+        "count": 9892,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2842,
+          "MANUAL_REVIEW": 3312,
+          "DECLINE": 3738
+        },
+        "sorted_ids_sha256": "527e8078a245efb500c01f8b2b9c5359b297eec71148f6c89bf8184775f94a59"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 985,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 503,
+          "MANUAL_REVIEW": 442,
+          "DECLINE": 40
+        },
+        "sorted_ids_sha256": "0252de6c5f6c98ded1bd2aefc19b2ec4a6922c847c7a49728d3b481ca181c95b"
+      },
+      "approve_max_dti": {
+        "count": 6831,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2299,
+          "MANUAL_REVIEW": 2727,
+          "DECLINE": 1805
+        },
+        "sorted_ids_sha256": "8507905b58bee76f2e10cb8ab47488d5e2ec453cbefcbc0161d2e64a64cec89a"
+      },
+      "decline_min_dti": {
+        "count": 2261,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 130,
+          "MANUAL_REVIEW": 229,
+          "DECLINE": 1902
+        },
+        "sorted_ids_sha256": "4c58a4110a1fa328e4d037c8c161e765159211c341b89bca5313d9049f7f5965"
+      }
+    },
+    "M2-35": {
+      "any": {
+        "count": 9892,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 3197,
+          "MANUAL_REVIEW": 2957,
+          "DECLINE": 3738
+        },
+        "sorted_ids_sha256": "527e8078a245efb500c01f8b2b9c5359b297eec71148f6c89bf8184775f94a59"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 985,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 570,
+          "MANUAL_REVIEW": 375,
+          "DECLINE": 40
+        },
+        "sorted_ids_sha256": "0252de6c5f6c98ded1bd2aefc19b2ec4a6922c847c7a49728d3b481ca181c95b"
+      },
+      "approve_max_dti": {
+        "count": 6831,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2580,
+          "MANUAL_REVIEW": 2446,
+          "DECLINE": 1805
+        },
+        "sorted_ids_sha256": "8507905b58bee76f2e10cb8ab47488d5e2ec453cbefcbc0161d2e64a64cec89a"
+      },
+      "decline_min_dti": {
+        "count": 2261,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 150,
+          "MANUAL_REVIEW": 209,
+          "DECLINE": 1902
+        },
+        "sorted_ids_sha256": "4c58a4110a1fa328e4d037c8c161e765159211c341b89bca5313d9049f7f5965"
+      }
+    },
+    "M2-36": {
+      "any": {
+        "count": 9892,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2742,
+          "MANUAL_REVIEW": 3412,
+          "DECLINE": 3738
+        },
+        "sorted_ids_sha256": "527e8078a245efb500c01f8b2b9c5359b297eec71148f6c89bf8184775f94a59"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 985,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 504,
+          "MANUAL_REVIEW": 441,
+          "DECLINE": 40
+        },
+        "sorted_ids_sha256": "0252de6c5f6c98ded1bd2aefc19b2ec4a6922c847c7a49728d3b481ca181c95b"
+      },
+      "approve_max_dti": {
+        "count": 6831,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2197,
+          "MANUAL_REVIEW": 2829,
+          "DECLINE": 1805
+        },
+        "sorted_ids_sha256": "8507905b58bee76f2e10cb8ab47488d5e2ec453cbefcbc0161d2e64a64cec89a"
+      },
+      "decline_min_dti": {
+        "count": 2261,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 131,
+          "MANUAL_REVIEW": 228,
+          "DECLINE": 1902
+        },
+        "sorted_ids_sha256": "4c58a4110a1fa328e4d037c8c161e765159211c341b89bca5313d9049f7f5965"
+      }
+    },
+    "M2-37": {
+      "any": {
+        "count": 9892,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 3585,
+          "MANUAL_REVIEW": 2569,
+          "DECLINE": 3738
+        },
+        "sorted_ids_sha256": "527e8078a245efb500c01f8b2b9c5359b297eec71148f6c89bf8184775f94a59"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 985,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 592,
+          "MANUAL_REVIEW": 353,
+          "DECLINE": 40
+        },
+        "sorted_ids_sha256": "0252de6c5f6c98ded1bd2aefc19b2ec4a6922c847c7a49728d3b481ca181c95b"
+      },
+      "approve_max_dti": {
+        "count": 6831,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 2926,
+          "MANUAL_REVIEW": 2100,
+          "DECLINE": 1805
+        },
+        "sorted_ids_sha256": "8507905b58bee76f2e10cb8ab47488d5e2ec453cbefcbc0161d2e64a64cec89a"
+      },
+      "decline_min_dti": {
+        "count": 2261,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 173,
+          "MANUAL_REVIEW": 186,
+          "DECLINE": 1902
+        },
+        "sorted_ids_sha256": "4c58a4110a1fa328e4d037c8c161e765159211c341b89bca5313d9049f7f5965"
+      }
+    },
+    "M2-38": {
+      "any": {
+        "count": 10613,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 4398,
+          "MANUAL_REVIEW": 2642,
+          "DECLINE": 3573
+        },
+        "sorted_ids_sha256": "36cec387d97089140f178f6cd1a670695d27649f158001f41c58e32d6e0af3ac"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 1427,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 866,
+          "MANUAL_REVIEW": 530,
+          "DECLINE": 31
+        },
+        "sorted_ids_sha256": "2bcf14bebbee9594c3283a429836e095bb946a99d9ddf89e08fc01318e8317e0"
+      },
+      "approve_max_dti": {
+        "count": 7318,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 3504,
+          "MANUAL_REVIEW": 2031,
+          "DECLINE": 1783
+        },
+        "sorted_ids_sha256": "5c42ce116fa7db93b569604cd5f82c22cd1ebfaf004183d9a97de7fc12332871"
+      },
+      "decline_min_dti": {
+        "count": 2149,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 192,
+          "MANUAL_REVIEW": 189,
+          "DECLINE": 1768
+        },
+        "sorted_ids_sha256": "93b34264b5c6a4614828aa1892669ae49c60603ad1136e66d589aa371b1e3fcb"
+      }
+    },
+    "M2-39": {
+      "any": {
+        "count": 9780,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 3620,
+          "MANUAL_REVIEW": 2369,
+          "DECLINE": 3791
+        },
+        "sorted_ids_sha256": "4e375625203ace215814174b781d4e8b4732ba9aa535bc0d088cd88671418b2c"
+      },
+      "approve_max_estimated_pd_proxy": {
+        "count": 853,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 529,
+          "MANUAL_REVIEW": 288,
+          "DECLINE": 36
+        },
+        "sorted_ids_sha256": "5539e3ddddc49f7b87ebe670d874ed12549917f886b58f89bc4011dd509dc6c3"
+      },
+      "approve_max_dti": {
+        "count": 6831,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 3009,
+          "MANUAL_REVIEW": 1974,
+          "DECLINE": 1848
+        },
+        "sorted_ids_sha256": "8507905b58bee76f2e10cb8ab47488d5e2ec453cbefcbc0161d2e64a64cec89a"
+      },
+      "decline_min_dti": {
+        "count": 2261,
+        "outcomes": {
+          "APPROVE": 0,
+          "COUNTEROFFER": 179,
+          "MANUAL_REVIEW": 164,
+          "DECLINE": 1918
+        },
+        "sorted_ids_sha256": "4c58a4110a1fa328e4d037c8c161e765159211c341b89bca5313d9049f7f5965"
+      }
+    }
+  }
+}

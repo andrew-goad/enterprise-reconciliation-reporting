@@ -1,0 +1,9 @@
+{
+  "result": "pass",
+  "scorecard_rows": {
+    "portfolio": 20,
+    "decision group": 320,
+    "campaign": 1
+  },
+  "check": "Every in-band count, split by decision changed or retained, and every original decision-cell denominator reconciled to separately recounted CDS evidence."
+}

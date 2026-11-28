@@ -1,0 +1,58 @@
+{
+  "comparison": "CG02",
+  "side": "baseline",
+  "run": "M2-01",
+  "application": "APP-00029058",
+  "observed_pd": "0.075995",
+  "registered_cap": "0.080000",
+  "relative_review_buffer": "0.050000",
+  "configured_near_side_of_buffer": "0.076000000000",
+  "observed_pd_below_buffer_in_percentage_points": "0.000500000000",
+  "approved_below_edge": 10695,
+  "nearest_eligible_ties": 1,
+  "postgresql_checked": [
+    {
+      "approval_cap": "0.080000",
+      "lower_edge_of_review_band": "0.076000000000",
+      "outcome": "APPROVE",
+      "path": "APPROVE_AS_REQUESTED"
+    },
+    {
+      "approval_cap": "0.079999",
+      "lower_edge_of_review_band": "0.075999050000",
+      "outcome": "APPROVE",
+      "path": "APPROVE_AS_REQUESTED"
+    },
+    {
+      "approval_cap": "0.079998",
+      "lower_edge_of_review_band": "0.075998100000",
+      "outcome": "APPROVE",
+      "path": "APPROVE_AS_REQUESTED"
+    },
+    {
+      "approval_cap": "0.079997",
+      "lower_edge_of_review_band": "0.075997150000",
+      "outcome": "APPROVE",
+      "path": "APPROVE_AS_REQUESTED"
+    },
+    {
+      "approval_cap": "0.079996",
+      "lower_edge_of_review_band": "0.075996200000",
+      "outcome": "APPROVE",
+      "path": "APPROVE_AS_REQUESTED"
+    },
+    {
+      "approval_cap": "0.079995",
+      "lower_edge_of_review_band": "0.075995250000",
+      "outcome": "APPROVE",
+      "path": "APPROVE_AS_REQUESTED"
+    },
+    {
+      "approval_cap": "0.079994",
+      "lower_edge_of_review_band": "0.075994300000",
+      "outcome": "MANUAL_REVIEW",
+      "path": "MANUAL_REVIEW_CANDIDATE"
+    }
+  ],
+  "scope": "All other policy settings and source fields fixed. Under the original policy this application was an approval. The adjacent two legal policy settings demonstrate an actual approval-to-review transition."
+}

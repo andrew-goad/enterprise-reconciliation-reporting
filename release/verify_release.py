@@ -16,7 +16,8 @@ STARTER="reconciliation-starter.zip"
 CAMPAIGN="CDS_Campaign_Reconciliation.zip"
 PDF="CDS_Campaign_Scorecard.pdf"
 CSV="Campaign_Insights.csv"
-ARTIFACTS={CAMPAIGN,NATIVE,STARTER,PDF,CSV}
+CUTOFF_CSV="Borderline_Narrative_Scorecard.csv"
+ARTIFACTS={CAMPAIGN,NATIVE,STARTER,PDF,CSV,CUTOFF_CSV}
 SHA="SHA256SUMS.txt"
 STARTER_SHA="STARTER_SHA256SUMS.txt"
 
@@ -59,9 +60,14 @@ def check_release(assets,repo=None,site=None):
     loose=[(CAMPAIGN,SHA),(STARTER,STARTER_SHA),(NATIVE,SHA)]
     inventories={name:verify_zip(blob[name],manifest) for name,manifest in loose}
     with zipfile.ZipFile(io.BytesIO(blob[CAMPAIGN])) as full:
-        for filename in (NATIVE,STARTER,PDF,CSV):
+        for filename in (NATIVE,STARTER,PDF,CSV,CUTOFF_CSV):
             require(full.read(filename)==blob[filename],f"Nested release copy differs: {filename}")
         require(CAMPAIGN not in full.namelist(),"Recursive release archive")
+        cutoff_files = ('campaign.html', 'CUTOFF_CASES.md', 'reproduction/cutoff_cases.json', 'reproduction/borderline_membership.json')
+        require(set(cutoff_files) <= set(full.namelist()), "Missing cutoff exhibit or underlying evidence")
+        if site:
+            for filename in cutoff_files:
+                require((site/filename).read_bytes() == full.read(filename), f"Published cutoff exhibit differs: {filename}")
         if repo:
             root=repo/'campaign'
             tracked_names={p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() and
@@ -85,7 +91,7 @@ def check_release(assets,repo=None,site=None):
         for filename,data in (blob|{SHA:(assets/SHA).read_bytes()}).items():
             require((site/filename).read_bytes()==data,f"Pages asset differs from release: {filename}")
     return {'proposed_version':'1.1.0','release_assets':expected,'zip_members_excluding_manifests':{name:len(checks) for name,checks in inventories.items()},
-            'repo_copies_checked':repo is not None,'site_copies_checked':site is not None,'nested_assets_checked':5, 'result':'pass'}
+            'repo_copies_checked':repo is not None,'site_copies_checked':site is not None,'nested_assets_checked':6, 'result':'pass'}
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('assets',type=Path);p.add_argument('--repo',type=Path);p.add_argument('--site',type=Path);p.add_argument('--output',type=Path)

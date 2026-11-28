@@ -1,0 +1,53 @@
+{
+  "pass": true,
+  "numbers": {
+    "checked_portfolios": 20,
+    "checked_decision_cells": 320,
+    "scorecard_rows": 341,
+    "direct_source_comparisons": 1000000,
+    "original_source_gate_counts_sha256": "73ead89d5457eb9dbe2322e1ce41c0244c0478d274ca2abd633931d6568568fc",
+    "actual_decision_reason_control_groups": [
+      "CG01",
+      "CG03",
+      "CG07",
+      "CG08",
+      "CG10",
+      "CG12",
+      "CG20"
+    ],
+    "totals": {
+      "matched_application_comparisons": 1000000,
+      "in_tracked_band": 237319,
+      "decision_changed": 104492,
+      "in_band_decision_changed": 27157,
+      "in_band_decision_held": 210162,
+      "in_band_any_compared_output_changed": 76539,
+      "in_band_baseline_only": 35422,
+      "in_band_challenger_only": 35228,
+      "in_band_both_policies": 166669,
+      "just_cleared_approval": 201,
+      "just_cleared_also_in_tracked_band": 30
+    }
+  },
+  "visitor_walkthrough": {
+    "viewport": [
+      390,
+      844
+    ],
+    "browser": "149.0.7827.55",
+    "local_file_offline": true,
+    "rendered_portfolios": 20,
+    "rendered_decision_cells": 320,
+    "application_paths": [
+      "CG02 29058 ordinary record and controlled edge",
+      "CG02 APP-00036598",
+      "CG02 APP-00037795",
+      "CG02 APP-00010877",
+      "CG02 APP-00007635",
+      "CG01 36598 comparison isolation",
+      "CG02 1 outside all tracked bands",
+      "CG02 7635 excluded from approval-edge filter"
+    ],
+    "page_errors": []
+  }
+}

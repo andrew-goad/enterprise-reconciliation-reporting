@@ -22,9 +22,11 @@ reproduction/audit/guardrail_id_comparison.json reproduction/audit/native_policy
 reproduction/audit/policy_mechanisms_validation.json reproduction/campaign_insights.json
 reproduction/campaign_insights_validation.json reproduction/cg02_drivers.json
 reproduction/driver_coverage_validation.json reproduction/offer_economics.json reproduction/residual_policy.json
-RELEASE_SCOPE.md
+RELEASE_SCOPE.md CUTOFF_CASES.md borderline.js borderline-data.js borderline-narratives.js borderline-narrative-data.js
+reproduction/cutoff_cases.json reproduction/borderline_membership.json reproduction/CUTOFF_METHOD.md reproduction/cutoff_validation/QA_README.md reproduction/cutoff_validation/SQL_RULES.md reproduction/cutoff_validation/cg02_risk_limit_swap.json
+reproduction/cutoff_validation/NARRATIVE_REVIEW.md reproduction/cutoff_validation/borderline_narrative_validation.json
 """.split()
-DOWNLOADS = ('CDS_Campaign_Reconciliation.zip','CDS_Campaign_Scorecard.pdf','reconciliation-starter.zip','native-sas-review.zip','SHA256SUMS.txt')
+DOWNLOADS = ('CDS_Campaign_Reconciliation.zip','CDS_Campaign_Scorecard.pdf','reconciliation-starter.zip','native-sas-review.zip','Borderline_Narrative_Scorecard.csv','SHA256SUMS.txt')
 
 
 def assemble(campaign,assets,output):

@@ -1,5 +1,9 @@
 # Enterprise Reconciliation Reporting · Change log
 
+## Explain decisions near a policy cutoff
+
+An audit can start with an applicant who landed just inside or outside a rule. The **Borderline decisions** filter in the application explorer traces those recorded applications back to the decision and tests what happens when the analyst changes one named policy setting. Keeping the applicant and the remaining settings fixed makes it possible to see another rule continue to control the decision. The complete campaign kit now includes the filter, the separate just-cleared approval selection, reconciled cutoff narratives for each portfolio and decision group, application evidence, a campaign scorecard, and rebuild instructions. The source strategy runs, portable operator and campaign scorecards retain their prior results. [Read the cutoff study](CUTOFF_CASES.md)
+
 ## Carry the decision evidence through all twenty comparisons
 
 The full-campaign replay now starts from the source application inputs and versioned settings, then reconstructs each final outcome, route, resolution and principal. Separate tests reapply reason-ranking rules and recalculate the approved financial measures. The counterfactual replay holds an application’s inputs fixed and changes policy families, preserving jointly required and alternative explanations. The application exporter can now append the shared measurements and a plain-language policy explanation using `--with-policy-explanation`. Standard exports retain their 40-column contract.

@@ -175,7 +175,9 @@
         !Number.isSafeInteger(requestedPage) || requestedPage < 1) {
       throw new Error("The page size must be from 1 to 500 and the page number must be positive.");
     }
-    const matches = criteria(meta, opts);
+    const matches = opts.filter === "borderline"
+      ? window.CampaignBorderline.matcher(group, opts.border || {})
+      : criteria(meta, opts);
     const index = await cached(indexCache, group, 5, () => decodeFile("index-" + group, meta.indexes[group]));
     const hits = [];
     for (let i = 0; i < index.length; i += 3) {
@@ -183,7 +185,7 @@
       const pair = index[i + 2];
       const before = meta.categories[pair >> 2];
       const after = meta.categories[pair & 3];
-      if (matches(mask, before, after)) hits.push(i);
+      if (matches(mask, before, after, i / 3 + 1)) hits.push(i);
     }
     const pages = Math.ceil(hits.length / size);
     const page = Math.min(requestedPage, Math.max(1, pages));

@@ -1,5 +1,9 @@
 # Enterprise Reconciliation Reporting · Validation record
 
+## Decision cutoff evidence
+
+The application explorer selects matched records near three named thresholds using each policy’s own review-buffer setting. The supporting study separately examines the closest recorded values and runs controlled policy tests. Its source-level tests check the baseline and challenger separately, including the search denominator, equality at the limit, nearest recorded values and the effect of changing one rule. A separate exact-decimal read of all 500 original shards confirms the 93 in-band and 62 just-cleared application lists. PostgreSQL 16.2 independently checked 281,057 legal settings for the study’s local probes. CG02 has 15,341 original in-band records and 14 just-cleared records. Four CG02 applications appear in both sets across the named rules or policy sides. The cutoff scorecard identifies these overlaps and reconciles all 320 decision cells to 20 comparison totals and one campaign total. The dedicated guide gives the evidence and commands. [Cutoff validation and reproduction](CUTOFF_CASES.md)
+
 **Review question.** Can an analyst enter through the enterprise reconciliation tool, reconcile two local datasets to generate a report, and trace a group finding to its records? The worked CDS showcase adds a million matched application comparisons on which to check the same operator.
 
 ## What was verified across the entire campaign?

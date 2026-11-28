@@ -1,0 +1,17 @@
+{
+  "policy_band": {
+    "gate_bitmaps_checked": 93,
+    "runs": 31,
+    "pairs": 20,
+    "sum_within_pair_distinct_applications": 237319,
+    "CG02": 15341
+  },
+  "just_cleared": {
+    "gate_bitmaps_checked": 62,
+    "runs": 31,
+    "pairs": 20,
+    "sum_within_pair_distinct_applications": 201,
+    "CG02": 14
+  },
+  "result": "pass"
+}

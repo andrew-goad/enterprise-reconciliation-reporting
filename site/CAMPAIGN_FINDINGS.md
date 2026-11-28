@@ -127,3 +127,9 @@ The baseline sent failed counteroffers to review. The challenger declined them. 
 ## Reading the results
 
 Each pair holds its 50,000 synthetic applications fixed. Counts across comparisons reuse application IDs. Source settings were checked before comparing portfolios. The study observes proposed offers and modeled loss. Actual acceptance, funding, loss and profit would require outcome data.
+
+## Borderline decisions across the campaign
+
+27,157 of 237,319 near-cutoff application comparisons changed decision. 210,162 kept their original decision. The denominator counts each application once per comparison across three tracked review bands on both sides. Of the 104,492 total changed decisions, 26.0% were in those bands. An application can appear in several comparisons. The separately measured approval-edge window contained 201 application comparisons. It uses actual approvals and looks up to 0.01 percentage point below an approval review band. Of these, 30 also qualified for an in-band count on either side, including 4 in CG02.
+
+[Read the two 60.01% cases and download the scorecard](campaign-insights.html#borderline-insights).

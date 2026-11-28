@@ -1,0 +1,48 @@
+{
+  "comparison": "CG02",
+  "application_id": "APP-00036598",
+  "input_commit": "ebd2b8e57f26d5ecc879690c1f513e347ce013dc",
+  "source_shard": "shards/36501-36600.json.gz",
+  "source_shard_sha256": "8f2810d861c2b937c99b07d0cbb10bd2e33beacb6b52734ab62704161763ed6b",
+  "original_module2_sql_sha256": "5620d2e6b309c06000364b95a8c20cb2b141853b9cfc61faf29c9d741a83cf07",
+  "archived_parameters_sha256": "7805e3388b5618e3e43a7225de3bdd95068574d3cab4499ec0fa16c4f645dafa",
+  "postgresql": "postgres (PostgreSQL) 16.2",
+  "estimated_pd": "0.08001",
+  "requested_amount": "18509.5",
+  "parameter": "approve_max_estimated_pd_proxy",
+  "checks": [
+    {
+      "source_policy": "M2-01",
+      "test": "registered",
+      "approval_risk_limit": "0.080000",
+      "decision": "COUNTEROFFER",
+      "route": "COUNTEROFFER_FEASIBLE",
+      "offer_amount": "18500.00"
+    },
+    {
+      "source_policy": "M2-01",
+      "test": "swap_only_approval_risk_limit",
+      "approval_risk_limit": "0.100000",
+      "decision": "APPROVE",
+      "route": "APPROVE_AS_REQUESTED",
+      "offer_amount": "18509.5"
+    },
+    {
+      "source_policy": "M2-03",
+      "test": "registered",
+      "approval_risk_limit": "0.100000",
+      "decision": "APPROVE",
+      "route": "APPROVE_AS_REQUESTED",
+      "offer_amount": "18509.5"
+    },
+    {
+      "source_policy": "M2-03",
+      "test": "swap_only_approval_risk_limit",
+      "approval_risk_limit": "0.080000",
+      "decision": "COUNTEROFFER",
+      "route": "COUNTEROFFER_FEASIBLE",
+      "offer_amount": "18500.00"
+    }
+  ],
+  "all_passed": true
+}

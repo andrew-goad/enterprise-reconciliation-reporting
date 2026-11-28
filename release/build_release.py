@@ -15,7 +15,7 @@ import zipfile
 NATIVE_ZIP = "native-sas-review.zip"
 STARTER_ZIP = "reconciliation-starter.zip"
 CAMPAIGN_ZIP = "CDS_Campaign_Reconciliation.zip"
-EXPORTS = ("CDS_Campaign_Scorecard.pdf","Campaign_Insights.csv")
+EXPORTS = ("CDS_Campaign_Scorecard.pdf", "Campaign_Insights.csv", "Borderline_Narrative_Scorecard.csv")
 DIGESTS = "SHA256SUMS.txt"
 STARTER_DIGESTS = "STARTER_SHA256SUMS.txt"
 NATIVE_BASE = ("src/enterprise_reconciliation_diagnostic.sas","tests/native_candidate_acceptance.sas",
