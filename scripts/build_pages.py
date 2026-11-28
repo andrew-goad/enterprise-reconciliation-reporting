@@ -63,6 +63,13 @@ def assemble(campaign,assets,output):
         # The published guide must have the same bytes on Windows and POSIX.
         guide.write_text(text[:pos]+' · <a href="SHA256SUMS.txt">Verify downloads (SHA-256)</a>'+text[pos:],
                          encoding='utf-8',newline='\n')
+        # Link the hosted introduction back to the study that supplied the decisions.
+        home=staging/'index.html'
+        intro='This worked example applies the reconciliation tool to synthetic credit applications.'
+        source='The synthetic applications and policy decisions come from the <a href="https://andrew-goad.github.io/credit_decisioning_strategy/#portfolio">Credit Decisioning Strategy Simulator</a>.'
+        text=home.read_text(encoding='utf-8')
+        if text.count(intro)!=1: raise ValueError('Expected one CDS showcase introduction')
+        home.write_text(text.replace(intro,source),encoding='utf-8',newline='\n')
         (staging/'.nojekyll').touch()
         if output.exists(): output.rmdir()
         staging.rename(output)
