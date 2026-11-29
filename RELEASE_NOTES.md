@@ -6,7 +6,17 @@ Match two snapshots by a business key and follow a change from the portfolio to 
 
 ## What changed in v1.1.1
 
-A-003 shows the simplest case for reconciliation. Its decision stayed Counteroffer while the amount fell from $20,000 to $16,000. Open the [two matched records](https://andrew-goad.github.io/enterprise-reconciliation-reporting/sample-report/report.html#pair-2) or run the example files yourself.
+A-003 received a counteroffer in both versions. The baseline offered **$20,000** and the challenger offered **$16,000**. Counting decisions alone would miss the $4,000 reduction.
+
+[See A-003’s matched records](https://andrew-goad.github.io/enterprise-reconciliation-reporting/sample-report/report.html#pair-2) · [Download the starter ZIP to reproduce this result](https://github.com/andrew-goad/enterprise-reconciliation-reporting/releases/download/v1.1.1/reconciliation-starter.zip)
+
+Extract the ZIP and open PowerShell in the folder containing `operator`. With Python 3.12 installed, run the included CSV example into a new `sample-results` folder.
+
+```powershell
+py -3.12 operator/reconcile.py --baseline operator/example/baseline.csv --challenger operator/example/challenger.csv --config operator/example/config.json --output ./sample-results
+```
+
+On macOS or Linux, use `python3` in place of `py -3.12`. Open `sample-results/report.html` and expand the Counteroffer → Counteroffer group to find A-003.
 
 The starter now identifies which resources belong to the full CDS kit. The live run and validation guides include their linked technical references. The project and all three operator ZIPs include the MIT license. Existing third-party fixture notices remain in place.
 
