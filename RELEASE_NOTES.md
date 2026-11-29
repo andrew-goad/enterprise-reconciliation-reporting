@@ -16,7 +16,7 @@ Extract the ZIP and open PowerShell in the folder containing `operator`. With Py
 py -3.12 operator/reconcile.py --baseline operator/example/baseline.csv --challenger operator/example/challenger.csv --config operator/example/config.json --output ./sample-results
 ```
 
-On macOS or Linux, use `python3` in place of `py -3.12`. Open `sample-results/report.html` and expand the Counteroffer → Counteroffer group to find A-003.
+On macOS or Linux, use `python3` in place of `py -3.12`. Open `sample-results/report.html` and expand **Inspect application_id = A-003** in the Counteroffer → Counteroffer group.
 
 The starter now identifies which resources belong to the full CDS kit. The live run and validation guides include their linked technical references. The project and all three operator ZIPs include the MIT license. Existing third-party fixture notices remain in place.
 
