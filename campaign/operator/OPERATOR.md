@@ -152,6 +152,8 @@ py -3.12 operator/reconcile.py `
 
 Open sas-results/report.html. All three examples compare the same six records per side. Their five matched records, two changed decisions and seven changed field values provide a simple cross-format check.
 
+When a group includes changed records, use **Inspect a changed record** to read both source values in the HTML. The report selects the first changed key in its normal key order. A group can contain several changed records. Open the linked group CSV to reconcile the entire amount. If another record represents the leading reason pair, you can also inspect that record. In an all-stable group, inspect the representative. For example, `Approve[trailing space]` identifies the last character of a decision label in an exact-text comparison. The downloadable data preserve the original characters.
+
 ## Prepare a second comparison
 
 Choose two datasets with column names and one row per record. Their formats may differ. Retain the original input files and the configuration with each output. Use a new output folder per run. For an account-and-month comparison, add account and month as two key components. A change in either component produces an unmatched record unless an external, verified crosswalk resolves it.

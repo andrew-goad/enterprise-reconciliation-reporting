@@ -47,6 +47,10 @@ The next-version recommendations must give the business reason, the testable cha
 | Qualify the native SAS producer | Input fields named `_NAME_` must preserve the ordinary value comparisons. The driver must accept only producer success and a single corresponding installed receipt for the intended invocation. |
 | Provide the same exhibits in GitHub Pages and the offline kit | GitHub calls to action point to the Pages routes. The extracted copy keeps local files and navigation. |
 
+## Review evidence in a portable group
+
+A group that contains changed records must provide an expandable changed member with its business key and paired values. If a different record illustrates the most common reason pair, retain that representative separately. A stable group still provides its stable example. Explain meaningful whitespace on the HTML surface while retaining literal values in the CSV. The shipped operator regression tests and the saved sample report exercise this requirement.
+
 ## Counting contracts
 
 - **Campaign unit.** One application under one registered baseline/challenger comparison. The twenty 50,000-application comparisons represent one million paired observations. An application can appear in several experiments.

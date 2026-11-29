@@ -32,4 +32,4 @@ The two regression commands use temporary copies. The first tests changes to the
 
 Use `--sync-campaign` only when assembling a new reviewed candidate that changes the generated campaign manifests or nested ZIPs. Build into a new output directory. The Pages command above copies the downloads into the rebuilt site. To check the staged site already included in the repository, repeat the verification command with `--site site`. The outer campaign ZIP cannot contain itself. Its download from the extracted run guide points to the proposed hosted address, while all interactive campaign exhibits work from the extracted directory.
 
-The v1.1.1 release notes identify the operator downloads. GitHub also offers an automatic source archive of the tagged repository. The campaign, starter and native review ZIPs each carry the project license.
+The v1.1.2 release notes identify the operator downloads. GitHub also offers an automatic source archive of the tagged repository. The campaign, starter and native review ZIPs each carry the project license.

@@ -1,5 +1,11 @@
 # Enterprise Reconciliation Reporting · Validation record
 
+## v1.1.2 portable report checks
+
+Run the operator test suite from the extracted starter with the documented Python dependencies. The focused checks use two counteroffers with the same recorded reason. A-001 stays at $20,000 and A-003 drops to $16,000. The report must show the $4,000 reduction on A-003, keep the stable representative when appropriate, and avoid duplicate cards when one row serves both purposes. A separate exact-text case checks the visible distinction between an approval label and the same label ending in a space. The underlying exported values retain that final space.
+
+To see the updated behavior on the shipped six-record example, open the Counteroffer → Counteroffer group in the sample report and inspect the amount field on A-003.
+
 ## v1.1.1 distribution checks
 
 Open the home page and inspect A-003. Both input rows in the portable sample record a counteroffer. The Baseline amount is $20,000 and the challenger amount is $16,000. The matched-record link opens this pair in the generated report. The Pages walkthrough checks the two visible rows and the report target at phone and desktop widths.

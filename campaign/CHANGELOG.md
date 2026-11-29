@@ -1,5 +1,9 @@
 # Enterprise Reconciliation Reporting · Change log
 
+## v1.1.2 · Inspect the record behind a group change
+
+Added an in-page changed-record example for portable report groups, including changes to terms under an unchanged decision. A separate leading-reason example can still be inspected. HTML identifies meaningful whitespace in exact comparisons. CSV exports retain the source text. Refreshed the saved sample, the portable starter, the complete campaign kit and their published reports.
+
 ## v1.1.1 · Reusable starter and clearer first example
 
 Application A-003 opens the teaching example on a terms-only change. The portable guide distinguishes local files from the full CDS exhibit. The hosted opening loads the saved campaign evidence separately so the matched rows and starter link can appear first. The complete offline kit keeps the data embedded. The hosted guide now includes its referenced operator and native documentation. The three operator downloads carry the project MIT license and preserve third-party fixture notices.

@@ -255,7 +255,7 @@ py -3.12 operator/reconcile.py `
 
 ## Read the results
 
-Begin with which records paired, then follow a decision group to a record and its field differences. The checked-in CDS exhibit remains a separate archive. Your own report is written to the output folder you chose.
+Begin with which records paired, then follow a decision group to a record and its field differences. If the group has changes, choose **Inspect a changed record**. For example, expand A-003 in the sample to see the $20,000 and $16,000 amounts side by side. Where a different record represents the leading reason pair, its details are available separately. A whitespace marker in an exact-text comparison helps identify the original character. Use the CSV when you need the literal value. The checked-in CDS exhibit remains a separate archive. Your own report is written to the output folder you chose.
 
 | File | What to check |
 | --- | --- |

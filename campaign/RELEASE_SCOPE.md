@@ -1,6 +1,6 @@
 # Release review scope
 
-The release brings together Andrew Goad's original SAS reconciliation workflow, a portable operator for comparing two keyed datasets and a worked credit-strategy campaign. The v1.1.1 distribution includes the practical A-003 example, current guides and project license. The v1.1.0 decision-quality exhibit and archived calculations carry forward.
+The release brings together Andrew Goad's original SAS reconciliation workflow, a portable operator for comparing two keyed datasets and a worked credit-strategy campaign. The v1.1.2 portable report shows a changed record when a group contains changes, alongside a separate representative for its leading reason when appropriate. It makes significant whitespace visible during review. The v1.1.0 decision-quality exhibit and archived calculations carry forward.
 
 ## Choose a starting point
 
