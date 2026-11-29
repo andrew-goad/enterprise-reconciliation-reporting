@@ -66,8 +66,12 @@ def assemble(campaign,assets,output):
         # Link the hosted introduction back to the study that supplied the decisions.
         home=staging/'index.html'
         intro='This worked example applies the reconciliation tool to synthetic credit applications.'
-        source='The synthetic applications and policy decisions come from the <a href="https://andrew-goad.github.io/credit_decisioning_strategy/#portfolio">Credit Decisioning Strategy Simulator</a>.'
+        source='The synthetic applications and policy decisions come from the <a id="cds-comparison" href="https://andrew-goad.github.io/credit_decisioning_strategy/#CG02">Credit Decisioning Strategy Simulator</a>.'
         text=home.read_text(encoding='utf-8')
+        render_group = 'function showPortfolio(){const g=group(),n=story();'
+        if text.count(render_group) != 1:
+            raise ValueError('Expected one active comparison renderer in the hosted exhibit')
+        text = text.replace(render_group, render_group + '\n document.getElementById("cds-comparison").hash=g.id;')
         if text.count(intro)!=1: raise ValueError('Expected one CDS showcase introduction')
         footer='<footer class="frame footer">Andrew Goad · Enterprise reconciliation tool</footer>'
         if text.count(footer)!=1: raise ValueError('Expected one project footer')
