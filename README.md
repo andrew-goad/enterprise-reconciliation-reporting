@@ -6,7 +6,7 @@ Which records changed between two versions, and what explains the difference? I 
 
 ## Bring two datasets
 
-Use two snapshots of the same accounts, two versions of a program's output, or the results from a baseline and a challenger policy. Choose a stable record key and the business fields to compare. Keep run IDs and processing timestamps as context when those values change by design. The output shows matched records, keys present on only one side, and field-level differences.
+Use two snapshots of the same accounts, two versions of a program's output, or the results from a baseline and a challenger policy. Choose a stable record key and the business fields to compare. Keep run IDs and processing timestamps as context when those values change by design. The output shows matched records, keys present on only one side, and field-level differences. For a Version 8 SAS transport with a declared row count, the portable runner verifies the complete input before it reports a missing account or a changed decision.
 
 | Starting point | First step |
 | --- | --- |
@@ -54,7 +54,7 @@ Across all 20 comparisons, **27,157 of 237,319** near-cutoff application compari
 
 Download or clone the repository. Open `site/index.html` locally for the website, `site/run-your-own.html` for the operator walkthrough, or `site/campaign-insights.html` for the synthesis. Open `site/comparison-preview.html` for the version handoff. In the offline explorer, choose CG02 and **Borderline decisions** for the worked cutoff replays. Keep the website directory together so the explorer can open its application data. The [release notes](RELEASE_NOTES.md) identify the release assets, file checks and review status.
 
-To reproduce the current release from a tagged checkout, use `git -c core.autocrlf=false clone --branch v1.1.2 https://github.com/andrew-goad/enterprise-reconciliation-reporting.git`. The [release rebuild procedure](release/REBUILD_RELEASE.md) reconstructs the downloads and website in fresh directories and checks the expected hashes. To exercise the navigation on phone and desktop widths, install Python's `playwright` and `pypdf` packages, run `python -m playwright install chromium`, then run `python scripts/verify_pages.py site --receipt ../pages-validation.json`.
+To reproduce the current release from a tagged checkout, use `git -c core.autocrlf=false clone --branch v1.1.3 https://github.com/andrew-goad/enterprise-reconciliation-reporting.git`. The [release rebuild procedure](release/REBUILD_RELEASE.md) reconstructs the downloads and website in fresh directories and checks the expected hashes. To exercise the navigation on phone and desktop widths, install Python's `playwright` and `pypdf` packages, run `python -m playwright install chromium`, then run `python scripts/verify_pages.py site --receipt ../pages-validation.json`.
 
 - [Business requirements](campaign/BUSINESS_REQUIREMENTS.md) connect the inputs, matching rules and outputs to the use cases.
 - [Validation record](campaign/VALIDATION.md) distinguishes the portable comparison checks, policy replay and historical native tests.

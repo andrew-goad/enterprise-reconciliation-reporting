@@ -1,5 +1,20 @@
 # Enterprise Reconciliation Reporting · Validation record
 
+## v1.1.3 SAS transport completeness
+
+The portable reader was tested on Linux using Python 3.12 and pyreadstat 1.3.2. The six-account fixture stores 44 bytes per observation. Its header declares six observations, which require 264 data bytes. Removing the final physical block leaves only 240. A genuine five-account export has the same file length as the damaged file and declares five observations.
+
+| Inputs | Expected and observed with the corrected reader |
+| --- | --- |
+| Matching six-account CSV and intact Version 8 transport | Six stable matches |
+| Same CSV and a genuine five-account transport | Five matches, A-006 only in the baseline |
+| Either side ends one complete block early | Comparison stops before publishing output |
+| Two intact transports with different decisions for A-006 | Six matches, one decision change from Decline to Approve |
+| Both differing transports lose the last block | Comparison stops before publishing output |
+| Six observation widths fit but the decoder returns five rows | Comparison stops before publishing output |
+
+Run `python -m pip install pyreadstat==1.3.2` and `python operator/test_sas_inputs.py` from the extracted starter or complete campaign kit. Further controls cover explicit zero, older Version 8 headers without a declared count, optional long labels, Version 5, SAS7BDAT, and a final data chunk ending on or just beyond 20,000 records. [SAS transport layout, Appendix 2, printed pp. 159–160](https://documentation.sas.com/api/collections/pgmsascdc/9.4_3.5/docsets/movefile/content/movefile.pdf?locale=en)
+
 ## v1.1.2 portable report checks
 
 Run the operator test suite from the extracted starter with the documented Python dependencies. The focused checks use two counteroffers with the same recorded reason. A-001 stays at $20,000 and A-003 drops to $16,000. The report must show the $4,000 reduction on A-003, keep the stable representative when appropriate, and avoid duplicate cards when one row serves both purposes. A separate exact-text case checks the visible distinction between an approval label and the same label ending in a space. The underlying exported values retain that final space.

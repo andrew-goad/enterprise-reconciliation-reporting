@@ -173,7 +173,7 @@ def check_release(assets,repo=None,site=None):
     if site:
         for filename,data in (blob|{SHA:(assets/SHA).read_bytes()}).items():
             require((site/filename).read_bytes()==data,f"Pages asset differs from release: {filename}")
-    return {'proposed_version':'1.1.2','release_assets':expected,'zip_members_excluding_manifests':{name:len(checks) for name,checks in inventories.items()},
+    return {'proposed_version':'1.1.3','release_assets':expected,'zip_members_excluding_manifests':{name:len(checks) for name,checks in inventories.items()},
             'decision_quality': decision_quality,
             'complete_site': verify_pages_tree(repo, assets, site) if repo and site else None,
             'repo_copies_checked':repo is not None,'site_copies_checked':site is not None,'nested_assets_checked':6, 'result':'pass'}

@@ -12,7 +12,7 @@
     "fixtures/sas/padded_key.xpt": "2d01e717879362c0b0ac5d15fea2c9f10295ea11eced20dff543a5e64658af40"
   },
   "result": "pass",
-  "tests_run": 8,
+  "tests_run": 12,
   "test_methods": [
     "test_binary_identities",
     "test_full_and_partial_final_chunks",
@@ -21,6 +21,10 @@
     "test_native_to_v5_reconciliation",
     "test_rejected_content_and_selector",
     "test_tagged_missing_collapses_to_null",
+    "test_v8_count_follows_long_labels",
+    "test_v8_declared_population_and_sixth_decision",
+    "test_v8_decoded_count_must_agree_with_complete_extent",
+    "test_v8_empty_undeclared_and_inconsistent_counts",
     "test_v8_to_csv_reconciliation"
   ],
   "verified": {
@@ -48,6 +52,31 @@
       "datetime",
       "time",
       "null, including SAS tagged numeric missing"
-    ]
+    ],
+    "v8_declared_count": {
+      "observation_width_bytes": 44,
+      "six_rows_required_bytes": 264,
+      "data_bytes_after_losing_one_block": 240,
+      "intact_six_stable": 6,
+      "genuine_five_baseline_only": [
+        "A-006"
+      ],
+      "intact_different_decision": {
+        "key": "A-006",
+        "baseline": "Decline",
+        "challenger": "Approve"
+      },
+      "rejected_without_report": [
+        "short_baseline",
+        "short_challenger",
+        "both_short",
+        "decoded_count_mismatch"
+      ],
+      "uncounted_controls": [
+        "v5",
+        "legacy v8 all-zero header",
+        "v8 blank count field with reserved zero"
+      ]
+    }
   }
 }

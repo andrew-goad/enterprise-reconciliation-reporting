@@ -1,5 +1,9 @@
 # Enterprise Reconciliation Reporting · Change log
 
+## v1.1.3 · Detect incomplete SAS transport files
+
+A transfer can lose an entire 80-byte block and still look like a shorter valid file. The portable reader now uses the Version 8 member header, the stored observation width, the final padding and the decoded row count to check completeness before publishing results. The 20,000- and 20,001-row fixtures declare their own counts. Added coverage for a lost final decision, a genuine smaller export, older headers without a count and a decoder that returns too few rows.
+
 ## v1.1.2 · Inspect the record behind a group change
 
 Added an in-page changed-record example for portable report groups, including changes to terms under an unchanged decision. A separate leading-reason example can still be inspected. HTML identifies meaningful whitespace in exact comparisons. CSV exports retain the source text. Refreshed the saved sample, the portable starter, the complete campaign kit and their published reports.

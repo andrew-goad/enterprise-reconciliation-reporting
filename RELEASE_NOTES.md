@@ -1,14 +1,20 @@
-# Enterprise Reconciliation Reporting 1.1.2
+# Enterprise Reconciliation Reporting 1.1.3
 
 [Open the reconciliation website](https://andrew-goad.github.io/enterprise-reconciliation-reporting/) · [Run your own reconciliation](https://andrew-goad.github.io/enterprise-reconciliation-reporting/run-your-own.html) · [Investigate decision cutoffs](https://andrew-goad.github.io/enterprise-reconciliation-reporting/campaign.html#group=CG02&filter=borderline) · [Read the 20-comparison findings](https://andrew-goad.github.io/enterprise-reconciliation-reporting/campaign-insights.html)
 
 Match two snapshots by a business key and follow a change from the portfolio to the individual record. The original workflow compares named SAS datasets. The portable operator can pair different source formats, including an Excel worksheet with a SQLite table. The campaign exhibit shows what an auditor can learn by testing the policy behind a recorded decision.
 
-## What changed in v1.1.2
+## What changed in v1.1.3
+
+The portable reader checks a SAS Version 8 transport’s declared number of observations against both its stored records and the rows Python reads. In the six-account example, account A-006 changed from Decline to Approve. Removing the last 80-byte block from both files previously hid that change. The starter and complete campaign kit now stop with the affected filename and count discrepancy before publishing a report. A genuine five-account export still reports A-006 only in the baseline.
+
+If an earlier comparison used Version 8 transports, rerun it with the complete source exports and this starter. For older transports without a declared count, use the source system’s row total as an independent completeness check. [Validation and replay instructions](https://github.com/andrew-goad/enterprise-reconciliation-reporting/blob/v1.1.3/campaign/VALIDATION.md#v113-sas-transport-completeness)
+
+## Try the portable starter
 
 A-003 received a counteroffer in both versions. The baseline offered **$20,000** and the challenger offered **$16,000**. Counting decisions alone would miss the $4,000 reduction.
 
-[See A-003’s matched records](https://andrew-goad.github.io/enterprise-reconciliation-reporting/sample-report/report.html#pair-2) · [Download the starter ZIP to reproduce this result](https://github.com/andrew-goad/enterprise-reconciliation-reporting/releases/download/v1.1.2/reconciliation-starter.zip)
+[See A-003’s matched records](https://andrew-goad.github.io/enterprise-reconciliation-reporting/sample-report/report.html#pair-2) · [Download the starter ZIP to reproduce this result](https://github.com/andrew-goad/enterprise-reconciliation-reporting/releases/download/v1.1.3/reconciliation-starter.zip)
 
 Extract the ZIP and open PowerShell in the folder containing `operator`. With Python 3.12 installed, run the included CSV example into a new `sample-results` folder.
 
@@ -20,7 +26,7 @@ On macOS or Linux, use `python3` in place of `py -3.12`. Open `sample-results/re
 
 Groups with changed records now offer a changed example directly in the report. In the two-counteroffer audit case, A-001 held at $20,000 while A-003 fell to $16,000. The group shows both the record behind the decrease and the representative for its most common reason when those examples differ. In exact-text comparisons, significant whitespace is identified in the report so two decision labels with different spacing can be read correctly. The CSVs preserve the original text.
 
-The [previous release](https://github.com/andrew-goad/enterprise-reconciliation-reporting/releases/tag/v1.1.1) remains available for reproducing earlier reports.
+The [previous release](https://github.com/andrew-goad/enterprise-reconciliation-reporting/releases/tag/v1.1.2) remains available for reproducing earlier reports.
 
 ## What the campaign suggests improving in CDS
 
@@ -46,7 +52,7 @@ The [previous release](https://github.com/andrew-goad/enterprise-reconciliation-
 - The portable reader now protects timestamp identity when matching records or comparing tracked values. The operator guide explains how to supply a precise time when a source representation cannot be compared exactly.
 - The scorecard validation checks all 3,751 published numeric values against an independent application-level reconstruction. The distributed scorecards and decision-quality exhibits retain their reviewed analytical results.
 
-The release verifier opens the complete campaign ZIP and checks each worked decision against the archived evidence in both reading formats. This includes whether CG06 declined APP-00001308 and whether the $20,000 and $17,500 CG20 offers are assigned to the policies that produced them. The verifier also checks the exact independently approved HTML and Markdown inside the full ZIP. This protects the recorded Baseline manual review → challenger decline result and the scope of the fallback pilot. The [release verification guide](https://github.com/andrew-goad/enterprise-reconciliation-reporting/blob/v1.1.2/release/REBUILD_RELEASE.md#verify-the-approved-v110-exhibit) gives the approved digests, acceptance tests and procedure for an intentional future edit.
+The release verifier opens the complete campaign ZIP and checks each worked decision against the archived evidence in both reading formats. This includes whether CG06 declined APP-00001308 and whether the $20,000 and $17,500 CG20 offers are assigned to the policies that produced them. The verifier also checks the exact independently approved HTML and Markdown inside the full ZIP. This protects the recorded Baseline manual review → challenger decline result and the scope of the fallback pilot. The [release verification guide](https://github.com/andrew-goad/enterprise-reconciliation-reporting/blob/v1.1.3/release/REBUILD_RELEASE.md#verify-the-approved-v110-exhibit) gives the approved digests, acceptance tests and procedure for an intentional future edit.
 
 ## Included in this release
 

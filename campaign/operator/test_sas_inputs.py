@@ -4,6 +4,7 @@ from datetime import datetime, time
 import hashlib
 import json
 from pathlib import Path
+import struct
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -36,12 +37,22 @@ def read(path, fields, keys=(), member=None):
         return header, list(rows), info
 
 
+def counted_transport(original, count, observations):
+    """Make an explicit V8 count independently of the reader; pad only the last block."""
+    header = original.index(b"HEADER RECORD*******OBSV8   HEADER RECORD!!!!!!!")
+    prefix = original[:header + 48] + str(count).encode().rjust(15) + original[header + 63:header + 80]
+    return prefix + observations + b" " * (-len(observations) % 80)
+
+
 @unittest.skipUnless(pyreadstat, "SAS checks require pyreadstat==1.3.2")
 class SasInputs(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.tmp = Path(temp.name)
+        self.common_config = self.tmp / "common.json"
+        self.common_config.write_text(json.dumps({"keys": ["application_id"], "decision": "decision",
+                                                 "fields": [{"name": "amount", "type": "decimal"}, "reason"]}))
 
     def test_binary_identities(self):
         for path, sha in FINGERPRINTS.items():
@@ -88,6 +99,89 @@ class SasInputs(unittest.TestCase):
                           "baseline_rows": 6, "challenger_rows": 6})
         self.assertEqual(report["sources"]["baseline"]["xport_version"], 8)
 
+    def test_v8_declared_population_and_sixth_decision(self):
+        original = V8.read_bytes()
+        start = original.index(b"HEADER RECORD*******OBSV8   ") + 80
+        width = original.index(b"A-002", start) - start
+        self.assertEqual(width, 44)
+        six = original[start:start + 6 * width]
+        revised = self.tmp / "revised.xpt"
+        revised.write_bytes(counted_transport(original, 6, six[:5 * width] + six[5 * width:].replace(b"Decline", b"Approve")))
+        five = self.tmp / "genuine-five.xpt"
+        five.write_bytes(counted_transport(original, 5, six[:5 * width]))
+        baseline = EXAMPLE / "baseline.csv"
+        config = self.common_config
+
+        intact = reconcile(baseline, V8, config, self.tmp / "intact")
+        self.assertEqual(intact["counts"]["all_fields_stable"], 6)
+        self.assertEqual(intact["sources"]["challenger"]["xport_declared_observations"], 6)
+        smaller = reconcile(baseline, five, config, self.tmp / "five")
+        self.assertEqual(smaller["counts"]["matched"], 5)
+        with (self.tmp / "five/applications.csv").open(newline="") as f:
+            self.assertEqual([r["key.application_id"] for r in csv.DictReader(f) if r["presence"] == "baseline_only"], ["A-006"])
+        change = reconcile(V8, revised, config, self.tmp / "change")
+        self.assertEqual(change["counts"]["decision_changed"], 1)
+        with (self.tmp / "change/field_changes.csv").open(newline="") as f:
+            row, = csv.DictReader(f)
+            self.assertEqual((row["key.application_id"], row["baseline_value"], row["challenger_value"]),
+                             ("A-006", "Decline", "Approve"))
+
+        short = self.tmp / "short.xpt"
+        short.write_bytes(original[:-80])
+        revised_short = self.tmp / "revised-short.xpt"
+        revised_short.write_bytes(revised.read_bytes()[:-80])
+        self.assertEqual(short.stat().st_size, five.stat().st_size)
+        for left, right in [(baseline, short), (short, revised), (short, revised_short)]:
+            with self.subTest(left=left.name, right=right.name), self.assertRaisesRegex(ValueError, "declares 6 observations.*at most 5"):
+                reconcile(left, right, config, self.tmp / "denied")
+            self.assertFalse((self.tmp / "denied").exists())
+
+    def test_v8_decoded_count_must_agree_with_complete_extent(self):
+        original = V8.read_bytes()
+        start = original.index(b"HEADER RECORD*******OBSV8   ") + 80
+        # Six row widths fit, but ReadStat skips a final entirely space-filled row.
+        path = self.tmp / "last-row-blank.xpt"
+        path.write_bytes(counted_transport(original, 6, original[start:start + 5 * 44] + b" " * 44))
+        with self.assertRaisesRegex(ValueError, "declares 6 observations but the reader returned 5"):
+            reconcile(V8, path, self.common_config, self.tmp / "denied")
+        self.assertFalse((self.tmp / "denied").exists())
+
+    def test_v8_empty_undeclared_and_inconsistent_counts(self):
+        original = V8.read_bytes()
+        count_at = original.index(b"HEADER RECORD*******OBSV8   ") + 48
+        path = self.tmp / "count.xpt"
+        for no_count in [b"0" * 30, b" " * 15 + b"0".rjust(15)]:
+            path.write_bytes(original[:count_at] + no_count + original[count_at + 30:])
+            _, rows, info = read(path, ["application_id"])
+            self.assertEqual(len(rows), 6)
+            self.assertNotIn("xport_declared_observations", info)
+        path.write_bytes(counted_transport(original, 0, b""))
+        _, rows, info = read(path, ["application_id"])
+        self.assertEqual((rows, info["xport_declared_observations"]), ([], 0))
+        for data, error in [(original[:count_at] + b"0".rjust(15) + original[count_at + 15:], "extra physical records"),
+                            (original[:-1] + b"X", "non-padding bytes"),
+                            (original[:count_at] + b"6x".rjust(15) + original[count_at + 15:], "observation count")]:
+            path.write_bytes(data)
+            with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
+                read(path, ["application_id"])
+
+    def test_v8_count_follows_long_labels(self):
+        original = V8.read_bytes()
+        start = original.index(b"HEADER RECORD*******OBSV8   ")
+        name = b"application_id"
+        for tag, formats in [(b"LABELV8 ", []), (b"LABELV9 ", [b"$CHAR5.", b"$CHAR5."])]:
+            descriptor = struct.Struct(">3H" if not formats else ">5H")
+            # Put a convincing but false OBSV8 header on a physical boundary inside the label.
+            label = b"x" * (80 - descriptor.size - len(name)) + original[start:start + 48] + b"0".rjust(15)
+            strings = [name, label, *formats]
+            block = descriptor.pack(1, *(len(s) for s in strings)) + b"".join(strings)
+            label_header = b"HEADER RECORD*******" + tag + b"HEADER RECORD!!!!!!!00001" + b"0" * 25 + b"  "
+            path = self.tmp / "labeled.xpt"
+            path.write_bytes(original[:start] + label_header + block + b" " * (-len(block) % 80) + original[start:])
+            with self.subTest(tag=tag):
+                _, rows, info = read(path, ["application_id"])
+                self.assertEqual((len(rows), info["xport_declared_observations"]), (6, 6))
+
     def test_rejected_content_and_selector(self):
         for path in [NATIVE, V5, V8]:
             with self.subTest(path=path), self.assertRaisesRegex(ValueError, "member"):
@@ -123,8 +217,7 @@ class SasInputs(unittest.TestCase):
             sas_inputs._render(float(2**53), True)
 
     def test_full_and_partial_final_chunks(self):
-        # Preserve the genuine V8 descriptor and 44-byte observation layout. Replace just the
-        # five-byte character key in each copied observation and restore 80-byte file alignment.
+        # Each synthetic chunk-boundary case needs its own population in the V8 header.
         data = V8.read_bytes()
         start = data.index(b"HEADER RECORD*******OBSV8   ") + 80
         self.assertEqual(data.index(b"A-002") - start, 44)
@@ -132,7 +225,7 @@ class SasInputs(unittest.TestCase):
         for count in (20000, 20001):
             records = b"".join(f"{i:05d}".encode() + template[5:] for i in range(count))
             path = self.tmp / f"{count}.xpt"
-            path.write_bytes(data[:start] + records + b" " * (-len(records) % 80))
+            path.write_bytes(counted_transport(data, count, records))
             _, rows, _ = read(path, ["application_id"], ["application_id"], "DECISIONS")
             self.assertEqual([(n, values[0]) for n, values in rows],
                              [(i + 1, f"{i:05d}") for i in range(count)])

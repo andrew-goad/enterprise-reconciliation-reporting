@@ -93,6 +93,8 @@ py -3.12 -m pip install pyreadstat==1.3.2
 
 For a direct local comparison, pass your `.sas7bdat` or `.xpt` filename as either input. The reader uses stored values and codes. It renders recognized dates and times in ISO form and maps numeric missing values to the missing category. Identifiers whose leading zeroes matter should be stored as character fields. Map variables using their actual case, especially with version 5 transport files. Prepare a single-member transport for this reader. Format catalogs and multi-member transports require separate staging.
 
+For a Version 8 transport with a declared population, the runner checks that its data area holds every declared observation and that the reader returns the same count. A discrepancy stops the comparison before a report is published. Obtain a complete export of the named member and rerun in a fresh output folder. The successful source receipt records the header count in `xport_declared_observations`. Version 5 and some older Version 8 writers omit the count. A legacy header filled with thirty zero digits gives no independent total. For those transports, reconcile the reported input total to the source system’s export total.
+
 [Original SAS inputs and qualification scope](../INPUT_SCOPE.md)
 
 ## Compare a workbook and a database
