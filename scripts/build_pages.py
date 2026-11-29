@@ -5,6 +5,8 @@ python scripts/build_pages.py --campaign campaign --assets ../review-release-ass
 Use a new or empty output directory. The archive bytes come from the release build.
 """
 import argparse
+import hashlib
+import re
 from pathlib import Path
 import shutil
 import tempfile
@@ -14,7 +16,8 @@ AUDIT_METHOD.md BUSINESS_REQUIREMENTS.md CAMPAIGN_FINDINGS.md CAMPAIGN_STORIES.m
 CHANGELOG.md Campaign_Insights.csv Campaign_Scorecard.csv Decision_Group_Scorecard.csv
 INPUT_SCOPE.md RUN_PROCEDURES.md START_HERE.md VALIDATION.md
 campaign-insights.html campaign.html comparison-preview.html documentation.html drill.js index.html
-policy_mechanisms.js policy_mechanisms.json run-your-own.html
+policy_mechanisms.js policy_mechanisms.json run-your-own.html reconciliation-preview.png
+operator/OPERATOR.md reproduction/native/NATIVE_SAS.md LICENSE
 reproduction/all_policy_drivers.json reproduction/audit/GATE_RECOVERY.md
 reproduction/audit/cds_rounding_quality.json reproduction/audit/audit_cds_rounding.py
 reproduction/audit/application_policy_validation.json reproduction/audit/gate_recovery_full_native.json
@@ -28,6 +31,43 @@ reproduction/cutoff_cases.json reproduction/borderline_membership.json reproduct
 reproduction/cutoff_validation/NARRATIVE_REVIEW.md reproduction/cutoff_validation/borderline_narrative_validation.json
 """.split()
 DOWNLOADS = ('CDS_Campaign_Reconciliation.zip','CDS_Campaign_Scorecard.pdf','reconciliation-starter.zip','native-sas-review.zip','Borderline_Narrative_Scorecard.csv','SHA256SUMS.txt')
+
+
+def defer_home_evidence(html, staging):
+    """Give hosted visitors the opening example while the full explorer downloads."""
+    payload = re.search(r'<script id="saved" type="application/json">(.*?)</script>', html, re.S)
+    if not payload:
+        raise ValueError("Missing embedded campaign evidence")
+    data = payload.group(1)
+    version = hashlib.sha256(data.encode("utf-8")).hexdigest()[:12]
+    data_file = f"campaign-evidence-{version}.js"
+    (staging / data_file).write_text("window.reconciliationEvidence=" + data + ";", encoding="utf-8", newline="\n")
+    html = html[:payload.start()] + f'<script defer src="{data_file}"></script>' + html[payload.end():]
+    policy = (staging / "policy_mechanisms.js").read_text(encoding="utf-8").strip()
+    scripts = list(re.finditer(r"<script>(.*?)</script>", html, re.S))
+    if len(scripts) != 2 or scripts[0].group(1).strip() != policy:
+        raise ValueError("Unexpected explorer scripts in the campaign source")
+    main = scripts[1].group(1)
+    read = 'JSON.parse(document.querySelector("#saved").textContent)'
+    if main.count(read) != 1:
+        raise ValueError("Expected one embedded evidence reader")
+    main = main.replace(read, "window.reconciliationEvidence")
+    status = 'document.getElementById("campaign-load-status")'
+    body = ('"use strict";\nif (!window.reconciliationEvidence) {\n'
+            + status + '.firstChild.textContent = "Campaign data could not load. ";\n'
+            + 'const retry = document.getElementById("retry-campaign");\n'
+            + 'retry.hidden = false; retry.addEventListener("click", () => location.reload());\n'
+            + '} else {\n' + main + '\n' + status + '.hidden = true;\n}\n')
+    entry = f"campaign-entrance-{hashlib.sha256(body.encode('utf-8')).hexdigest()[:12]}.js"
+    (staging / entry).write_text(body, encoding="utf-8", newline="\n")
+    html = html.replace(scripts[0].group(0), '<script src="policy_mechanisms.js"></script>')
+    html = html.replace(scripts[1].group(0), f'<script src="{entry}"></script>').replace('<script src=', '<script defer src=')
+    selector = '<select id="group"></select>'
+    if html.count(selector) != 1:
+        raise ValueError("Expected one study selector")
+    message = ('<p id="campaign-load-status" role="status">Loading campaign data. '
+               '<button type="button" id="retry-campaign" hidden>Retry</button> <a href="CDS_Campaign_Reconciliation.zip">Open the offline kit</a>.</p>')
+    return html.replace(selector, selector + message)
 
 
 def assemble(campaign,assets,output):
@@ -77,11 +117,11 @@ def assemble(campaign,assets,output):
         if text.count(footer)!=1: raise ValueError('Expected one project footer')
         history='<a href="https://github.com/andrew-goad/enterprise-reconciliation-reporting/blob/main/docs/AI_COLLABORATION_HISTORY.md">Development history</a>'
         text=text.replace(intro,source).replace(footer,footer.removesuffix('</footer>')+' · '+history+'</footer>')
-        home.write_text(text,encoding='utf-8',newline='\n')
+        home.write_text(defer_home_evidence(text, staging),encoding='utf-8',newline='\n')
         (staging/'.nojekyll').touch()
         if output.exists(): output.rmdir()
         staging.rename(output)
-    return len(items)+1
+    return sum(path.is_file() for path in output.rglob("*"))
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)

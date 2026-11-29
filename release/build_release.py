@@ -22,7 +22,7 @@ NATIVE_BASE = ("src/enterprise_reconciliation_diagnostic.sas","tests/native_cand
                "tests/verify_native_candidate_source.py","NATIVE_SAS_CANDIDATE.md")
 NATIVE_TREES = ("src", "tests", "historical/native-v1")
 NATIVE_DOCS = ("docs/reconciliation_job_aid.sas", "docs/reconciliation_learning_aid.sas","docs/reconciliation_outputs_ref.sas")
-STARTER_DOCS = ("RUN_PROCEDURES.md","INPUT_SCOPE.md","RELEASE_SCOPE.md")
+STARTER_DOCS = ("LICENSE","RUN_PROCEDURES.md","INPUT_SCOPE.md","RELEASE_SCOPE.md")
 
 
 def files(root):
@@ -82,7 +82,10 @@ def build(repo,out,sync):
     with tempfile.TemporaryDirectory(prefix="release-stage-",dir=out.parent) as temp:
         staged=Path(temp)/"assets"
         staged.mkdir()
-        native={}
+        license_bytes = (repo / "LICENSE").read_bytes()
+        if (camp / "LICENSE").read_bytes() != license_bytes:
+            raise ValueError("Campaign and project licenses differ")
+        native={"LICENSE": license_bytes}
         for folder in NATIVE_TREES:
             for name,data in files(repo/folder).items():
                 native[folder+"/"+name]=data

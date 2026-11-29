@@ -2,7 +2,7 @@
 
 Which records changed between two versions, and what explains the difference? I built this framework to match SAS datasets by a shared business key, trace differences to individual records, and give reviewers a way to check the decision behind each change.
 
-[Run your own reconciliation](campaign/RUN_PROCEDURES.md) · [Read the campaign findings](campaign/CAMPAIGN_FINDINGS.md) · [Audit the CDS decision engine](https://andrew-goad.github.io/enterprise-reconciliation-reporting/campaign-insights.html#engine-quality) · [Open the website after GitHub Pages publication](https://andrew-goad.github.io/enterprise-reconciliation-reporting/)
+[Run your own reconciliation](campaign/RUN_PROCEDURES.md) · [Read the campaign findings](campaign/CAMPAIGN_FINDINGS.md) · [Audit the CDS decision engine](https://andrew-goad.github.io/enterprise-reconciliation-reporting/campaign-insights.html#engine-quality) · [Open the live reconciliation tool](https://andrew-goad.github.io/enterprise-reconciliation-reporting/)
 
 ## Bring two datasets
 
@@ -52,10 +52,14 @@ Across all 20 comparisons, **27,157 of 237,319** near-cutoff application compari
 
 Download or clone the repository. Open `site/index.html` locally for the website, `site/run-your-own.html` for the operator walkthrough, or `site/campaign-insights.html` for the synthesis. Open `site/comparison-preview.html` for the version handoff. In the offline explorer, choose CG02 and **Borderline decisions** for the worked cutoff replays. Keep the website directory together so the explorer can open its application data. The [release notes](RELEASE_NOTES.md) identify the release assets, file checks and review status.
 
-To verify the exact release bytes, use the supplied source ZIP or Git bundle. After publication, clone the reviewed tag with `git -c core.autocrlf=false clone --branch v1.1.0 https://github.com/andrew-goad/enterprise-reconciliation-reporting.git`. The [release rebuild procedure](release/REBUILD_RELEASE.md) reconstructs the downloads and website in fresh directories and checks the expected hashes. To exercise the navigation on phone and desktop widths, install Python's `playwright` and `pypdf` packages, run `python -m playwright install chromium`, then run `python scripts/verify_pages.py site --receipt ../pages-validation.json`.
+To reproduce the current release from a tagged checkout, use `git -c core.autocrlf=false clone --branch v1.1.1 https://github.com/andrew-goad/enterprise-reconciliation-reporting.git`. The [release rebuild procedure](release/REBUILD_RELEASE.md) reconstructs the downloads and website in fresh directories and checks the expected hashes. To exercise the navigation on phone and desktop widths, install Python's `playwright` and `pypdf` packages, run `python -m playwright install chromium`, then run `python scripts/verify_pages.py site --receipt ../pages-validation.json`.
 
 - [Business requirements](campaign/BUSINESS_REQUIREMENTS.md) connect the inputs, matching rules and outputs to the use cases.
 - [Validation record](campaign/VALIDATION.md) distinguishes the portable comparison checks, policy replay and historical native tests.
 - [Campaign reproduction instructions](campaign/START_HERE.md) identify the upstream data revision, required software, commands and expected counts.
 - [Code change log](campaign/CHANGELOG.md) covers the application lookup, policy explanations and mixed-format operator. [Development history](docs/AI_COLLABORATION_HISTORY.md) records selected design decisions and their sources.
 - [Historical SAS project description](SAS_README_ARCHIVE.md) preserves the original design and dashboard. [Native candidate notes](NATIVE_SAS_CANDIDATE.md) track the successor's source corrections and licensed SAS qualification.
+
+## License
+
+The project code and documentation use the [MIT License](LICENSE). Third-party SAS test fixtures retain their [original notices](campaign/operator/fixtures/sas/LICENSE.txt).

@@ -135,6 +135,10 @@ def check_release(assets,repo=None,site=None):
     require(expected=={name:digest(data) for name,data in blob.items()},"Top-level release digest mismatch")
     loose=[(CAMPAIGN,SHA),(STARTER,STARTER_SHA),(NATIVE,SHA)]
     inventories={name:verify_zip(blob[name],manifest) for name,manifest in loose}
+    licenses = {checks.get("LICENSE") for checks in inventories.values()}
+    require(None not in licenses and len(licenses) == 1, "Missing or inconsistent archive license")
+    if repo:
+        require(licenses == {digest((repo / "LICENSE").read_bytes())}, "Release license differs from project license")
     with zipfile.ZipFile(io.BytesIO(blob[CAMPAIGN])) as full:
         for filename in (NATIVE,STARTER,PDF,CSV,CUTOFF_CSV):
             require(full.read(filename)==blob[filename],f"Nested release copy differs: {filename}")
@@ -169,7 +173,7 @@ def check_release(assets,repo=None,site=None):
     if site:
         for filename,data in (blob|{SHA:(assets/SHA).read_bytes()}).items():
             require((site/filename).read_bytes()==data,f"Pages asset differs from release: {filename}")
-    return {'proposed_version':'1.1.0','release_assets':expected,'zip_members_excluding_manifests':{name:len(checks) for name,checks in inventories.items()},
+    return {'proposed_version':'1.1.1','release_assets':expected,'zip_members_excluding_manifests':{name:len(checks) for name,checks in inventories.items()},
             'decision_quality': decision_quality,
             'complete_site': verify_pages_tree(repo, assets, site) if repo and site else None,
             'repo_copies_checked':repo is not None,'site_copies_checked':site is not None,'nested_assets_checked':6, 'result':'pass'}

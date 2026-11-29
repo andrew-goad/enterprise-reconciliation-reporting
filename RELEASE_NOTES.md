@@ -1,8 +1,14 @@
-# Enterprise Reconciliation Reporting 1.1.0
+# Enterprise Reconciliation Reporting 1.1.1
 
 [Open the reconciliation website](https://andrew-goad.github.io/enterprise-reconciliation-reporting/) · [Run your own reconciliation](https://andrew-goad.github.io/enterprise-reconciliation-reporting/run-your-own.html) · [Investigate decision cutoffs](https://andrew-goad.github.io/enterprise-reconciliation-reporting/campaign.html#group=CG02&filter=borderline) · [Read the 20-comparison findings](https://andrew-goad.github.io/enterprise-reconciliation-reporting/campaign-insights.html)
 
 Match two snapshots by a business key and follow a change from the portfolio to the individual record. The original workflow compares named SAS datasets. The portable operator can pair different source formats, including an Excel worksheet with a SQLite table. The campaign exhibit shows what an auditor can learn by testing the policy behind a recorded decision.
+
+## What changed in v1.1.1
+
+A-003 shows the simplest case for reconciliation. Its decision stayed Counteroffer while the amount fell from $20,000 to $16,000. Open the [two matched records](https://andrew-goad.github.io/enterprise-reconciliation-reporting/sample-report/report.html#pair-2) or run the example files yourself.
+
+The starter now identifies which resources belong to the full CDS kit. The live run and validation guides include their linked technical references. The project and all three operator ZIPs include the MIT license. Existing third-party fixture notices remain in place.
 
 ## What the campaign suggests improving in CDS
 
@@ -14,21 +20,21 @@ Match two snapshots by a business key and follow a change from the portfolio to 
 | --- | --- | --- |
 | `CDS_Campaign_Reconciliation.zip` | Complete offline explorer, portable runner, native SAS review kit, study inputs for the explorer, reproduction scripts, requirements, validation and operator guidance | Extract the entire archive into a fresh directory and open `index.html`. Use `START_HERE.md` for the reproducible study. |
 | `reconciliation-starter.zip` | Portable operator, small sample datasets, example configuration, tests and setup instructions | Extract in a fresh directory. Open `RUN_PROCEDURES.md` or `operator/OPERATOR.md`. The Python runner quick start uses the ordinary sample files in this ZIP. |
-| `native-sas-review.zip` | Source candidate and acceptance materials for the native SAS workflow | Extract into a dedicated directory and follow `START_NATIVE_REVIEW.md`. Native execution requires a licensed SAS session. |
+| `native-sas-review.zip` | Source candidate and acceptance materials for the native SAS workflow | Extract into a dedicated directory and follow `START_NATIVE_REVIEW.md`. Licensed SAS 9.4 execution is still pending. |
 | `CDS_Campaign_Scorecard.pdf` | Four-page overview of the opening audit case and all 20 strategy comparisons | Open the PDF. Its web links point to the project site. |
 | `Campaign_Insights.csv` | Twenty portfolio rows with amounts gained, lost and resized, the leading tested decision rule and a representative application | Read one row per comparison. Applications recur across scenarios. |
 | `Borderline_Narrative_Scorecard.csv` | Cutoff results and recorded movements for all 320 decision groups, 20 strategy comparisons and the campaign | Filter by reporting level before summing. Use the comparison-level counts for each policy pair. |
 | `SHA256SUMS.txt` | SHA-256 for each of the six assets above | From the download folder, run `Get-FileHash -Algorithm SHA256 .\CDS_Campaign_Reconciliation.zip` and match its digest to the entry for that name. |
 
-## What changed in the corrective candidate
+## Analytical evidence carried forward from v1.1.0
 
 - The lead CG02 example follows two applications at 60.01% debt-to-income. The actual Baseline decline floor was 60.00%. Both declined at the equality test of 60.01%. At 60.02%, the application with the separate hard stop still declined and the other entered manual review.
 - The campaign findings now distinguish two product-cap counts. Changing only the cap reproduced the exact route and offer for 50,150 changed decisions. For 50,023 it was the only minimal explanation. The remaining 127 also had another sufficient explanation.
 - The cutoff explorer ties each suggested replay to the selected comparison, policy, measured rule and decision. Borrower-only links open the observed decision group. Qualification of the native SAS source still requires a licensed run.
 - The portable reader now protects timestamp identity when matching records or comparing tracked values. The operator guide explains how to supply a precise time when a source representation cannot be compared exactly.
-- The scorecard validation checks all 3,751 published numeric values against an independent application-level reconstruction. The six release downloads include the corrected tool, evidence and reading paths.
+- The scorecard validation checks all 3,751 published numeric values against an independent application-level reconstruction. The distributed scorecards and decision-quality exhibits retain their reviewed analytical results.
 
-The release verifier opens the complete campaign ZIP and checks each worked decision against the archived evidence in both reading formats. This includes whether CG06 declined APP-00001308 and whether the $20,000 and $17,500 CG20 offers are assigned to the policies that produced them. For v1.1.0 the release verifier also checks the exact independently approved HTML and Markdown inside the full ZIP. This protects the recorded Baseline manual review → challenger decline result and the scope of the fallback pilot. The [release verification guide](https://github.com/andrew-goad/enterprise-reconciliation-reporting/blob/v1.1.0/release/REBUILD_RELEASE.md#verify-the-approved-v110-exhibit) gives the approved digests, acceptance tests and procedure for an intentional future edit.
+The release verifier opens the complete campaign ZIP and checks each worked decision against the archived evidence in both reading formats. This includes whether CG06 declined APP-00001308 and whether the $20,000 and $17,500 CG20 offers are assigned to the policies that produced them. The verifier also checks the exact independently approved HTML and Markdown inside the full ZIP. This protects the recorded Baseline manual review → challenger decline result and the scope of the fallback pilot. The [release verification guide](https://github.com/andrew-goad/enterprise-reconciliation-reporting/blob/v1.1.1/release/REBUILD_RELEASE.md#verify-the-approved-v110-exhibit) gives the approved digests, acceptance tests and procedure for an intentional future edit.
 
 ## Included in this release
 
@@ -41,6 +47,4 @@ The release verifier opens the complete campaign ZIP and checks each worked deci
 
 ## Validation scope
 
-The campaign uses synthetic applications. Its dollar values represent proposed offers and modeled loss. The evidence covers one million matched application comparisons. Counts across different strategies reuse source portfolios and application IDs. Linux execution evidence for the portable operator and the synthetic PostgreSQL policy replay is included in the kit. The native SAS code has a separate test procedure, and the runner's SAS file-reader checks establish portable input handling. Licensed SAS execution and native Windows execution remain open for this candidate.
-
-**Release preparation.** These notes are staged for owner review. The links identify the intended GitHub Pages destination. The release and tag await the owner's approval.
+The campaign uses synthetic applications. Its dollar values represent proposed offers and modeled loss. The evidence covers one million matched application comparisons. Counts across different strategies reuse source portfolios and application IDs. Linux execution evidence for the portable operator and the synthetic PostgreSQL policy replay is included in the kit. The native SAS code has a separate test procedure, and the runner's SAS file-reader checks establish portable input handling. Licensed SAS execution and native Windows execution remain unverified.

@@ -1,5 +1,12 @@
 # Enterprise Reconciliation Reporting · Validation record
 
+## v1.1.1 distribution checks
+
+Open the home page and inspect A-003. Both input rows in the portable sample record a counteroffer. The Baseline amount is $20,000 and the challenger amount is $16,000. The matched-record link opens this pair in the generated report. The Pages walkthrough checks the two visible rows and the report target at phone and desktop widths.
+
+The hosted opening loads its saved evidence from a separate versioned file. Its initial HTML contains the matched example, the run guide link and a loading message. The complete offline ZIP retains its embedded study. The ordinary release verifier checks the license in the campaign, portable and native packages against the repository license and preserves the independent hashes for the analytical exhibit.
+
+
 ## RC4 · Does the exhibit explain the right decision?
 
 The release check opens the complete campaign ZIP and reads the HTML exhibit and its Markdown counterpart. Each copy must give the right answer to each question below. An archive can have a valid checksum even when its contents give the wrong answer.

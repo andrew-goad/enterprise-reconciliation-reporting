@@ -1,6 +1,6 @@
 # Release review scope
 
-The release brings together Andrew Goad's original SAS reconciliation workflow, a portable operator for comparing two keyed datasets and a worked credit-strategy campaign. The candidate targets version 1.1.0. The target tag and GitHub Pages address are reserved for the owner's publication decision.
+The release brings together Andrew Goad's original SAS reconciliation workflow, a portable operator for comparing two keyed datasets and a worked credit-strategy campaign. The v1.1.1 distribution includes the practical A-003 example, current guides and project license. The v1.1.0 decision-quality exhibit and archived calculations carry forward.
 
 ## Choose a starting point
 
@@ -15,8 +15,8 @@ The release brings together Andrew Goad's original SAS reconciliation workflow, 
 
 The portable operator is a Python implementation with independent input and outcome checks. Its SAS7BDAT and XPORT reader checks exercise the portable reader. The native SAS macro has a separate execution and qualification record. The historical Power BI handoff has a separately captured refresh limitation.
 
-## Candidate identity
+## Release identity
 
-The historical public SAS source is pinned to commit `a6f8c2dfeefe24b0489094b5e619fc48fdf7b272`. The CDS source inputs are pinned to `ebd2b8e57f26d5ecc879690c1f513e347ce013dc`. The sealed private reference study has SHA-256 `8eb82bcd62c3adba59bb5df82c7dcaf8c3a0eb6f02aeb93ad73974af892d2efe`. The release candidate has its own identity because the distribution links and review materials differ. Its public-intent website uses the repository's proposed GitHub Pages address. An offline review can open the extracted HTML directly.
+The historical public SAS source is pinned to commit `a6f8c2dfeefe24b0489094b5e619fc48fdf7b272`. The CDS source inputs are pinned to `ebd2b8e57f26d5ecc879690c1f513e347ce013dc`. The sealed private reference study has SHA-256 `8eb82bcd62c3adba59bb5df82c7dcaf8c3a0eb6f02aeb93ad73974af892d2efe`. Open the website to use the hosted explorer, or extract the full kit and open index.html to work offline.
 
-The checksums alongside the proposed release verify the downloadable files. The manifest inside each ZIP identifies its contents. The candidate repository's `release/build_release.py` rebuilds the release assets from its source tree.
+The checksums alongside the release verify the downloadable files. The manifest inside each ZIP identifies its contents. The repository's `release/build_release.py` rebuilds the release assets from its source tree.

@@ -1,5 +1,9 @@
 # Enterprise Reconciliation Reporting · Change log
 
+## v1.1.1 · Reusable starter and clearer first example
+
+Application A-003 opens the teaching example on a terms-only change. The portable guide distinguishes local files from the full CDS exhibit. The hosted opening loads the saved campaign evidence separately so the matched rows and starter link can appear first. The complete offline kit keeps the data embedded. The hosted guide now includes its referenced operator and native documentation. The three operator downloads carry the project MIT license and preserve third-party fixture notices.
+
 ## v1.1.0 RC4 · Verify what each decision claim means
 
 A correct dollar amount could appear beside the wrong policy and still pass the exhibit check. Release verification now opens the full download and checks the amount against its policy, the direction of the change, the archived borrower outcome, and the destination of each labeled case link. The same checks cover the website exhibit and the offline Markdown. The independent re-audit supplied eight altered examples to exercise these checks. The archived campaign and the exhibit retain their RC3 results.

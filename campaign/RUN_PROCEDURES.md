@@ -49,7 +49,7 @@ For your own run, assign the two source libraries in the SAS session and point d
 
 Have SAS files and want to run locally in Python? The portable runner opens a .sas7bdat dataset or a single-member .xpt transport directly. You can compare it to another SAS file, a workbook, a local SQLite table or a delimited extract. Its SAS file reader is exercised separately from the SAS macro.
 
-[Historical macro and parameters](https://github.com/andrew-goad/enterprise-reconciliation-reporting/blob/a6f8c2dfeefe24b0489094b5e619fc48fdf7b272/src/enterprise_reconciliation_diagnostic.sas#L71-L115) · [Historical job aid](https://github.com/andrew-goad/enterprise-reconciliation-reporting/blob/a6f8c2dfeefe24b0489094b5e619fc48fdf7b272/docs/reconciliation_job_aid.sas#L14-L56) · [Historical two-key SAS fixture](https://github.com/andrew-goad/enterprise-reconciliation-reporting/blob/a6f8c2dfeefe24b0489094b5e619fc48fdf7b272/tests/reconciliation_uat_validation.sas#L22-L78)
+[Historical macro and parameters](https://github.com/andrew-goad/enterprise-reconciliation-reporting/blob/e12fbd473a934cbbd5097d68c8ecb314552d371c/historical/native-v1/enterprise_reconciliation_diagnostic.sas#L71-L115) · [Historical job aid](https://github.com/andrew-goad/enterprise-reconciliation-reporting/blob/a6f8c2dfeefe24b0489094b5e619fc48fdf7b272/docs/reconciliation_job_aid.sas#L14-L56) · [Historical two-key SAS fixture](https://github.com/andrew-goad/enterprise-reconciliation-reporting/blob/a6f8c2dfeefe24b0489094b5e619fc48fdf7b272/tests/reconciliation_uat_validation.sas#L22-L78)
 
 ## Set up the portable runner
 
@@ -318,7 +318,7 @@ In the complete campaign kit, open `campaign.html`, choose a strategy comparison
 
 ## Reproduce the CDS engine quality audit
 
-Extract `CDS_Campaign_Reconciliation.zip`. Open PowerShell in the extracted top-level folder. Use Python 3.10 or newer and the [pinned CDS checkout](START_HERE.md) at revision `ebd2b8e57f26d5ecc879690c1f513e347ce013dc`. The example assumes that checkout is a sibling folder named `cds-source`. This particular test uses Python’s standard library and reads the archived inputs.
+Extract `CDS_Campaign_Reconciliation.zip`. Open PowerShell in the extracted top-level folder. Use Python 3.10 or newer and the pinned CDS checkout described in the full kit’s START_HERE.md ([online guide](https://andrew-goad.github.io/enterprise-reconciliation-reporting/START_HERE.md)) at revision `ebd2b8e57f26d5ecc879690c1f513e347ce013dc`. The example assumes that checkout is a sibling folder named `cds-source`. This particular test uses Python’s standard library and reads the archived inputs.
 
 ```powershell
 python -B reproduction/audit/audit_cds_rounding.py ../cds-source --verify
@@ -326,4 +326,4 @@ python -B reproduction/audit/audit_cds_rounding.py ../cds-source --verify
 
 The original product increments yielded zero feasible amounts among the 2,219 failed counteroffers. A $100 fallback yielded 65 within the original limits. Omit `--verify` to print the receipt, which includes the input hashes, affected-ID digest, simulated principal, modeled expected loss and a worked application. In a repository checkout, run the same command from `campaign/` and supply the path to your CDS checkout.
 
-[Read the decision-engine audit](campaign-insights.html#engine-quality) · [Inspect the saved evidence](reproduction/audit/cds_rounding_quality.json).
+In the extracted full kit, open `campaign-insights.html#engine-quality` and `reproduction/audit/cds_rounding_quality.json`. Online, [read the decision-engine audit](https://andrew-goad.github.io/enterprise-reconciliation-reporting/campaign-insights.html#engine-quality) or [inspect its saved evidence](https://andrew-goad.github.io/enterprise-reconciliation-reporting/reproduction/audit/cds_rounding_quality.json).
