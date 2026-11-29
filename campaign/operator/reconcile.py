@@ -14,7 +14,7 @@ import sqlite3
 import sys
 import tempfile
 
-from own_report import write_html
+from own_report import visible_spacing, write_html
 
 
 from table_inputs import FORMATS, InputError, open_table, settings as select_format
@@ -169,6 +169,7 @@ class Group:
     totals: list = field(default_factory=lambda:[0,0])
     reason_counts: Counter = field(default_factory=Counter)
     samples: dict = field(default_factory=dict)
+    first_changed_record: tuple | None = None
     field_counts: Counter = field(default_factory=Counter)
 
 
@@ -215,11 +216,14 @@ def render_groups(groups, denominator, indexes, db, fields):
         stable = n - g.changed
         def records(n):
             return f"{n:,} {'record' if n == 1 else 'records'}"
-        parts = [f"{n:,} of {denominator[a]:,} matched records starting at '{a}' finished at '{b}'.",
+        labels = {"baseline": a, "challenger": b}
+        parts = [f"{n:,} of {denominator[a]:,} matched records "
+                 "starting at '{baseline}' finished at '{challenger}'.",
                  f"{g.changed:,} changed on at least one tracked output and {stable:,} kept all tracked values."]
         if winner:
-            label = lambda v: "(missing)" if v is None else v
-            parts.append(f"A leading recorded reason pair was '{label(winner[0])}' to '{label(winner[1])}' on {g.reason_counts[winner]:,} of {n:,}."
+            labels["old_reason"], labels["new_reason"] = ("(missing)" if v is None else v for v in winner)
+            parts.append("A leading recorded reason pair was '{old_reason}' to '{new_reason}' "
+                         f"on {g.reason_counts[winner]:,} of {n:,}."
                          + (f" {len(leaders):,} patterns shared the lead." if len(leaders)>1 else ""))
         has_amount = "amount_field" in indexes
         totals = [money(g.totals[i]) if has_amount and g.present[i] else "" for i in range(2)]
@@ -232,6 +236,7 @@ def render_groups(groups, denominator, indexes, db, fields):
                 delta_text = f"{movement} by {money(abs(g.both_delta))}" if g.both_delta else "stayed the same"
                 parts.append(f"Across {records(g.both_present)} with an amount on both sides, the combined amount {delta_text}.")
         before, after = db.execute("SELECT b.vals,c.vals FROM baseline b JOIN challenger c ON b.key=c.key WHERE b.key=?", (key,)).fetchone()
+        narrative = " ".join(parts)
         results.append({
             "baseline_decision":a, "challenger_decision":b,"matched":n,"baseline_decision_matched":denominator[a],
             "any_field_changed":g.changed,"all_fields_stable":stable,"amount_changed":g.amounts_changed if has_amount else "",
@@ -239,11 +244,13 @@ def render_groups(groups, denominator, indexes, db, fields):
             "baseline_amount_total":totals[0],"challenger_amount_total":totals[1],
             "reason_count":g.reason_counts[winner] if winner else "", "baseline_reason":winner[0] if winner else "",
             "challenger_reason":winner[1] if winner else "", "reason_tie_count":len(leaders) if winner else "",
-            "example_key":key,"members_file":f"groups/group-{g.number:05d}.csv","narrative":" ".join(parts),
+            "example_key":key,"members_file":f"groups/group-{g.number:05d}.csv","narrative":narrative.format_map(labels),
+            "reading_narrative":narrative.format_map({name: visible_spacing(v) for name, v in labels.items()}),
             "amount_populated":g.filled if has_amount else "", "amount_cleared":g.cleared if has_amount else "",
             "both_amounts_present":g.both_present if has_amount else "",
             "amount_delta_on_both_present":money(g.both_delta) if has_amount and g.both_present else "",
             "field_counts":{f.name:g.field_counts[f.name] for f in fields},
+            "first_changed_record":g.first_changed_record,
             "example_baseline":json.loads(before),"example_challenger":json.loads(after)})
     return results
 
@@ -287,6 +294,9 @@ def compare(db, folder, keys, fields, nulls, indexes):
             g=groups[a,b]
             baseline_denominators[a]+=1
             g.matched+=1
+            if delta and g.first_changed_record is None:
+                # The match query orders the encoded business keys independently of source row order.
+                g.first_changed_record = (key, old, new)
             g.changed += bool(delta)
             stats["matched"]+=1
             stats["any_field_changed"]+=bool(delta)

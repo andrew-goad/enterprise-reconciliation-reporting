@@ -1,9 +1,10 @@
 {
   "status": "passed",
-  "tests": 15,
+  "tests": 18,
   "scenarios": [
     "test_bad_amounts",
     "test_bad_decisions_and_input_schema",
+    "test_changed_drill_and_reason_representative",
     "test_cli_rejects_bad_config_without_touching_output",
     "test_composite_keys_mapped_headers_and_exclusions",
     "test_configured_null_and_original_numeric_formats",
@@ -15,7 +16,9 @@
     "test_preserves_existing_outputs_and_input_on_retry",
     "test_reserved_output_fails_without_altering_other_job",
     "test_sample_counts_details_and_linked_members",
+    "test_significant_whitespace_is_visible_only_in_reading_views",
     "test_source_key_and_label_fidelity",
+    "test_stable_and_changed_examples_without_reasons",
     "test_ties_and_filtered_member_capacity"
   ],
   "timestamp_regression": {

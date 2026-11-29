@@ -100,6 +100,51 @@ class ReconciliationTests(unittest.TestCase):
         self.assertEqual((same["amount_delta_on_both_present"],same["all_fields_stable"]),("-4000.00","0"))
         self.assertEqual(report["sources"]["baseline"]["sha256"],sha256(self.baseline.read_bytes()).hexdigest())
 
+    def test_changed_drill_and_reason_representative(self):
+        old = [("A-003", "Counteroffer", "20000", "Product cap"),
+               ("A-001", "Counteroffer", "20000", "Product cap")]
+        new = [("A-001", "Counteroffer", "20000", "Product cap"),
+               ("A-003", "Counteroffer", "16000", "Product cap")]
+        self.simple(old, new)
+        self.run_pair()
+        group, = file_rows(self.out / "decision_groups.csv")
+        self.assertEqual((group["example_key"], group["amount_delta_on_both_present"]),
+                         ('["A-001"]', "-4000.00"))
+        html = (self.out / "report.html").read_text()
+        changed = html.split('Inspect a changed record · id = A-003</summary>')[1].split("</details>")[0]
+        self.assertIn('<th scope="row">amount</th><td>20000</td><td>16000</td>', changed)
+        self.assertIn("Inspect the representative record · id = A-001", html)
+
+    def test_stable_and_changed_examples_without_reasons(self):
+        config = {"keys": ["id"], "decision": "decision", "fields": [{"name": "amount", "type": "decimal"}]}
+        old = [("C", "Approve", "10"), ("B", "Approve", "10"), ("A", "Hold", ".50")]
+        new = [("A", "Hold", "0.5"), ("C", "Approve", "12"), ("B", "Approve", "11")]
+        self.simple(old, new, config, ("id", "decision", "amount"))
+        self.run_pair()
+        html = (self.out / "report.html").read_text()
+        self.assertEqual(html.count("Inspect a changed record"), 1)
+        self.assertEqual(html.count("Inspect the representative record"), 1)
+        self.assertIn("Inspect a changed record · id = B", html)
+        self.assertIn("Inspect the representative record · id = A", html)
+
+    def test_significant_whitespace_is_visible_only_in_reading_views(self):
+        old = [("01", "Approve", "100", "Met cutoff"), ("02", "Approve", "100", "Met cutoff")]
+        new = [old[0], ("02", "Approve ", "100", "  <cap>{old}\t")]
+        self.simple(old, new)
+        self.run_pair()
+        html = (self.out / "report.html").read_text()
+        padding = '<span class="whitespace">[trailing space]</span>'
+        self.assertIn("<h3>Approve → Approve" + padding + "</h3>", html)
+        self.assertIn("<h3>Approve → Approve</h3>", html)
+        self.assertIn(">Approve → Approve" + padding + "</a>", html)
+        self.assertIn("<td>Approve</td><td>Approve" + padding + "</td>", html)
+        self.assertIn('[leading 2 spaces]</span>&lt;cap&gt;{old}<span class="whitespace">[trailing tab]', html)
+        group = next(g for g in file_rows(self.out / "decision_groups.csv") if g["any_field_changed"] == "1")
+        self.assertEqual(group["challenger_decision"], "Approve ")
+        self.assertIn("finished at 'Approve '", group["narrative"])
+        self.assertEqual(file_rows(self.out / "field_changes.csv")[0]["challenger_value"], "Approve ")
+        self.assertEqual(file_rows(self.out / group["members_file"])[0]["challenger.reason"], "  <cap>{old}\t")
+
     def test_source_key_and_label_fidelity(self):
         self.simple([("001","review","0","x")],[("1","Review","0","x")])
         r=self.run_pair()
