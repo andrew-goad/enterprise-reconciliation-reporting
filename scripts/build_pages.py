@@ -131,6 +131,25 @@ def assemble(campaign,assets,output):
         hosted_explorer = defer_home_evidence(text, staging)
         for route in ('index.html', 'campaign.html'):
             (staging / route).write_text(hosted_explorer, encoding='utf-8', newline='\n')
+        # Hosted author navigation leads to the portfolio; kit navigation stays local.
+        portfolio = "https://andrew-goad.github.io/"
+        for name, original in {
+            "index.html": '<a href="#opening" class="brand" data-jump="opening">',
+            "campaign.html": '<a href="#opening" class="brand" data-jump="opening">',
+            "run-your-own.html": '<a class="brand" href="index.html">',
+            "documentation.html": '<a class="brand" href="index.html">',
+            "campaign-insights.html": '<a class="brand" href="index.html">',
+            "comparison-preview.html": '<a class="brand" href="#release">',
+        }.items():
+            page = staging / name
+            html = page.read_text(encoding="utf-8")
+            if html.count(original) != 1:
+                raise ValueError(f"Expected one linked author in {name}")
+            html = html.replace(original, f'<a class="brand" href="{portfolio}">')
+            if name in ("index.html", "campaign.html"):
+                menu = '<nav aria-label="Page sections">'
+                html = html.replace(menu, menu + '<a href="#opening" data-jump="opening">Tool overview</a>')
+            page.write_text(html, encoding="utf-8", newline="\n")
         (staging/'.nojekyll').touch()
         if output.exists(): output.rmdir()
         staging.rename(output)
