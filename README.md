@@ -1,6 +1,8 @@
 # Enterprise Reconciliation Reporting
 
-Which records changed between two versions, and what explains the difference? I built this framework to match SAS datasets by a shared business key, trace differences to individual records, and give reviewers a way to check the decision behind each change.
+Compare two program outputs, account snapshots or policy runs. Choose the business key that identifies the same record and the fields that matter. The portable tool can match an Excel worksheet to a SQLite table, for example, and report which records disappeared, which decisions moved and which amounts changed even when the decision label stayed the same. A separate SAS implementation works with named SAS datasets.
+
+The CDS showcase takes the investigation one step further. With archived inputs and policy settings, it tests which rule changes can reproduce a decision, from one application through its decision group to the portfolio total.
 
 [Run your own reconciliation](campaign/RUN_PROCEDURES.md) · [Read the campaign findings](campaign/CAMPAIGN_FINDINGS.md) · [Audit the CDS decision engine](https://andrew-goad.github.io/enterprise-reconciliation-reporting/campaign-insights.html#engine-quality) · [Open the live reconciliation tool](https://andrew-goad.github.io/enterprise-reconciliation-reporting/) · [All six projects](https://andrew-goad.github.io/)
 
