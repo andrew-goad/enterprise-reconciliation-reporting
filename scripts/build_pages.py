@@ -117,7 +117,20 @@ def assemble(campaign,assets,output):
         if text.count(footer)!=1: raise ValueError('Expected one project footer')
         history='<a href="https://github.com/andrew-goad/enterprise-reconciliation-reporting/blob/main/docs/AI_COLLABORATION_HISTORY.md">Development history</a>'
         text=text.replace(intro,source).replace(footer,footer.removesuffix('</footer>')+' · '+history+'</footer>')
-        home.write_text(defer_home_evidence(text, staging),encoding='utf-8',newline='\n')
+        hub = '<a href="https://andrew-goad.github.io/">All six projects</a>'
+        text = text.replace(history + '</footer>', history + ' · ' + hub + '</footer>')
+        start = '<table class="matrix" id="matrix">'
+        end = '<p class="small"><a id="group-csv"'
+        if text.count(start) != 1 or text.count(end) != 1:
+            raise ValueError('Expected the decision matrix and its group download')
+        text = text.replace(start, '<div class="transition-workspace">' + start)
+        text = text.replace(end, '</div>' + end)
+        layout = (Path(__file__).with_name('hosted-workspace.css')).read_text(encoding='utf-8')
+        text = text.replace('</head>', '<style>' + layout + '</style></head>')
+        # The homepage and bookmarked campaign route use the same controls and deep-link handler.
+        hosted_explorer = defer_home_evidence(text, staging)
+        for route in ('index.html', 'campaign.html'):
+            (staging / route).write_text(hosted_explorer, encoding='utf-8', newline='\n')
         (staging/'.nojekyll').touch()
         if output.exists(): output.rmdir()
         staging.rename(output)

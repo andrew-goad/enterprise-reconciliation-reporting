@@ -1,0 +1,21 @@
+@media screen and (min-width: 1200px) {
+  main > .frame {
+    width: min(1440px, calc(100% - 80px));
+  }
+  .transition-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    gap: clamp(1.5rem, 2.5vw, 3rem);
+    align-items: start;
+  }
+  .transition-workspace .matrix {
+    position: sticky;
+    top: 5rem;
+    width: 100%;
+    max-width: none;
+    margin-top: 0;
+  }
+  .transition-workspace .decision-story { margin-top: 0 }
+  .transition-workspace .decision-story .narrative-grid { grid-template-columns: 1fr }
+  .frame p { max-width: 75ch }
+}
