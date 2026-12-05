@@ -1,0 +1,9 @@
+/* Bridge inherited Enterprise selectors to the canonical portfolio shell. */
+body.portfolio-experience{--ink:var(--portfolio-ink);--sea:var(--portfolio-teal);--light:var(--portfolio-muted);--line:var(--portfolio-rule);--paper:var(--portfolio-paper);--sub:var(--portfolio-pale)}
+.portfolio-shell .portfolio-shell-inner{display:block;align-items:initial;justify-content:initial;width:auto}
+.portfolio-shell .portfolio-shell-row{width:auto;max-width:none;margin:0}
+.portfolio-shell .portfolio-shell-row>details{flex:none}
+.portfolio-shell .portfolio-title{letter-spacing:normal;text-transform:none}
+.portfolio-shell .portfolio-tabs{letter-spacing:normal;text-transform:none}
+.portfolio-shell .portfolio-tabs a{height:auto;width:auto}
+.portfolio-shell details nav.evidence-nav{flex-wrap:nowrap}

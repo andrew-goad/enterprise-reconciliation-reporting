@@ -1,0 +1,39 @@
+{
+  "edition": "Private F1 preparation, 2026-12-04",
+  "execution": "Fresh portable Python CSV sample; completed successfully",
+  "python": "3.12.16",
+  "operating_system": "Linux",
+  "dependencies": "Python standard library only",
+  "baseline_repository_commit": "066d7079276730303f51f02b42bf9123ffdd60f5",
+  "command_from_extracted_campaign_kit": "python3 operator/reconcile.py --baseline operator/example/baseline.csv --challenger operator/example/challenger.csv --config operator/example/config.json --output ../enterprise-sample-results",
+  "source_files": {
+    "operator/reconcile.py": "f11b127ff8345914b78aec726869d2d32fc8bd97a9a475afe13c9d9c0bdf3c8e",
+    "operator/example/baseline.csv": "0f5a40ab13ba828f5a6fca5e0e0f25b6b9f7d90b517710a7aa34dd9e8a649c13",
+    "operator/example/challenger.csv": "fbd694303efc628c1d5db9ef0c427e33421239f4d284b92517d125df43876da9",
+    "operator/example/config.json": "9e06977ebf8cd37498bb5d5ef5697792c39d1156a797279bc3d8bc0ae187a16f"
+  },
+  "counts": {
+    "matched": 5,
+    "baseline_only": 1,
+    "challenger_only": 1,
+    "decision_changed": 2,
+    "any_field_changed": 3,
+    "terms_only": 1,
+    "all_fields_stable": 2,
+    "baseline_rows": 6,
+    "challenger_rows": 6
+  },
+  "output_files": {
+    "applications.csv": "b6eda1efd8e870f7deb0db6385f0602b1892d0077ee8c97da48737c0845ada31",
+    "decision_groups.csv": "4947b2ea523efb2002358191853cff076ac72880f28e2e1accb328ff922da295",
+    "field_changes.csv": "cbab71ec3756f8fcc16193385f94f67c7f6b888208506099f139bb4de650f91d",
+    "groups/group-00001.csv": "198fda2c8e7f8dfaf4f562e5104c38412cbfdf4a5b6ee956e8ca4770f3b8aaa2",
+    "groups/group-00002.csv": "be5ba79c1e6f82c92f113f8ae8a76f523c8206e3227befef3492c5b514c2eb0a",
+    "groups/group-00003.csv": "63f3fddb9ca08f7bf2626b51826b7ed90c24a97d6d4e6940efcebd810bc61455",
+    "groups/group-00004.csv": "38d75c304c727f21861254cb5d2cc5c21c7a2256c992bbee693f915872060b30",
+    "groups/group-00005.csv": "898bb81491312bccd3aa1b1cc78457d8aca03e4ccd280a9dd2770a7a76af2b37",
+    "report.html": "c97aef625cb364267216dda32cfbbd494335333c046cd6fae0abee1a4f79baed",
+    "summary.json": "f10de9b0873398253a2dee4bd4f9b569f9df246d8b536aabc114b6c4c629bea3"
+  },
+  "scope": "Portable sample execution only; no native SAS, PostgreSQL campaign, browser, Windows, public deployment or independent acceptance is claimed."
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": 2,
+  "status": "completed_with_unmatched",
+  "counts": {
+    "matched": 5,
+    "baseline_only": 1,
+    "challenger_only": 1,
+    "decision_changed": 2,
+    "any_field_changed": 3,
+    "terms_only": 1,
+    "all_fields_stable": 2,
+    "baseline_rows": 6,
+    "challenger_rows": 6
+  },
+  "sources": {
+    "baseline": {
+      "filename": "baseline.csv",
+      "rows": 6,
+      "format": "csv",
+      "encoding": "UTF-8",
+      "hash_scope": "source_file_bytes",
+      "sha256": "0f5a40ab13ba828f5a6fca5e0e0f25b6b9f7d90b517710a7aa34dd9e8a649c13",
+      "tracked_headers": [
+        "application_id",
+        "decision",
+        "amount",
+        "reason"
+      ],
+      "excluded_headers_present": [
+        "run_id"
+      ],
+      "declared_exclusions_absent": [],
+      "unconfigured_headers": []
+    },
+    "challenger": {
+      "filename": "challenger.csv",
+      "rows": 6,
+      "format": "csv",
+      "encoding": "UTF-8",
+      "hash_scope": "source_file_bytes",
+      "sha256": "fbd694303efc628c1d5db9ef0c427e33421239f4d284b92517d125df43876da9",
+      "tracked_headers": [
+        "application_id",
+        "new_decision",
+        "amount",
+        "reason"
+      ],
+      "excluded_headers_present": [
+        "run_id"
+      ],
+      "declared_exclusions_absent": [],
+      "unconfigured_headers": []
+    }
+  },
+  "configuration": {
+    "keys": [
+      "application_id"
+    ],
+    "decision": {
+      "name": "decision",
+      "baseline": "decision",
+      "challenger": "new_decision"
+    },
+    "fields": [
+      {
+        "name": "amount",
+        "type": "decimal"
+      },
+      "reason"
+    ],
+    "amount_field": "amount",
+    "reason_field": "reason",
+    "exclude": [
+      "run_id"
+    ]
+  },
+  "config_sha256": "9e06977ebf8cd37498bb5d5ef5697792c39d1156a797279bc3d8bc0ae187a16f",
+  "notes": [],
+  "observed_decision_groups": 5
+}

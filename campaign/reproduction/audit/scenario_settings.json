@@ -1,0 +1,95 @@
+{
+  "description": "Curated numeric scenario overrides used by the existing Module 1 reproduction; empty mappings retain SQL family defaults. No transcript text.",
+  "schema": 1,
+  "settings": {
+    "BROAD_LGD_STRESS": {
+      "lgd_auto": "0.55",
+      "lgd_heloc": "0.35",
+      "lgd_mortgage": "0.28",
+      "lgd_personal": "0.85",
+      "lgd_revolving": "0.95"
+    },
+    "CREDIT_BOX_BASELINE_REFERENCE": {},
+    "CREDIT_STRESS_SCORE_MIX": {
+      "pct_deep_subprime": "0.24",
+      "pct_near_prime": "0.22",
+      "pct_prime": "0.16",
+      "pct_subprime": "0.3",
+      "pct_super_prime": "0.08"
+    },
+    "EXPOSURE_BASELINE_REFERENCE": {
+      "max_auto_amt": "80000",
+      "max_heloc_amt": "250000",
+      "max_mortgage_amt": "1500000",
+      "max_personal_amt": "50000",
+      "max_revolving_amt": "30000"
+    },
+    "HIGH_BALANCE_APPETITE": {
+      "max_auto_amt": "100000",
+      "max_heloc_amt": "312500",
+      "max_mortgage_amt": "1875000",
+      "max_personal_amt": "62500",
+      "max_revolving_amt": "37500"
+    },
+    "LGD_BASELINE_REFERENCE": {},
+    "LOW_BALANCE_CONSERVATIVE_REQUESTS": {
+      "max_auto_amt": "60000",
+      "max_heloc_amt": "187500",
+      "max_mortgage_amt": "1125000",
+      "max_personal_amt": "37500",
+      "max_revolving_amt": "22500"
+    },
+    "NEAR_PRIME_EXPANSION_MIX": {
+      "pct_deep_subprime": "0.1",
+      "pct_near_prime": "0.36",
+      "pct_prime": "0.22",
+      "pct_subprime": "0.2",
+      "pct_super_prime": "0.12"
+    },
+    "PORTFOLIO_MIX_BASELINE_REFERENCE": {},
+    "PRIME_GROWTH_SCORE_MIX": {
+      "pct_deep_subprime": "0.06",
+      "pct_near_prime": "0.22",
+      "pct_prime": "0.36",
+      "pct_subprime": "0.1",
+      "pct_super_prime": "0.26"
+    },
+    "REVOLVING_LINE_EXPANSION_MIX": {
+      "pct_auto": "0.15",
+      "pct_heloc": "0.1",
+      "pct_mortgage": "0.2",
+      "pct_personal_loan": "0.15",
+      "pct_revolving": "0.4"
+    },
+    "SECURED_BALANCE_GROWTH_MIX": {
+      "pct_auto": "0.25",
+      "pct_heloc": "0.15",
+      "pct_mortgage": "0.4",
+      "pct_personal_loan": "0.08",
+      "pct_revolving": "0.12"
+    },
+    "SECURED_SEVERITY_STRESS": {
+      "lgd_auto": "0.55",
+      "lgd_heloc": "0.35",
+      "lgd_mortgage": "0.28",
+      "lgd_personal": "0.7",
+      "lgd_revolving": "0.85"
+    },
+    "UNSECURED_GROWTH_MIX": {
+      "pct_auto": "0.15",
+      "pct_heloc": "0.1",
+      "pct_mortgage": "0.2",
+      "pct_personal_loan": "0.35",
+      "pct_revolving": "0.2"
+    },
+    "UNSECURED_SEVERITY_STRESS": {
+      "lgd_auto": "0.45",
+      "lgd_heloc": "0.25",
+      "lgd_mortgage": "0.2",
+      "lgd_personal": "0.85",
+      "lgd_revolving": "0.95"
+    }
+  },
+  "source_revision": "ebd2b8e57f26d5ecc879690c1f513e347ce013dc",
+  "source_sha256": "7c28f4929769f1b2035c3c447b0ec9dbf69a5b9aa43064d4f68038503d413173"
+}

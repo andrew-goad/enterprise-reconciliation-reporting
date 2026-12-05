@@ -10,8 +10,12 @@ import re
 from pathlib import Path
 import shutil
 import tempfile
+from portfolio_shell import PRIMARY_PAGES, apply_enterprise_shell
 
 SURFACE = """
+evidence-provenance.html reconciliation-story.css portfolio-shell.css enterprise-shell.css CG02_mortgage.csv
+operator/example/baseline.csv operator/example/challenger.csv operator/example/config.json
+reproduction/audit/scenario_settings.json reproduction/audit/SCENARIO_SETTINGS.md
 AUDIT_METHOD.md BUSINESS_REQUIREMENTS.md CAMPAIGN_FINDINGS.md CAMPAIGN_STORIES.md
 CHANGELOG.md Campaign_Insights.csv Campaign_Scorecard.csv Decision_Group_Scorecard.csv
 INPUT_SCOPE.md RUN_PROCEDURES.md START_HERE.md VALIDATION.md
@@ -77,7 +81,7 @@ def assemble(campaign,assets,output):
     if output.exists() and (not output.is_dir() or any(output.iterdir())):
         raise ValueError(f'Output directory must be empty or new: {output}')
     items={name:campaign/name for name in SURFACE}
-    for folder in ('drill-data','sample-report'):
+    for folder in ('drill-data','sample-report','verified-sample'):
         base=campaign/folder
         if not base.is_dir(): raise FileNotFoundError(base)
         items.update({path.relative_to(campaign).as_posix():path for path in base.rglob('*') if path.is_file()})
@@ -103,6 +107,12 @@ def assemble(campaign,assets,output):
         # The published guide must have the same bytes on Windows and POSIX.
         guide.write_text(text[:pos]+' · <a href="SHA256SUMS.txt">Verify downloads (SHA-256)</a>'+text[pos:],
                          encoding='utf-8',newline='\n')
+        # This page also works inside the extracted complete kit; hosted readers
+        # download the exact sibling archive included in the Pages artifact.
+        evidence = staging / 'evidence-provenance.html'
+        evidence.write_text(evidence.read_text(encoding='utf-8').replace(
+            'href="https://andrew-goad.github.io/enterprise-reconciliation-reporting/CDS_Campaign_Reconciliation.zip" id="evidence-complete-kit"',
+            'href="CDS_Campaign_Reconciliation.zip" id="evidence-complete-kit"'), encoding='utf-8', newline='\n')
         # Link the hosted introduction back to the study that supplied the decisions.
         home=staging/'index.html'
         intro='This worked example applies the reconciliation tool to synthetic credit applications.'
@@ -150,6 +160,12 @@ def assemble(campaign,assets,output):
                 menu = '<nav aria-label="Page sections">'
                 html = html.replace(menu, menu + '<a href="#opening" data-jump="opening">Tool overview</a>')
             page.write_text(html, encoding="utf-8", newline="\n")
+        # Shared presentation is a hosted transform. The sealed offline reading
+        # and generated portable reports retain their original identities.
+        for name in PRIMARY_PAGES:
+            page = staging / name
+            page.write_text(apply_enterprise_shell(page.read_text(encoding='utf-8'), name),
+                            encoding='utf-8', newline='\n')
         (staging/'.nojekyll').touch()
         if output.exists(): output.rmdir()
         staging.rename(output)

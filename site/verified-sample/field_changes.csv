@@ -1,0 +1,8 @@
+key.application_id,baseline_decision,challenger_decision,field,baseline_value,challenger_value
+A-001,Counteroffer,Review,decision,Counteroffer,Review
+A-001,Counteroffer,Review,amount,18000,
+A-001,Counteroffer,Review,reason,Payment limit,Manual review required
+A-002,Review,Decline,decision,Review,Decline
+A-002,Review,Decline,amount,,0
+A-002,Review,Decline,reason,No viable offer,Policy stop
+A-003,Counteroffer,Counteroffer,amount,20000,16000

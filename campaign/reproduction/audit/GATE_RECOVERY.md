@@ -26,7 +26,9 @@ All 106,129 distinct combinations agreed. They cover the four policy inputs on 9
 
 ## Recreate the full inputs
 
-The run registry identifies the 19 actual source scenario names. The SQL provides their baseline settings. The campaign record supplies the score mixes, product mixes, exposure bounds and severity settings. Historical planning notes contain different candidate values, so every rebuilt scenario must reconcile to the original export. [Campaign settings](https://github.com/andrew-goad/credit_decisioning_strategy/blob/ebd2b8e57f26d5ecc879690c1f513e347ce013dc/Chat_History/Conversations/C038/Part_64.md#L1160) · [Exposure bounds](https://github.com/andrew-goad/credit_decisioning_strategy/blob/ebd2b8e57f26d5ecc879690c1f513e347ce013dc/Chat_History/Conversations/C038/Part_64.md#L1786)
+The run registry identifies the 19 actual source scenario names. The SQL provides their baseline settings. The curated [numeric scenario fixture](scenario_settings.json) supplies the same score mixes, product mixes, exposure bounds and severity settings previously extracted by the pinned reconstruction parser. It contains 15 named mappings: 12 nonempty mappings with 60 numeric values, plus three empty mappings that retain SQL defaults. The three rate shifts and BASELINE_V2 still follow the existing code paths.
+
+The fixture was compared exactly with the original parser output before replacing its full-conversation dependency. [Fixture scope and provenance](SCENARIO_SETTINGS.md) records that distinction. Historical planning included candidate values, so the native verifier must still reconcile every rebuilt scenario to the original export. The prior native results below are retained; this fixture extraction is not a new PostgreSQL run.
 
 Allow about 1 GB of temporary disk space and specify an output directory that does not yet exist. Once its isolated database work completes, the generator leaves approximately 400 MB of plain CSVs. The verifier supplies the pass/fail check using the archived campaign values.
 

@@ -1,6 +1,7 @@
 """Recreate the 19 synthetic CDS input tables from pinned SQL in an isolated PostgreSQL 16 cluster."""
 import argparse
 import csv
+import json
 import re
 import subprocess
 import tempfile
@@ -9,34 +10,24 @@ from decimal import Decimal
 
 from verify_gate_recovery import REG_SHA, SQL_SHA, checked, require
 
-CHAT_SHA = '7c28f4929769f1b2035c3c447b0ec9dbf69a5b9aa43064d4f68038503d413173'
-FAMILIES = {
-    'CREDIT_BOX_BASELINE_REFERENCE': 'pct_super_prime pct_prime pct_near_prime pct_subprime pct_deep_subprime',
-    'PORTFOLIO_MIX_BASELINE_REFERENCE': 'pct_mortgage pct_revolving pct_auto pct_personal_loan pct_heloc',
-    'EXPOSURE_BASELINE_REFERENCE': 'max_personal_amt max_auto_amt max_revolving_amt max_heloc_amt max_mortgage_amt',
-    'LGD_BASELINE_REFERENCE': 'lgd_mortgage lgd_auto lgd_personal lgd_revolving lgd_heloc',
-}
+# Curated numeric input, compared exactly with the original pinned parser.
+SETTINGS_SHA = '00c0eba4e02e4c861ca4bad693c2d6ae41eee289db3f5bb20dae72f2f1e9f557'
 RATES = {'RATE_UP_200BP':200,'RATE_UP_300BP':300,'RATE_DOWN_200BP':-200}
 
 
-def numeric_settings(notes):
-    lines = notes.splitlines()
-    parameters = {}
-    for (family, fields), start, stop in zip(FAMILIES.items(), (1175,1184,1785,1193), (1180,1189,1790,1198)):
-        keys = fields.split()
-        for line in lines[start:stop]:
-            cells = [x.strip() for x in line.strip('|').split('|')]
-            if not cells[0].startswith('`'):
-                continue
-            name = cells[0].strip('`')
-            if family == 'EXPOSURE_BASELINE_REFERENCE':
-                values = [x.replace(',', '') for x in cells[2:11:2]]
-            else:
-                values = [str(Decimal(x.removesuffix('%')) / 100) for x in cells[1:6]]
-            require(len(keys) == len(values) == 5 and name not in parameters, 'Scenario table shape or order changed')
-            parameters[name] = dict(zip(keys, values))
-        parameters.setdefault(family, {})
-    require(len(parameters) == 15, 'Expected 15 configured scenarios')
+def numeric_settings(path=None):
+    path = Path(path) if path else Path(__file__).with_name('scenario_settings.json')
+    receipt = json.loads(checked(path, SETTINGS_SHA).read_text(encoding='utf-8'))
+    require(receipt['schema'] == 1 and receipt['source_revision'] ==
+            'ebd2b8e57f26d5ecc879690c1f513e347ce013dc', 'Scenario fixture source changed')
+    parameters = receipt['settings']
+    require(len(parameters) == 15 and sum(len(v) for v in parameters.values()) == 60,
+            'Expected 15 mappings and 60 numeric scenario values')
+    # Preserve numeric strings, including the three empty default mappings.
+    for settings in parameters.values():
+        for value in settings.values():
+            require(isinstance(value, str) and Decimal(value).is_finite(),
+                    'Scenario values must be finite numeric strings')
     return parameters
 
 
@@ -47,8 +38,7 @@ def quoted(value):
 def regenerate(root, pg_bin, output):
     sql = checked(next(root.glob('Module_1*/v2.0/src/*.sql')),SQL_SHA).read_text()
     registry = checked(next(root.glob('Module_2*/v1.0/outputs/*strategy_run_campaign_registry.csv')), REG_SHA)
-    notes = checked(root/'Chat_History/Conversations/C038/Part_64.md', CHAT_SHA).read_text()
-    variants = numeric_settings(notes)
+    variants = numeric_settings()
     with registry.open() as fp:
         source = {r['module1_run_id']:(r['module1_scenario_set_name'],r['module1_scenario_name']) for r in csv.DictReader(fp)}
     require(len(source)==19, 'Expected 19 distinct archived source scenarios')

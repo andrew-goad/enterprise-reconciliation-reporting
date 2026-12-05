@@ -69,6 +69,41 @@ def verify_pages_tree(repo, assets, site):
     manifest = "".join(f"{expected[name]}  {name}\n" for name in sorted(expected))
     return {"files": len(expected), "sha256": digest(manifest.encode("utf-8"))}
 
+def verify_hosted_pages_from_kit(full, assets, site, repo=None):
+    """Verify the complete hosted transform of the sealed self-contained kit.
+
+    The hosted campaign externalizes the large embedded JSON and scripts and
+    adapts navigation. Raw HTML equality would reject the intended builder
+    output. Reassemble every published path from the sealed kit, then compare
+    all paths and hashes, including those externalized files and downloads.
+    """
+    builder = (repo if repo else Path(__file__).resolve().parents[1]) / "scripts/build_pages.py"
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        # verify_downloaded_quality has already validated portable member paths.
+        kit = root / "kit"
+        full.extractall(kit)
+        assembled = root / "site"
+        subprocess.run([sys.executable, "-B", str(builder), "--campaign", str(kit),
+                        "--assets", str(assets.resolve()), "--output", str(assembled)],
+                       capture_output=True, text=True, check=True)
+        expected = site_inventory(assembled)
+    roots = [site.resolve()]
+    if repo:
+        roots.append((repo / "site").resolve())
+    for root in dict.fromkeys(roots):
+        actual = site_inventory(root)
+        differences = sorted(name for name in actual.keys() | expected.keys()
+                             if actual.get(name) != expected.get(name))
+        require(not differences, f"Hosted Pages differs from sealed-kit build at {root}: {', '.join(differences)}")
+    manifest = "".join(f"{expected[name]}  {name}\n" for name in sorted(expected))
+    return {"files": len(expected), "sha256": digest(manifest.encode("utf-8")),
+            "campaign_html_sha256": expected["campaign.html"],
+            "approved_hosted_html_sha256": {name: expected[name] for name in QUALITY_COPIES if name.endswith('.html')},
+            "source": "complete sealed offline kit and sealed release assets",
+            "builder_sha256": digest(builder.read_bytes()),
+            "builder_support_sha256": {"portfolio_shell.py": digest(builder.with_name('portfolio_shell.py').read_bytes())}}
+
 def parse_digests(raw):
     result={}
     for line in raw.decode("utf-8").splitlines():
@@ -144,13 +179,24 @@ def check_release(assets,repo=None,site=None):
             require(full.read(filename)==blob[filename],f"Nested release copy differs: {filename}")
         require(CAMPAIGN not in full.namelist(),"Recursive release archive")
         decision_quality = verify_downloaded_quality(full)
+        complete_site = verify_hosted_pages_from_kit(full, assets, site, repo) if site else None
         cutoff_files = ('campaign.html', 'CUTOFF_CASES.md', 'reproduction/cutoff_cases.json', 'reproduction/borderline_membership.json')
         require(set(cutoff_files) <= set(full.namelist()), "Missing cutoff exhibit or underlying evidence")
         if site:
             for filename in cutoff_files:
-                require((site/filename).read_bytes() == full.read(filename), f"Published cutoff exhibit differs: {filename}")
+                if filename == 'campaign.html':
+                    require(digest((site/filename).read_bytes()) == complete_site['campaign_html_sha256'],
+                            "Published campaign differs from the verified hosted transform")
+                else:
+                    require((site/filename).read_bytes() == full.read(filename), f"Published cutoff exhibit differs: {filename}")
             for filename in QUALITY_COPIES:
-                require((site/filename).read_bytes() == full.read(filename), f"Published decision-quality exhibit differs: {filename}")
+                if filename.endswith('.html'):
+                    # The independently approved offline reading remains exact;
+                    # hosted navigation is qualified by the complete transform.
+                    require(digest((site/filename).read_bytes()) == complete_site['approved_hosted_html_sha256'][filename],
+                            f"Published decision-quality exhibit differs from hosted transform: {filename}")
+                else:
+                    require((site/filename).read_bytes() == full.read(filename), f"Published decision-quality exhibit differs: {filename}")
         if repo:
             root=repo/'campaign'
             tracked_names={p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() and
@@ -175,7 +221,7 @@ def check_release(assets,repo=None,site=None):
             require((site/filename).read_bytes()==data,f"Pages asset differs from release: {filename}")
     return {'proposed_version':'1.1.3','release_assets':expected,'zip_members_excluding_manifests':{name:len(checks) for name,checks in inventories.items()},
             'decision_quality': decision_quality,
-            'complete_site': verify_pages_tree(repo, assets, site) if repo and site else None,
+            'complete_site': complete_site,
             'repo_copies_checked':repo is not None,'site_copies_checked':site is not None,'nested_assets_checked':6, 'result':'pass'}
 
 if __name__=='__main__':

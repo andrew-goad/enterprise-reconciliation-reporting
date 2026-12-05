@@ -1,0 +1,2 @@
+key.application_id,presence,decision_changed,any_field_changed,changed_fields,baseline.decision,baseline.amount,baseline.reason,challenger.decision,challenger.amount,challenger.reason
+A-004,matched,0,0,[],Approve,15000.0,As requested,Approve,15000.00,As requested

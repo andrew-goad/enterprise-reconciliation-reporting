@@ -1,0 +1,2 @@
+key.application_id,presence,decision_changed,any_field_changed,changed_fields,baseline.decision,baseline.amount,baseline.reason,challenger.decision,challenger.amount,challenger.reason
+A-002,matched,1,1,"[""decision"",""amount"",""reason""]",Review,,No viable offer,Decline,0,Policy stop

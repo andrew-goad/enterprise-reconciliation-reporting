@@ -1,5 +1,14 @@
 # Enterprise Reconciliation Reporting
 
+**Reconcile records. Explain what changed.** Match two datasets by business key, separate added and missing records, and trace changes in decisions, amounts and reasons to their source versions. Run the comparison on your own data with the included Python tool or original SAS macro.
+
+**Same decision. $4,000 less.** A-003 keeps its counteroffer label while its amount falls from $20,000 to $16,000. The entrance makes the comparison contract visible: five matched keys, one key present only on each side, two decision changes and a third record with changed terms. A separate CG02 case demonstrates source-version checking; CG18 remains a scale example inside the complete explorer.
+
+[Read the evidence and exact run paths](campaign/evidence-provenance.html) · [Portable operator source](campaign/operator/reconcile.py) · [Campaign replay source](campaign/replay_campaign.py) · [Curated collaboration account](docs/AI_COLLABORATION_HISTORY.md)
+
+The numeric scenario-settings fixture in [SCENARIO_SETTINGS.md](campaign/reproduction/audit/SCENARIO_SETTINGS.md) retains the reproduction inputs without requiring a full working conversation. Fresh licensed SAS qualification remains pending.
+
+
 Compare two program outputs, account snapshots or policy runs. Choose the business key that identifies the same record and the fields that matter. The portable tool can match an Excel worksheet to a SQLite table, for example, and report which records disappeared, which decisions moved and which amounts changed even when the decision label stayed the same. A separate SAS implementation works with named SAS datasets.
 
 The CDS showcase takes the investigation one step further. With archived inputs and policy settings, it tests which rule changes can reproduce a decision, from one application through its decision group to the portfolio total.

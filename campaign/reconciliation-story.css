@@ -1,0 +1,39 @@
+/* Enterprise F1: a reading path around the unchanged reconciliation explorer. */
+.tool-hero h1{font-size:clamp(2.35rem,5.1vw,4.5rem);max-width:19ch;line-height:1.07}
+.tool-hero h1 span{display:block;color:var(--sea)}
+.consequence-intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr);gap:clamp(1.5rem,4vw,4.5rem);align-items:center}
+.consequence-intro>*{min-width:0}.consequence-intro .intro{max-width:57ch;margin-top:1rem}
+.movement-proof{margin:0;padding:1.25rem 0 1.25rem 1.5rem;border-left:1px solid #a8bdb4}
+.movement-proof figcaption{font:600 .9rem/1.5 "Segoe UI",Arial,sans-serif;color:#3d5657;margin-bottom:1rem}
+.movement-row{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;align-items:baseline;margin:1.1rem 0}
+.movement-row strong{font:normal 2.8rem/1 Georgia,serif;font-variant-numeric:tabular-nums}
+.movement-row span{font-weight:650}.movement-row small{grid-column:1/-1;color:#3d5657;line-height:1.4}
+.movement-row .movement-bar{height:8px;grid-column:1/-1;background:#dce7df;overflow:hidden;border-radius:0;display:block}
+.movement-row .movement-bar i{height:100%;display:block;background:#006b60;width:var(--bar)}
+.movement-row.loss strong{color:#884821}.movement-row.loss .movement-bar i{background:#884821}
+.movement-proof .net-proof{border-top:1px solid #a8bdb4;padding-top:.8rem;margin:.8rem 0 0;font-size:.94rem}
+.movement-proof .source-note{font-size:.82rem;line-height:1.5;color:#3d5657;margin-top:.8rem}
+.opening-conclusion{border-top:1px solid #a8bdb4;padding-top:1rem;margin-top:1.5rem;max-width:84ch}
+.reading-route{display:grid;grid-template-columns:8.5rem minmax(0,1fr);column-gap:1.4rem;border-top:1px solid var(--line);padding:1.15rem 0}
+.reading-route:first-of-type{margin-top:1.25rem}.reading-route .route-depth{font-size:.82rem;color:var(--sea);font-weight:750;letter-spacing:.04em;text-transform:uppercase}
+.reading-route h3{font-size:1.5rem}.reading-route p{margin:.45rem 0 .55rem;max-width:81ch}.reading-route .route-links{line-height:1.8}
+.tool-core-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:2.5rem;align-items:start}.tool-core-grid .opening-match{margin:0;max-width:none}
+.tool-core-grid p{max-width:65ch}.tool-core-grid h3{font-size:1.65rem}.source-label{font-size:.85rem;color:var(--light);margin:.8rem 0}
+.contract-proof{max-width:none;margin:0;padding:1.15rem 0 1.15rem 1.4rem;border-left:3px solid #006b60}.contract-proof table{width:100%;margin:.8rem 0}.contract-proof th,.contract-proof td{padding:.55rem .5rem .55rem 0;border-bottom:1px solid #c9d6d3;font-size:.94rem}.contract-proof .source-note{font-size:.85rem;color:#52666b;line-height:1.5}.contract-proof>.eyebrow{font-size:.73rem}.contract-identity{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;border-block:1px solid #c9d6d3;margin:1.2rem 0 1.5rem;padding:.85rem 0}.contract-identity p{margin:0;font-size:.9rem;color:#52666b}.contract-identity strong{display:block;font:2.4rem/1.15 Georgia,serif;color:#142e38}.contract-question>p{max-width:82ch}.contract-reveal summary{line-height:1.5}.contract-reveal[open]{border-color:#80a89b}.contract-reveal[open]>summary{background:#e6f0e9}.contract-answer{font-size:1.08rem;line-height:1.5;padding:.6rem 0}.contract-reveal .grid{table-layout:fixed}.contract-reveal th,.contract-reveal td{overflow-wrap:anywhere}
+.evidence-page{margin:0;background:#fafbf8;color:#142e38;font:16px/1.6 "Segoe UI",Arial,sans-serif}
+.evidence-page *{box-sizing:border-box}.evidence-page a{color:#006b60;text-underline-offset:.18em}.evidence-page a:focus-visible,.evidence-page summary:focus-visible{outline:3px solid #b26422;outline-offset:3px}
+.evidence-page .evidence-nav{background:#142e38;padding:.85rem max(1rem,calc((100vw - 1060px)/2));display:flex;gap:1rem;flex-wrap:wrap}.evidence-page .evidence-nav a{color:white;min-height:28px}
+.evidence-page main,.evidence-page footer{width:min(1060px,calc(100% - 2rem));margin:auto}.evidence-page main{padding:2rem 0}.evidence-page h1,.evidence-page h2{font-family:Georgia,serif;line-height:1.12;letter-spacing:-.025em;font-weight:normal}.evidence-page h1{font-size:clamp(2.35rem,5.3vw,4rem);max-width:23ch;margin:.5rem 0 1rem}.evidence-page h2{font-size:clamp(1.8rem,3.3vw,2.65rem);margin:0 0 1rem}.evidence-page h3{font-size:1.16rem;margin:1.5rem 0 .5rem}.evidence-page .eyebrow{color:#006b60;font-weight:750;text-transform:uppercase;letter-spacing:.08em;font-size:.82rem}.evidence-page p{max-width:83ch}.evidence-page section{border-top:1px solid #c9d6d3;margin-top:2rem;padding-top:2rem;scroll-margin-top:1rem}.evidence-page table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.evidence-page caption{text-align:left;margin-bottom:.5rem;font-weight:650}.evidence-page th,.evidence-page td{border-bottom:1px solid #c9d6d3;padding:.65rem;text-align:left;vertical-align:top}.evidence-page thead{background:#e8f0eb}.evidence-page .table-scroll{overflow-x:auto}.evidence-page pre{background:#142e38;color:#eaf4ef;padding:1rem;overflow:auto;line-height:1.55;font-size:.9rem;border-radius:3px}.evidence-page code{overflow-wrap:anywhere}.evidence-page .evidence-note{border-left:3px solid #006b60;background:#edf4ee;padding:.8rem 1rem}.evidence-page details{padding:.7rem 0}.evidence-page summary{cursor:pointer;font-weight:650;color:#006b60}.evidence-page li{margin:.5rem 0;max-width:85ch}.evidence-page footer{border-top:1px solid #c9d6d3;padding:1rem 0 2rem;font-size:.9rem}.evidence-page .source-id{font-size:.84rem;color:#52666b}
+@media(max-width:760px){.consequence-intro,.tool-core-grid{grid-template-columns:1fr;gap:1.3rem}.movement-proof{border-left:0;border-top:1px solid #a8bdb4;padding:1rem 0 0}.movement-row{margin:.75rem 0}.movement-row strong{font-size:2.25rem}.opening-conclusion{margin-top:1rem}.reading-route{grid-template-columns:1fr;gap:.35rem}.tool-core-grid .opening-match{margin-top:.4rem}.evidence-page th,.evidence-page td{padding:.5rem .35rem;font-size:.9rem}.contract-proof{padding:.8rem 0 .8rem .85rem}.contract-identity{gap:.6rem}.contract-identity p{font-size:.84rem}.contract-reveal .grid{font-size:.82rem}}
+@media print{.consequence-intro,.tool-core-grid{display:block}.movement-proof{border:0;padding:.5rem 0}.movement-row .movement-bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}.reading-route{break-inside:avoid}.evidence-page .evidence-nav{display:none}.evidence-page main{width:100%;padding:0}.evidence-page section{margin-top:1rem;padding-top:1rem}.evidence-page pre{white-space:pre-wrap;color:black;background:white;border:1px solid #999}.evidence-page table{font-size:9pt}.evidence-page h1{font-size:26pt}.evidence-page h2{font-size:20pt}}
+
+/* F2: keep the four-column comparison readable without splitting words. */
+#contract-fields .grid{table-layout:auto}
+#contract-fields th,#contract-fields td{overflow-wrap:normal;word-break:normal}
+@media(max-width:760px){#contract-fields .grid th,#contract-fields .grid td{padding:.45rem .25rem}}
+
+/* F2 print: allow long records to flow; keep section labels with their content. */
+@media print{#record{break-inside:auto;page-break-inside:auto}section.block>.eyebrow,section.block>h2{break-after:avoid;page-break-after:avoid}}
+
+/* F2 print: keep the group question with its opening explanation. */
+@media print{#cell-policy-label{break-after:avoid;page-break-after:avoid}}
